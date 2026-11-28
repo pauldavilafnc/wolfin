@@ -8,23 +8,23 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080512",
-  "theme_color": "#080512",
+  "background_color": "#030B22",
+  "theme_color": "#030B22",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon-192.png?v=741",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512.png?v=741",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "icon-maskable-512.png?v=741",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -38,7 +38,7 @@
       "url": "./?atalho=despesa",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "icon-192.png?v=741",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -51,7 +51,7 @@
       "url": "./?atalho=receita",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "icon-192.png?v=741",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -64,7 +64,7 @@
       "url": "./?atalho=notas",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "icon-192.png?v=741",
           "sizes": "192x192",
           "type": "image/png"
         }

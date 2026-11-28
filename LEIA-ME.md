@@ -1,3 +1,14 @@
+## 7.41 — Identidade azul, Prata, novo mascote e boas-vindas (28/11/2026)
+- **Azul** é a paleta padrão (tema escuro) na primeira abertura, no onboarding e para novos usuários. Quem já usa outra paleta não é alterado.
+- **Prata** substitui a Midnight Violet (grafite e prata, brilho metálico, vidro translúcido; sem resíduo roxo). Quem usava Midnight/Pérola migra sozinho para a Prata, mantendo as demais preferências.
+- **Nova logo azul**: ícones 192/512/maskable (com margem de segurança), apple-touch, favicons e badge gerados a partir da logo enviada; `manifest` com cores e `?v=741`; cache do `sw.js` renovado (VERSAO 8).
+- **Mascote principal azul** (corpo inteiro e busto); os demais estilos continuam. Novo arquivo: `wolfin-boasvindas.js` (3 poses das boas-vindas, carregado sob demanda).
+- **Boas-vindas em carrossel** (3 telas, arrastar/pontos/setas, movimento reduzido respeitado). "Começar" inicia a configuração; "Entrar" abre o login local se houver proteção, senão leva à restauração por backup. Depois: tema → paleta → prévia → nome → senha local → tutorial.
+- **Loja do Wolf, WolfCoins, preços, compras e bloqueios removidos.** Nova seção **Mascotes** (todos gratuitos; escolher estilo, ligar/desligar na Home). Tocar no mascote da Home abre Mascotes; com o mascote desligado, religue em Mascotes ou em Ajustes → Wolfin, o mascote. Conquistas e progresso preservados; dados legados de moedas ficam no backup sem uso.
+- **Resumo para compartilhar**: a imagem segue a paleta escolhida (gradiente) e traz o busto do mascote selecionado (omitido se o mascote estiver desligado). Prévia = imagem salva; "Ocultar valores" continua sem vazar valores.
+- Limitação: os 4 mascotes de nível de Relatórios (`wolfin-niveis.js`) continuam no estilo anterior (não foram enviadas novas imagens).
+- Testes: nova suíte `identidade_v741`; suítes antigas adaptadas (Midnight→Prata, Loja→Mascotes, nova tela inicial, ícones/manifest).
+
 ## 7.40 — Relatórios reorganizados (27/11/2026)
 - **Relatórios** agora é uma visão geral: cartão "Minha situação financeira" (mascote do nível, nome/cor, descrição, 4 níveis, **Ver análise completa**), 4 indicadores (Saldo atual, Saldo previsto com data, Receitas recebidas, Despesas pagas) e "Análises financeiras" em 4 grupos: **Visão mensal** (Resumo do mês; Contas do mês e comprometimento da renda) · **Gastos** (Gastos por categoria; Despesas que se repetem; **Mapa de calor**) · **Evolução financeira** (Evolução das dívidas; Comparar dois meses; Gráficos do ano) · **Compartilhamento** (Resumo para compartilhar).
 - Cada análise abre em tela própria (sem barra inferior), com Voltar no app e no Android; a rolagem da visão geral e o mês escolhido são mantidos. Telas montadas só quando abertas.
