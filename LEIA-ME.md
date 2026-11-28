@@ -1,3 +1,16 @@
+## 7.42 — Minhas contas e saldos (28/11/2026)
+- **Minhas contas** (Home → "Ver todas", ou "Minhas contas" nos Saldos): contas manuais (corrente, poupança, carteira, outra), com ícone, saldo inicial (não conta como receita), saldo calculado, editar, ocultar saldo, histórico e arquivar sem perder histórico. Tudo em centavos.
+- **Saldo geral = soma das contas.** Receita recebida soma e despesa paga subtrai da conta escolhida; pendente, atrasado e agendado não mexem no saldo; transferência entre contas não muda o total; previsão continua separada.
+- **Transferências**: origem, destino e valor; ver, editar e desfazer; bloqueia mesma conta e valores inválidos.
+- **Formulários** de receita, despesa, parcelada, dívida, caixinha e fatura têm o campo Conta (uma só conta já vem escolhida; a última usada é lembrada; nada é associado ao acaso).
+- **Cartão**: compra não mexe no saldo; o pagamento da fatura sai da conta escolhida, uma única vez. Resgate de caixinha não é receita.
+- **Conferir meu saldo** agora é por conta (ajuste próprio, não é receita nem despesa; com histórico e desfazer).
+- **Migração segura**: quem já usava o app continua com o mesmo saldo total, guardado na conta de transição "Saldo anterior" (nada é inventado sobre qual banco tinha o quê). Para organizar, faça uma transferência de "Saldo anterior" para suas contas. Repetir a migração não duplica nada; backups antigos continuam importando; contas entram nos backups.
+- Home: cartão azul mostra só "Saldo geral" + resumo compacto de contas; botão de ocultar valores continua só na Home.
+- Corrigido nesta versão: a comparação "backup igual ao atual" agora considera contas e transferências.
+- Limitações: lançamentos antigos ficam no "Saldo anterior" até serem editados um a um; a conta de um lançamento fixo vale para todos os meses; só é possível arquivar conta com saldo zero.
+- sw.js VERSAO 10 (para o celular baixar a versão nova).
+
 ## 7.41 — Identidade azul, Prata, novo mascote e boas-vindas (28/11/2026)
 - **Azul** é a paleta padrão (tema escuro) na primeira abertura, no onboarding e para novos usuários. Quem já usa outra paleta não é alterado.
 - **Prata** substitui a Midnight Violet (grafite e prata, brilho metálico, vidro translúcido; sem resíduo roxo). Quem usava Midnight/Pérola migra sozinho para a Prata, mantendo as demais preferências.
