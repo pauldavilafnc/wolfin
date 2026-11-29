@@ -1,3 +1,15 @@
+## 7.43 — Contas e saldos simplificados (29/11/2026)
+- **Home**: o cartão azul mostra só Saldo geral, Minhas contas (nome e saldo de cada conta, até 4 + "Ver todas") e o Saldo previsto identificado como projeção. Conferir saldo e histórico saíram da Home; o ⓘ recolhido mostra Recebido/Pago/A receber/A pagar e o botão **Detalhes do saldo**.
+- **Adicionar conta**: escolha onde está o dinheiro numa lista agrupada (bancos, dinheiro em espécie, investimentos, outros), diga quanto tem (pode ser negativo) e salve. Nome, tipo e ícone são opcionais ("Mais opções"). Investimentos/criptomoedas mostram o aviso de que o valor é manual e em reais.
+- **Receita/despesa**: "Receber em qual conta?" / "Pagar com qual conta?".
+- **Saldo anterior**: continua existindo por dentro; na tela aparece como "dinheiro ainda não organizado", com explicação curta e o botão **Organizar este valor** (transferência guiada, só com a sua confirmação, sem mudar o saldo geral).
+- **Minhas contas**: Transferências e Detalhes do saldo começam recolhidos.
+- **Conferir saldo**: escolha a conta, informe o valor e toque em **Confirmar saldo**; a diferença é explicada e registrada como ajuste (não é receita/despesa), com histórico, correção e desfazer.
+- **Configurações → Contas e saldos**: só a parte avançada (saldo inicial, informações técnicas e histórico completo, recolhido) e atalho para Minhas contas.
+- Dados e backups: nada foi migrado nem apagado; contas com saldo de abertura negativo passaram a ser aceitas (backups antigos continuam importando).
+- Limitações: a escolha de instituição é uma lista (sem campo de busca, sem logos de bancos); testes só em Chromium simulado.
+- sw.js VERSAO 13.
+
 ## 7.42 — Minhas contas e saldos (28/11/2026)
 - **Minhas contas** (Home → "Ver todas", ou "Minhas contas" nos Saldos): contas manuais (corrente, poupança, carteira, outra), com ícone, saldo inicial (não conta como receita), saldo calculado, editar, ocultar saldo, histórico e arquivar sem perder histórico. Tudo em centavos.
 - **Saldo geral = soma das contas.** Receita recebida soma e despesa paga subtrai da conta escolhida; pendente, atrasado e agendado não mexem no saldo; transferência entre contas não muda o total; previsão continua separada.
