@@ -1,3 +1,12 @@
+## 7.44 — Entrada por PIN e escolha do Wolfin (30/11/2026)
+- **Cadastro**: a primeira etapa agora mostra "1. Escolha seu Wolfin" (estilos em lista que desliza) e depois "2. Escolha as cores".
+- **PIN**: depois de criar a conta (e uma vez, ao entrar com a senha num aparelho sem PIN) o app oferece criar um PIN de 4 ou 6 dígitos. Com PIN, a **senha só é pedida em aparelho novo, se você esquecer o PIN ou após 10 erros**. PIN fácil (1234, 1111...) é recusado.
+- **Digital / bloqueio do celular**: quando o aparelho permite, dá para ativar a digital (ou o PIN/padrão do próprio celular) para entrar sem digitar o PIN do Wolfin. Se falhar, vale o PIN.
+- **Ajustes → Segurança**: criar/alterar/remover PIN, ligar/desligar biometria e **Bloquear automaticamente** (assim que sair, 1, 5, 15, 30 minutos ou só ao fechar). "Bloquear agora" continua.
+- **Como funciona por dentro**: o PIN abre uma cópia da chave de dados guardada neste aparelho (PBKDF2 + AES-GCM). A senha continua sendo a base da criptografia, os backups e o código de recuperação continuam iguais e o PIN nunca vai em backup. Erros de PIN: 5 grátis, depois esperas crescentes; no 10º o PIN é apagado.
+- **Limites honestos**: o app é um site/PWA, então ele **não pode usar o PIN do celular diretamente**; o "bloqueio do celular" é pedido pelo navegador (WebAuthn) e só funciona se o aparelho/Chrome permitir. O PIN protege contra curiosos; para quem copiar os arquivos do aparelho, a senha continua sendo a proteção forte. Testado só no Chromium simulado (autenticador virtual), não em aparelho real.
+- sw.js VERSAO 14.
+
 ## 7.43 — Contas e saldos simplificados (29/11/2026)
 - **Home**: o cartão azul mostra só Saldo geral, Minhas contas (nome e saldo de cada conta, até 4 + "Ver todas") e o Saldo previsto identificado como projeção. Conferir saldo e histórico saíram da Home; o ⓘ recolhido mostra Recebido/Pago/A receber/A pagar e o botão **Detalhes do saldo**.
 - **Adicionar conta**: escolha onde está o dinheiro numa lista agrupada (bancos, dinheiro em espécie, investimentos, outros), diga quanto tem (pode ser negativo) e salve. Nome, tipo e ícone são opcionais ("Mais opções"). Investimentos/criptomoedas mostram o aviso de que o valor é manual e em reais.
