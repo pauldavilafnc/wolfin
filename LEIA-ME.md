@@ -512,3 +512,13 @@ Só ajustes de uso; nenhuma função foi removida e **nenhum dado mudou de forma
 - **Ícone e tipo:** direto no formulário, em linhas roláveis; banco conhecido pré-seleciona o ícone (pode trocar). Cancelar/Salvar sempre visíveis.
 - **Home (Saldo geral):** contas recolhidas por padrão; o ⓘ virou uma setinha que abre/fecha as contas (animação ~200 ms, estado salvo no aparelho). Recolhido: Entradas do mês | Saídas do mês e "Saldo previsto até 31/12". O botão do olho esconde todos os valores.
 - Arquivos: index.html, sw.js (cache 15), tests (suítes adaptadas). Nunca suba keystore/senha.
+- **Correção do GitHub Actions (7.45):** o job "Visual e experiência" passava em todos os testes, mas estourava o limite de 30 min e era cancelado. O grupo foi dividido em dois jobs ("Visual e experiência" e "Visual e experiência (parte 2)"), sem remover nenhum teste. Arquivos: `.github/workflows/tests.yml` e `tests/run_all.py`.
+
+
+## 7.46 — Cores, avisos e organização (01/12/2026)
+1. Digital do PIN usa a cor do tema (escura no claro, clara no escuro).
+2. Minhas contas: botões lado a lado com respiro antes dos blocos; "Saldo previsto" não quebra o valor.
+3. Tipo Investimentos: botão "!" abre um balão pequeno com o aviso completo.
+4. Segurança: blocos separados — PIN de entrada rápida, Bloqueio automático, Senha e recuperação.
+5. Setas indicadoras em todos os avisos expansíveis (Entenda os indicadores, Como a avaliação é feita, "?" do saldo, Transferências, Contas arquivadas, Detalhes do saldo).
+6. Ícones de caixinhas e contas só com o desenho (nome mantido para leitores de tela).
