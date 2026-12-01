@@ -42,6 +42,8 @@ jobs:
             args: "--grupo pwa"
           - nome: "Visual e experiência"
             args: "--grupo extras"
+          - nome: "Visual e experiência (parte 2)"
+            args: "--grupo extras2"
     steps:
       - uses: actions/checkout@v6
       - name: Descompactar tests.zip (publicação pelo celular envia a pasta tests/ compactada)
