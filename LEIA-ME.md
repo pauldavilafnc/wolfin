@@ -504,3 +504,11 @@ Só ajustes de uso; nenhuma função foi removida e **nenhum dado mudou de forma
 - **Conquistas**: mostra as conquistadas e as 3 próximas; as demais ficam em "Ver as outras N conquistas".
 - **Fontes**: nada abaixo de 11 px (barra inferior, mapa de calor, eixos dos gráficos), exceto a barra inferior em telas de 320 px, que fica em 9 px para caber.
 - Teste novo: `tests/suites/acabamentos_v717.py` (66 verificações). Regressão completa da v7.17: 1.570 verificações em 38 suítes, 0 falhas (Chromium simulado). Ajustados por mudança intencional: marca_wolfin, correcoes_auditoria, relatorios, acessibilidade, auditoria_geral, ferramentas_rapidas e as suítes que abrem o mapa de calor.
+
+
+## 7.45 — Ajustes de PIN, bancos e Home (01/12/2026)
+- **Tela do PIN:** digital refeita em SVG (traço branco 2, pontas arredondadas, sem preenchimento); mascote só o busto, compacto; teclado e "Esqueci o PIN" cabem sem rolagem.
+- **Adicionar conta:** seletor nativo trocado por chips (Nubank, Caixa, Banco do Brasil, Itaú, Bradesco, Santander, Inter, PicPay, Mercado Pago e Outro). "Outro" mostra o campo para digitar o nome. Sem categorias e sem o campo "Nome da conta".
+- **Ícone e tipo:** direto no formulário, em linhas roláveis; banco conhecido pré-seleciona o ícone (pode trocar). Cancelar/Salvar sempre visíveis.
+- **Home (Saldo geral):** contas recolhidas por padrão; o ⓘ virou uma setinha que abre/fecha as contas (animação ~200 ms, estado salvo no aparelho). Recolhido: Entradas do mês | Saídas do mês e "Saldo previsto até 31/12". O botão do olho esconde todos os valores.
+- Arquivos: index.html, sw.js (cache 15), tests (suítes adaptadas). Nunca suba keystore/senha.
