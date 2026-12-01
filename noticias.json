@@ -1,18 +1,90 @@
 {
- "at": "2026-12-01T11:20-03:00",
+ "at": "2026-12-01T14:02-03:00",
  "items": [
   {
    "c": "mu",
-   "t": "ESPM lança graduação que une Administração e Economia em quatro anos",
+   "t": "HASH11 reduz peso do Bitcoin e amplia carteira em meio a tombo do mercado",
    "f": "InfoMoney",
    "d": "2026-12-01",
-   "h": "11:17",
-   "u": "https://www.infomoney.com.br/consumo/espm-lanca-graduacao-que-une-administracao-e-economia-em-quatro-anos/",
-   "s": "Oferecido pela nova ESPM Business School, no Rio de Janeiro, programa combina visão estratégica, perspectiva internacional e conexão com o mercado The post ESPM lança graduação que une Administração e Economia em quatro anos…"
+   "h": "14:00",
+   "u": "https://www.infomoney.com.br/onde-investir/hash11-reduz-peso-do-bitcoin-e-amplia-carteira-em-meio-a-tombo-do-mercado/",
+   "s": "Rebalanceamento do índice da Nasdaq inclui cinco novos ativos, chegando ao total de 14, e entra em vigor depois de o Bitcoin cair cerca de 23% em novembro The post HASH11 reduz peso do Bitcoin e amplia carteira em meio a tombo do…"
+  },
+  {
+   "c": "br",
+   "t": "Galípolo: comportamento do real está mais próximo das demais moedas após Trabuco",
+   "f": "InfoMoney",
+   "d": "2026-12-01",
+   "h": "13:56",
+   "u": "https://www.infomoney.com.br/mercados/galipolo-comportamento-do-real-esta-mais-proximo-das-demais-moedas-apos-trabuco/",
+   "s": "Em 12 meses, acrescentou, o real está entre as moedas com melhor desempenho The post Galípolo: comportamento do real está mais próximo das demais moedas após Trabuco appeared first on InfoMoney ."
+  },
+  {
+   "c": "br",
+   "t": "Nomeação de Trabuco para a Fazenda foi gesto de pragmatismo de Lula, diz Galípolo",
+   "f": "InfoMoney",
+   "d": "2026-12-01",
+   "h": "13:48",
+   "u": "https://www.infomoney.com.br/economia/nomeacao-de-trabuco-para-a-fazenda-foi-gesto-de-pragmatismo-de-lula-diz-galipolo/",
+   "s": "Gabriel Galípolo afirmou, ainda, que o papel do Banco Central é conter a inflação The post Nomeação de Trabuco para a Fazenda foi gesto de pragmatismo de Lula, diz Galípolo appeared first on InfoMoney ."
+  },
+  {
+   "c": "br",
+   "t": "TCU aponta falhas na coordenação da política de segurança pública, área que será comandada por Alckmin",
+   "f": "G1 Economia",
+   "d": "2026-12-01",
+   "h": "13:47",
+   "u": "https://g1.globo.com/economia/noticia/2026/12/01/tcu-aponta-falhas-na-coordenacao-da-politica-de-seguranca-publica-area-que-sera-comandada-por-alckmin.ghtml",
+   "s": "A futura gestão do vice-presidente Geraldo Alckmin na segurança pública herdará uma série de desafios apontados pelo Tribunal de Contas da União (TCU), que classificou a implementação da Política Nacional de Segurança Pública e…"
+  },
+  {
+   "c": "br",
+   "t": "Localiza e Movida: ações caem até 7% após alerta sobre risco de depreciação da frota",
+   "f": "InfoMoney",
+   "d": "2026-12-01",
+   "h": "13:42",
+   "u": "https://www.infomoney.com.br/mercados/localiza-e-movida-acoes-caem-ate-7-apos-alerta-sobre-risco-de-depreciacao-da-frota/",
+   "s": "Dados da tabela Fipe mostram uma nova queda dos preços dos carros The post Localiza e Movida: ações caem até 7% após alerta sobre risco de depreciação da frota appeared first on InfoMoney ."
+  },
+  {
+   "c": "br",
+   "t": "Trabuco fala pela primeira vez após indicação para a Fazenda",
+   "f": "G1 Economia",
+   "d": "2026-12-01",
+   "h": "13:40",
+   "u": "https://g1.globo.com/economia/ao-vivo/ao-vivo-trabuco-fala-pela-primeira-vez-apos-indicacao-para-a-fazenda.ghtml",
+   "s": "Trabuco fala pela primeira vez após indicação para a Fazenda Indicado para comandar a pasta no quarto mandato de Lula, Trabuco participa de evento da Febraban. Acompanhe a cobertura em tempo real."
+  },
+  {
+   "c": "br",
+   "t": "Tarifa Social de Energia: Aneel prorroga para abril de 2027 prazo para regularizar dados",
+   "f": "G1 Economia",
+   "d": "2026-12-01",
+   "h": "13:25",
+   "u": "https://g1.globo.com/economia/noticia/2026/12/01/tarifa-social-de-energia-aneel-prorroga-prazo-para-regularizacao-de-dados-de-familias-beneficiarias.ghtml",
+   "s": "A Agência Nacional de Energia Elétrica (Aneel) prorrogou nesta terça-feira (1º) o prazo para regularização da titularidade e do endereço de famílias atendidas pela Tarifa Social de Energia Elétrica. ➡️A data, que venceria em 31…"
+  },
+  {
+   "c": "br",
+   "t": "BRB confirma acordo de confidencialidade com a Caixa",
+   "f": "Agência Brasil",
+   "d": "2026-12-01",
+   "h": "13:09",
+   "u": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brb-confirma-acordo-de-confidencialidade-com-caixa",
+   "s": "O Banco de Brasília (BRB) informou ao mercado que firmou, em 23 de novembro de 2026, um acordo de confidencialidade de caráter preparatório com a Caixa Econômica Federal para viabilizar o compartilhamento de informações voltadas…"
+  },
+  {
+   "c": "br",
+   "t": "Governo publica programação orçamentária, com liberação de R$ 3,43 bi",
+   "f": "Agência Brasil",
+   "d": "2026-12-01",
+   "h": "11:23",
+   "u": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-publica-programacao-orcamentaria-com-liberacao-de-r-343-bi",
+   "s": "O governo federal publicou nesta segunda-feira (30), em edição especial do Diário Oficial da União , o Decreto 13.177 , que atualiza a programação orçamentária e financeira de 2026 e operacionaliza as limitações e bloqueios de…"
   },
   {
    "c": "mu",
-   "t": "Após polêmica de espionagem chinesa, Huang diz, em depoimento ao Congresso, que EUA precisam vencer corrida global da IA",
+   "t": "Após polêmica de espionagem, CEO da Nvidia diz em depoimento que EUA precisam vencer corrida global da IA",
    "f": "G1 Economia",
    "d": "2026-12-01",
    "h": "11:06",
@@ -20,85 +92,22 @@
    "s": "CEO da Nvidia chega ao Congresso dos EUA para depor O CEO da Nvidia, Jensen Huang, afirmou nesta terça-feira (1º), durante depoimento ao Congresso dos Estados Unidos, que o país precisa vencer a competição global pelo…"
   },
   {
-   "c": "br",
-   "t": "Ibovespa Hoje Ao Vivo: Bolsa vira para queda e tenta sustentar os 177 mil pontos",
-   "f": "InfoMoney",
-   "d": "2026-12-01",
-   "h": "10:59",
-   "u": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-01122026/",
-   "s": "Índices futuros dos EUA avançam na primeira sessão do mês The post Ibovespa Hoje Ao Vivo: Bolsa vira para queda e tenta sustentar os 177 mil pontos appeared first on InfoMoney ."
-  },
-  {
-   "c": "br",
-   "t": "Sabesp (SBSP3): reajuste tarifário supera projeções e pode elevar Ebitda em 2027",
-   "f": "InfoMoney",
-   "d": "2026-12-01",
-   "h": "10:56",
-   "u": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-reajuste-tarifario-supera-projecoes-e-pode-elevar-ebitda-em-2027/",
-   "s": "Revisão reduz significativamente o risco regulatório da tese de investimento The post Sabesp (SBSP3): reajuste tarifário supera projeções e pode elevar Ebitda em 2027 appeared first on InfoMoney ."
-  },
-  {
-   "c": "br",
-   "t": "Dólar vira para alta com atenção voltada a encontro entre Durigan, Trabuco e Galípolo",
-   "f": "InfoMoney",
-   "d": "2026-12-01",
-   "h": "10:53",
-   "u": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-01122026/",
-   "s": "O mercado está atento ao anúncio dos nomes que vão compor a equipe de Trabuco The post Dólar vira para alta com atenção voltada a encontro entre Durigan, Trabuco e Galípolo appeared first on InfoMoney ."
-  },
-  {
-   "c": "br",
-   "t": "Renda, educação e saúde: o que falta para o Brasil chegar ao grupo mais alto do IDH?",
-   "f": "G1 Economia",
-   "d": "2026-12-01",
-   "h": "10:48",
-   "u": "https://g1.globo.com/economia/noticia/2026/12/01/o-que-falta-para-o-brasil-avancar-no-idh.ghtml",
-   "s": "Movimentação na 25 de Março, região central de SP RENATO S. CERQUEIRA/ATO PRESS/ESTADÃO CONTEÚDO O Brasil ficou mais perto de entrar no grupo de países com desenvolvimento humano muito alto, segundo o Programa das Nações Unidas…"
-  },
-  {
-   "c": "br",
-   "t": "Petrobras reajusta preço médio do querosene de aviação em 0,8%",
-   "f": "Agência Brasil",
-   "d": "2026-12-01",
-   "h": "10:44",
-   "u": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/petrobras-reajusta-preco-medio-do-querosene-de-aviacao-em-08",
-   "s": "O preço do querosene de aviação (QAV) vendido pela Petrobras às distribuidoras está 0,8% mais alto, em média, a partir desta terça-feira (1º). O QAV é utilizado por aviões e helicópteros. O preço médio do litro nas refinarias da…"
-  },
-  {
    "c": "mu",
-   "t": "Jensen Huang diz que não sabia que amante era espiã em depoimento ao Congresso dos EUA",
-   "f": "G1 Mundo",
+   "t": "CEO da Nvidia diz não ter fornecido informações sensíveis a amante, em depoimento ao Congresso dos EUA",
+   "f": "G1 Economia",
    "d": "2026-12-01",
    "h": "10:29",
    "u": "https://g1.globo.com/mundo/noticia/2026/12/01/jensen-huang-chega-ao-congresso-dos-eua-para-depor-em-investigacao-sobre-espionagem-e-desvio-de-chips.ghtml",
-   "s": "O CEO da Nvidia, Jensen Huang, disse nesta terça-feira (1°) que não tinha conhecimento de que sua amante Alice Hueng poderia ser espiã da China. A fala ocorreu durante depoimento ao Congresso dos Estados Unidos sobre a crise que…"
-  },
-  {
-   "c": "br",
-   "t": "Petrobras aumenta preço do querosene de aviação em dezembro",
-   "f": "G1 Economia",
-   "d": "2026-12-01",
-   "h": "09:13",
-   "u": "https://g1.globo.com/economia/noticia/2026/12/01/petrobras-preco-querosene-de-aviacao-dezembro.ghtml",
-   "s": "Petrobras divulga plano de investimentos até 2031 A Petrobras vai reajustar em cerca de 0,8% o preço médio do querosene de aviação (QAV) vendido às distribuidoras a partir desta terça-feira (1º), uma alta de R$ 0,05 por litro. O…"
+   "s": "O CEO da Nvidia, Jensen Huang, disse nesta terça-feira (1°) que não acreditava que sua amante Alice Hueng fosse uma espiã da China, acrescentando que não forneceu a ela informações sensíveis sobre a empresa. \"Durante minhas…"
   },
   {
    "c": "mu",
-   "t": "Papa Leão XIV confirma excomunhão de grupo tradicionalista e alerta para ruptura com a Igreja Católica",
+   "t": "Papa Leão XIV confirma excomunhão de bispos e fala de ruptura com a Igreja Católica",
    "f": "G1 Mundo",
    "d": "2026-12-01",
    "h": "09:12",
    "u": "https://g1.globo.com/mundo/noticia/2026/12/01/papa-leao-xiv-confirma-excomunhao-de-bispos-tradicionalistas.ghtml",
-   "s": "O Papa Leão XIV confirmou nesta terça-feira (1º) a excomunhão de seis bispos de um grupo dissidente católico. Em declaração publicada pelo Vaticano, o Dicastério para a Doutrina da Fé afirmou que as ordenações episcopais…"
-  },
-  {
-   "c": "br",
-   "t": "Dólar inverte e passa a subir, de olho em dados econômicos e evento com Durigan e Trabuco",
-   "f": "G1 Economia",
-   "d": "2026-12-01",
-   "h": "09:00",
-   "u": "https://g1.globo.com/economia/noticia/2026/12/01/dolar-ibovespa.ghtml",
-   "s": "Trabuco e Durigan devem se encontrar em SP nesta terça-feira (1) O dólar inverteu o sinal negativo visto na primeira hora do pregão e passou a operar em alta nesta terça-feira (1º), com avanço de 0,07% perto das 11h, cotado a R$…"
+   "s": "O papa Leão XIV confirmou nesta terça-feira (1º) a excomunhão de seis bispos de um grupo dissidente católico. Em declaração publicada pelo Vaticano, o Dicastério para a Doutrina da Fé afirmou que as ordenações episcopais…"
   },
   {
    "c": "mu",
@@ -125,25 +134,16 @@
    "d": "2026-12-01",
    "h": "07:51",
    "u": "https://g1.globo.com/mundo/noticia/2026/12/01/eisenkot-conversa-telefone-com-trump.ghtml",
-   "s": "O líder da oposição israelense e ex-chefe militar, Gadi Eisenkot REUTERS/Amir Cohen Gadi Eisenkot, que tenta formar um novo governo em Israel, anunciou nesta terça-feira (1º) que conversou com o presidente dos Estados Unidos…"
-  },
-  {
-   "c": "br",
-   "t": "Fim da escala 6x1 exige atualização no eSocial até 15 de janeiro",
-   "f": "Agência Brasil",
-   "d": "2026-12-01",
-   "h": "07:50",
-   "u": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/fim-da-escala-6x1-exige-atualizacao-no-esocial-ate-15-de-janeiro",
-   "s": "O fim da escala 6x1, que entrará em vigor em 16 de dezembro , exigirá que tanto empresas como empregadores domésticos atualizem os dados dos trabalhadores no eSocial até 15 de janeiro. Mesmo o empregador que já concede duas…"
+   "s": "O líder da oposição israelense e ex-chefe militar, Gadi Eisenkot REUTERS/Amir Cohen Gadi Eisenkot, líder da oposição em Israel, conversou com o presidente dos Estados Unidos, Donald Trump, nesta terça-feira (1º). ✅ Siga o canal…"
   },
   {
    "c": "mu",
-   "t": "Nvidia coloca direção de conformidade sob Huang em meio a pressão com supostos envios de chips à China",
-   "f": "G1 Economia",
-   "d": "2026-11-30",
-   "h": "21:35",
-   "u": "https://g1.globo.com/tecnologia/noticia/2026/11/30/nvidia-diretor-conformidade-jensen-huang.ghtml",
-   "s": "A Nvidia afirmou nesta segunda-feira (30) que seu novo diretor de conformidade se reportará ao CEO, Jensen Huang, e ao seu conselho de administração. A decisão muda o plano anterior, que previa a subordinação do cargo a um…"
+   "t": "ONU diz ter 'evidências razoáveis' para acreditar que Israel cometeu crimes de guerra no Líbano; Tel Aviv rejeita acusações",
+   "f": "G1 Mundo",
+   "d": "2026-12-01",
+   "h": "07:09",
+   "u": "https://g1.globo.com/mundo/noticia/2026/12/01/onu-israel-crimes-de-guerra-libano-hezbollah-tel-aviv-rejeita-acusacoes.ghtml",
+   "s": "Uma investigação da ONU concluiu nesta terça-feira (1º) que Israel cometeu crimes de guerra no Líbano neste ano, durante a guerra contra o grupo terrorista Hezbollah. O governo israelense negou as acusações e chamou o relatório…"
   }
  ]
 }
