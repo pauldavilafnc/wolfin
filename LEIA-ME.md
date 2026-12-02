@@ -1,3 +1,10 @@
+## v7.47 — Ajustes finais e sons (02/12/2026)
+- Tela de bloqueio (PIN): sem mascote; título, subtítulo, linha de brilho, "Digite seu PIN", bolinhas, teclado com digital e "Esqueci o PIN · usar senha", sem rolagem.
+- Lembretes: botão "Ativar avisos" agora sempre responde (permitido, bloqueado, sem suporte ou pedido que não abre).
+- Mascotes: só os nomes, cartões mais compactos.
+- Ícones dos lançamentos (despertador, ✓, ✎, ✕, agenda, alerta) trocados por ícones de vidro nas cores do tema.
+- Novo: Aparência > "Sons e feedback" (desligado por padrão; estilos Gotas e vidro, Digital, Pop; volume 25%; prévia). Sons sintetizados, sem arquivos, funcionam offline; preferência salva só neste aparelho (chave wolfin.snd), fora dos backups.
+
 ## 7.44 — Entrada por PIN e escolha do Wolfin (30/11/2026)
 - **Cadastro**: a primeira etapa agora mostra "1. Escolha seu Wolfin" (estilos em lista que desliza) e depois "2. Escolha as cores".
 - **PIN**: depois de criar a conta (e uma vez, ao entrar com a senha num aparelho sem PIN) o app oferece criar um PIN de 4 ou 6 dígitos. Com PIN, a **senha só é pedida em aparelho novo, se você esquecer o PIN ou após 10 erros**. PIN fácil (1234, 1111...) é recusado.
