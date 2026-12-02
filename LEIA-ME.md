@@ -1,3 +1,8 @@
+## v7.48 — Wolfin Insights nas Notícias e botões de ação (02/12/2026)
+- Aba Notícias: bloco "Wolfin Insights" no topo (3 artigos mais recentes de wolfin.json, com capa, categoria, prévia, data, "Ler artigo" e "Explorar o blog"); Brasil e Mundo logo abaixo, mais discretos. Cache próprio (wolfin.insights); só busca ao abrir a aba, no máximo a cada 10 min, nunca offline nem em localhost; valida campos e só aceita endereços de pauldavilafnc.github.io/wolfin-blog/. A política de segurança (CSP) agora libera só esse caminho do blog.
+- Botões de ação dos lançamentos (✓ ↺ ✎ ✕ agenda despertador): 46px, vidro com borda, brilho e sombra, resposta ao toque.
+- Título da tela agora é "Notícias"; "Notícias financeiras" virou o subtítulo da parte Brasil/Mundo.
+
 ## v7.47 — Ajustes finais e sons (02/12/2026)
 - Tela de bloqueio (PIN): sem mascote; título, subtítulo, linha de brilho, "Digite seu PIN", bolinhas, teclado com digital e "Esqueci o PIN · usar senha", sem rolagem.
 - Lembretes: botão "Ativar avisos" agora sempre responde (permitido, bloqueado, sem suporte ou pedido que não abre).
