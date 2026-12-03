@@ -1,3 +1,10 @@
+## v7.50 — Parceladas pelo valor pago (03/12/2026)
+- Despesa parcelada agora mostra Pago / Restante / % pelo VALOR efetivamente pago em relação ao valor total (ex.: R$ 200 pagos de R$ 500 = 40%, Em aberto). "Quitado" só quando o valor pago alcança o total (ou o plano de parcelas informado foi todo pago, ou foi marcada "Já pago").
+- Sem nº de parcelas informado, a 1ª parcela paga não quita mais a despesa; texto "Parcelas: 1 lançada" no lugar de "Parcelas: 1". Pagamento acima do total mostra "pago a mais".
+- Sem valor total e sem nº de parcelas não há base de valor: mantém o comportamento anterior (tudo lançado e pago = Quitado).
+- Botões ✓/↺ da linha do tempo das parcelas agora usam os ícones de vidro.
+- Dados, saldos, backups e relatórios não foram alterados (só a leitura/exibição).
+
 ## v7.49 — Ler comprovante em PDF (03/12/2026)
 - Despesas > "Ler comprovante (PDF)": escolhe um PDF com texto (Pix, apps de banco, boletos pagos) e abre "Nova despesa" já preenchida (descrição, valor, data, forma de pagamento e categoria sugerida). NÃO salva sozinho: o usuário confere e toca em salvar.
 - Roda 100% no aparelho (arquivo novo wolfin-comprovante.js, baixado só ao usar o botão; sem bibliotecas, nada é enviado). Se a data for de outro mês, o app vai para aquele mês.
