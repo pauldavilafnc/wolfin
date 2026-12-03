@@ -1,36 +1,99 @@
 {
- "at": "2026-12-03T17:10-03:00",
+ "at": "2026-12-03T19:53-03:00",
  "items": [
   {
    "c": "br",
-   "t": "Vale projeta EBITDA de até US$ 23 bilhões em 2032 e admite aquisições seletivas",
-   "f": "InfoMoney",
+   "t": "Governo anuncia auxílio ao setor aéreo com crédito de R$ 3 bilhões",
+   "f": "Agência Brasil",
    "d": "2026-12-03",
-   "h": "17:05",
-   "u": "https://www.infomoney.com.br/mercados/vale-projeta-ebitda-de-ate-us-23-bilhoes-em-2032-e-admite-aquisicoes-seletivas/",
-   "s": "Em Nova York, Gustavo Pimenta detalhou o potencial de geração de resultados, defendeu crescimento orgânico no cobre e explicou como a companhia pode ajustar a produção de minério de ferro ao mercado The post Vale projeta EBITDA…"
+   "h": "19:46",
+   "u": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-anuncia-auxilio-ao-setor-aereo-com-credito-de-r-3-bilhoes",
+   "s": "O governo federal anunciou nesta quinta-feira (3) medidas econômicas de ajuda ao setor aéreo. O objetivo é reduzir o impacto do preço do querosene de aviação no custo dos voos e, consequentemente, contribuir para a redução no…"
   },
   {
    "c": "br",
-   "t": "Mendonça prorroga por 60 dias inquéritos que investigam filho de Lula",
-   "f": "InfoMoney",
+   "t": "Políticas ampliam participação feminina e transformam instituições",
+   "f": "Agência Brasil",
    "d": "2026-12-03",
-   "h": "16:35",
-   "u": "https://www.infomoney.com.br/politica/mendonca-prorroga-por-60-dias-inqueritos-que-investigam-filho-de-lula/",
-   "s": "Decisão atende a pedido da Polícia Federal e mantém no STF dois inquéritos que também envolvem a lobista Roberta Luchsinger The post Mendonça prorroga por 60 dias inquéritos que investigam filho de Lula appeared first on…"
-  },
-  {
-   "c": "br",
-   "t": "Bitcoin em queda livre: o que fazer após alerta sobre IA e criptografia?",
-   "f": "InfoMoney",
-   "d": "2026-12-03",
-   "h": "16:18",
-   "u": "https://www.infomoney.com.br/onde-investir/bitcoin-em-queda-livre-o-que-fazer-apos-alerta-sobre-ia-e-criptografia/",
-   "s": "Chefe de criptografia da Coinbase diz que é hora de trabalhar, e não de entrar em pânico; especialistas indicam como reduzir a exposição e quais sinais acompanhar no mercado The post Bitcoin em queda livre: o que fazer após…"
+   "h": "19:40",
+   "u": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/politicas-ampliam-participacao-feminina-e-transformam-instituicoes",
+   "s": "A reserva de crédito rural para mulheres, a ampliação de programas de apoio à produção familiar e a criação de redes de suporte à maternidade são exemplos de iniciativas que mostram como políticas públicas com perspectiva de…"
   },
   {
    "c": "mu",
-   "t": "Amazon encomenda 120 lançamentos à Blue Origin para acelerar projeto de internet via satélite",
+   "t": "Trump sinaliza que seu apoio a Jensen Huang, da Nvidia, tem limites",
+   "f": "InfoMoney",
+   "d": "2026-12-03",
+   "h": "19:36",
+   "u": "https://www.infomoney.com.br/business/global/trump-sinaliza-que-seu-apoio-a-jensen-huang-da-nvidia-tem-limites/",
+   "s": "O presidente Trump disse ao The New York Times que os republicanos devem se sentir à vontade para investigar Huang e sua empresa. As declarações ocorrem enquanto o apoio do presidente ao CEO da Nvidia se torna um passivo político…"
+  },
+  {
+   "c": "mu",
+   "t": "Trump sanciona lei para acelerar licenciamento de projetos de infraestrutura nos EUA",
+   "f": "InfoMoney",
+   "d": "2026-12-03",
+   "h": "19:18",
+   "u": "https://www.infomoney.com.br/mundo/trump-sanciona-lei-para-acelerar-licenciamento-de-projetos-de-infraestrutura-nos-eua/",
+   "s": "Medida estabelece prazo de dois anos para as principais avaliações ambientais e amplia o planejamento da rede elétrica, mas é criticada por enfraquecer proteções ambientais e indígenas The post Trump sanciona lei para acelerar…"
+  },
+  {
+   "c": "br",
+   "t": "Planalto: Lula não cogitou submeter gastos com educação e saúde ao teto do arcabouço",
+   "f": "InfoMoney",
+   "d": "2026-12-03",
+   "h": "19:12",
+   "u": "https://www.infomoney.com.br/politica/planalto-lula-nao-cogitou-submeter-gastos-com-educacao-e-saude-ao-teto-do-arcabouco/",
+   "s": "Secom nega recuo do presidente após notícias sobre uma proposta para desacelerar o crescimento das despesas; especulações pressionaram o real e elevaram os juros futuros The post Planalto: Lula não cogitou submeter gastos com…"
+  },
+  {
+   "c": "br",
+   "t": "Quase metade dos posts do LinkedIn é feita com IA, aponta estudo",
+   "f": "InfoMoney",
+   "d": "2026-12-03",
+   "h": "19:01",
+   "u": "https://www.infomoney.com.br/carreira/quase-metade-dos-posts-do-linkedin-e-feita-com-ia-aponta-estudo/",
+   "s": "Conteúdo gerado por inteligência artificial seguiu em alta mesmo após a plataforma intensificar medidas contra publicações consideradas de baixa qualidade The post Quase metade dos posts do LinkedIn é feita com IA, aponta estudo…"
+  },
+  {
+   "c": "br",
+   "t": "Cade comemora aprovação do PL dos mercados digitais: amplia defesa da concorrência",
+   "f": "InfoMoney",
+   "d": "2026-12-03",
+   "h": "18:56",
+   "u": "https://www.infomoney.com.br/politica/cade-comemora-aprovacao-do-pl-dos-mercados-digitais-amplia-defesa-da-concorrencia/",
+   "s": "Texto foi aprovado nesta quinta-feira na Câmara dos Deputados e segue para apreciação no Senado The post Cade comemora aprovação do PL dos mercados digitais: amplia defesa da concorrência appeared first on InfoMoney ."
+  },
+  {
+   "c": "mu",
+   "t": "Justiça argentina abre investigação contra chefe dos árbitros de futebol do país por lavagem de dinheiro",
+   "f": "G1 Mundo",
+   "d": "2026-12-03",
+   "h": "18:27",
+   "u": "https://g1.globo.com/mundo/noticia/2026/12/03/justica-argentina-abre-investigacao-contra-chefe-dos-arbitros-de-futebol-do-pais-por-lavagem-de-dinheiro.ghtml",
+   "s": "Mais uma investigação envolvendo a AFA Encontrar notícias de escandalos envolvendo a AFA não tem sido algo incomum para os argentinos. O caso de Beligoy se soma a outras investigações judiciais que envolvem integrantes da alta…"
+  },
+  {
+   "c": "mu",
+   "t": "'Guerra até 2029': suposto telefonema de Macron causa crise com a Rússia; França fala em falsificação grosseira",
+   "f": "G1 Mundo",
+   "d": "2026-12-03",
+   "h": "18:05",
+   "u": "https://g1.globo.com/mundo/noticia/2026/12/03/guerra-ate-2029-suposto-telefonema-de-macron-causa-crise-com-a-russia-franca-fala-em-falsificacao-grosseira.ghtml",
+   "s": "via REUTERS VÍDEOS: agora no g1 Agora no g1"
+  },
+  {
+   "c": "br",
+   "t": "Entenda as medidas em discussão na segunda etapa do pacote fiscal do governo federal",
+   "f": "G1 Economia",
+   "d": "2026-12-03",
+   "h": "17:15",
+   "u": "https://g1.globo.com/economia/noticia/2026/12/03/entenda-as-medidas-em-discussao-na-segunda-etapa-do-pacote-fiscal-do-governo-federal.ghtml",
+   "s": "Transferência de despesas para investimentos: Outra frente em discussão prevê transferir despesas para a área de investimentos. Revisão da aposentadoria de servidores do Itamaraty: O pacote pode incluir uma revisão das regras de…"
+  },
+  {
+   "c": "mu",
+   "t": "Amazon contrata 120 lançamentos de foguetes para ampliar rede de internet via satélite",
    "f": "G1 Economia",
    "d": "2026-12-03",
    "h": "15:47",
@@ -56,33 +119,6 @@
    "s": "Em entrevista à BBC News Brasil, criminalista que atua no caso Master critica 'relatoria temporária' de Fachin"
   },
   {
-   "c": "br",
-   "t": "População pode opinar sobre plano de aeroportos para próximos 30 anos",
-   "f": "Agência Brasil",
-   "d": "2026-12-03",
-   "h": "13:50",
-   "u": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/populacao-pode-opinar-sobre-plano-de-aeroportos-para-proximos-30-anos",
-   "s": "O Ministério de Portos e Aeroportos abriu consulta pública da proposta do Plano Aeroviário Nacional 2026-2056 (PAN 26), documento que servirá de referência para o planejamento da rede aeroportuária brasileira nos próximos 30…"
-  },
-  {
-   "c": "br",
-   "t": "Meta restringe recomendações de conteúdo realista gerado por IA sem identificação",
-   "f": "G1 Economia",
-   "d": "2026-12-03",
-   "h": "12:58",
-   "u": "https://g1.globo.com/tecnologia/noticia/2026/12/03/instagram-restringe-recomendacoes-de-conteudo-realista-gerado-por-ia-sem-identificacao.ghtml",
-   "s": "Agora no g1 A Meta, dona do Instagram e do Facebook, começou, na quarta-feira (2), a implementar novas regras para identificar conteúdos criados com inteligência artificial (IA) em seus aplicativos. Entre as mudanças, está a…"
-  },
-  {
-   "c": "br",
-   "t": "Dono de fortuna de R$ 877 bilhões, Warren Buffett morou até morrer em casa que custou R$ 176 mil; veja",
-   "f": "G1 Economia",
-   "d": "2026-12-03",
-   "h": "12:43",
-   "u": "https://g1.globo.com/economia/noticia/2026/12/03/dono-de-fortuna-de-r-877-bilhoes-warren-buffett-morou-ate-morrer-em-casa-que-custou-r-176-mil-veja.ghtml",
-   "s": "A casa de Warren Buffett fica atrás de cercas e arbustos, em Omaha, Nebraska Foto AP/Rebecca S. Gratz O bilionário Warren Buffett, que morreu nesta terça-feira (1º), morou na mesma casa por quase 70 anos. O investidor comprou o…"
-  },
-  {
    "c": "mu",
    "t": "Empresas de tecnologia pedem medidas urgentes para reforçar a segurança diante da ameaça da IA",
    "f": "BBC News Brasil",
@@ -102,48 +138,12 @@
   },
   {
    "c": "mu",
-   "t": "Direita e extrema direita iniciam negociações para formar governo na Espanha",
-   "f": "G1 Mundo",
-   "d": "2026-12-03",
-   "h": "08:46",
-   "u": "https://g1.globo.com/mundo/noticia/2026/12/03/direita-e-extrema-direita-iniciam-discussoes-para-formar-governo-na-espanha.ghtml",
-   "s": "Alberto Nunez Feijoo, líder do PP, e Santiago Abascal, líder do Vox Reuters/Marcelo del Pozo/Eva Manez A direita conservadora do Partido Popular e a extrema direita do Vox anunciaram nesta quinta-feira (3) que iniciaram…"
-  },
-  {
-   "c": "mu",
-   "t": "Meta pode ser multada pela UE por não proteger usuários do Facebook e Instagram contra golpes",
+   "t": "Meta pode receber multa bilionária da UE por falhas no combate a golpes no Facebook e Instagram",
    "f": "G1 Economia",
    "d": "2026-12-03",
    "h": "08:44",
    "u": "https://g1.globo.com/tecnologia/noticia/2026/12/03/meta-pode-ser-multada-por-nao-proteger-usuarios-contra-golpes.ghtml",
-   "s": "Escritório da Meta em Menlo Park, Califórnia, Estados Unidos REUTERS/Nathan Frandino 0 A Meta enfrenta a possibilidade de uma multa pesada da União Europeia depois que a Comissão Europeia acusou, nesta quinta-feira (3), a gigante…"
-  },
-  {
-   "c": "mu",
-   "t": "México limita importação de carnes com tarifa zero e frango brasileiro pode ter taxa de até 75%",
-   "f": "G1 Economia",
-   "d": "2026-12-03",
-   "h": "08:19",
-   "u": "https://g1.globo.com/economia/agronegocios/noticia/2026/12/03/mexico-limita-importacao-de-frango-sem-tarifa-e-excedente-pode-pagar-ate-75percent-pais-e-um-dos-principais-mercados-para-o-brasil.ghtml",
-   "s": "México cria cota de importação de frango sem tarifa e reduz limite para carnes bovina e suína JK Sloan O governo do México vai restringir em 2027 a entrada de carnes importadas sem a cobrança de tarifas. Segundo o governo…"
-  },
-  {
-   "c": "mu",
-   "t": "7 lições de Warren Buffett, que começou a investir aos 11 e se aposentou com US$ 144 bi",
-   "f": "BBC News Brasil",
-   "d": "2026-12-03",
-   "h": "08:18",
-   "u": "https://www.bbc.com/portuguese/articles/c6y4977n4g3lo?at_medium=RSS&at_campaign=rss",
-   "s": "Buffett desenvolveu sua própria forma de administrar os negócios, concentrando-se em investimentos de longo prazo e evitando a compra e venda rápida de ações."
-  },
-  {
-   "c": "mu",
-   "t": "Ofensiva contra imigrantes encolhe população dos EUA pela 1ª vez na história e pode impactar PIB",
-   "f": "G1 Mundo",
-   "d": "2026-12-03",
-   "h": "05:00",
-   "u": "https://g1.globo.com/mundo/blog/sandra-cohen/post/2026/12/03/ofensiva-de-trump-contra-imigrantes-encolhe-a-populacao-dos-eua.ghtml",
-   "s": "As consequências da campanha repressiva do governo Trump aos imigrantes já podem ser medidas e indicam que a população dos EUA diminuirá este ano, pela primeira vez em sua História. A projeção é da Brookings Institution e do…"
+   "s": "Escritório da Meta em Menlo Park, Califórnia, Estados Unidos REUTERS/Nathan Frandino 0 A Meta pode receber uma multa bilionária da União Europeia depois que a Comissão Europeia acusou, nesta quinta-feira (3), a gigante americana…"
   }
  ]
 }
