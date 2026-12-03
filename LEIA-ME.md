@@ -1,3 +1,8 @@
+## v7.49 — Ler comprovante em PDF (03/12/2026)
+- Despesas > "Ler comprovante (PDF)": escolhe um PDF com texto (Pix, apps de banco, boletos pagos) e abre "Nova despesa" já preenchida (descrição, valor, data, forma de pagamento e categoria sugerida). NÃO salva sozinho: o usuário confere e toca em salvar.
+- Roda 100% no aparelho (arquivo novo wolfin-comprovante.js, baixado só ao usar o botão; sem bibliotecas, nada é enviado). Se a data for de outro mês, o app vai para aquele mês.
+- Limites: não lê fotos/prints (PNG/JPG), que exigem OCR, nem PDF escaneado (só imagem); nesses casos mostra um aviso.
+
 ## v7.48 — Wolfin Insights nas Notícias e botões de ação (02/12/2026)
 - Aba Notícias: bloco "Wolfin Insights" no topo (3 artigos mais recentes de wolfin.json, com capa, categoria, prévia, data, "Ler artigo" e "Explorar o blog"); Brasil e Mundo logo abaixo, mais discretos. Cache próprio (wolfin.insights); só busca ao abrir a aba, no máximo a cada 10 min, nunca offline nem em localhost; valida campos e só aceita endereços de pauldavilafnc.github.io/wolfin-blog/. A política de segurança (CSP) agora libera só esse caminho do blog.
 - Botões de ação dos lançamentos (✓ ↺ ✎ ✕ agenda despertador): 46px, vidro com borda, brilho e sombra, resposta ao toque.

@@ -285,7 +285,8 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))} /* o último bot�
 
 @media(prefers-reduced-motion:reduce){.obdots i{transition:none}}
 </style>
-<style id="ac-css">.card.ins{padding:14px;border-radius:26px;margin-bottom:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue2) 30%,transparent),color-mix(in srgb,var(--blue) 10%,transparent)),var(--gbg,var(--card));border:1.5px solid color-mix(in srgb,var(--blue2) 62%,transparent);box-shadow:0 10px 26px color-mix(in srgb,var(--blue) 22%,transparent),inset 0 1.5px 0 rgba(255,255,255,.4)}
+<style id="ac-css">.cmpn{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--blue2) 18%,transparent);border:1px solid color-mix(in srgb,var(--blue2) 40%,transparent);font-weight:600}
+.card.ins{padding:14px;border-radius:26px;margin-bottom:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue2) 30%,transparent),color-mix(in srgb,var(--blue) 10%,transparent)),var(--gbg,var(--card));border:1.5px solid color-mix(in srgb,var(--blue2) 62%,transparent);box-shadow:0 10px 26px color-mix(in srgb,var(--blue) 22%,transparent),inset 0 1.5px 0 rgba(255,255,255,.4)}
 .ins .insh{display:flex;flex-direction:column;gap:2px;margin:0 2px 10px}.ins .insh b{font-size:19px;letter-spacing:.2px;color:var(--ink,var(--blue2))}.ins .insh span{font-size:13px}
 .ins a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ins .insf,.ins .insc{display:flex;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--card,#fff) 55%,transparent);border:1px solid color-mix(in srgb,var(--blue2) 35%,transparent);margin-bottom:8px;transition:transform .14s}.ins .insf:active,.ins .insc:active{transform:scale(.985)}
@@ -731,7 +732,7 @@ html[data-glass=off] #s-home .hero{box-shadow:0 2px 6px rgba(0,0,0,.2)}
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Wolfin atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.48 · Insights e botões · 02/12/2026';
+const KEY='wallstreet.v1',BUILD='7.49 · Ler comprovante · 03/12/2026';
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const WF_DEF='padrao'; /* estilo inicial gratuito (v7.29) */
 const WLOOKS=[{id:'padrao',p:0,n:'Wolfin Padrão',free:1,d:'O Wolfin original: moletom azul, olhar confiante e meio irônico.'},{id:'brasil',p:0,n:'Wolfin Brasil',free:1,d:'O clássico verde e amarelo, na régua.'},{id:'shelby',p:150,n:'Wolfin Shelby',d:'Sobretudo preto, boina e olhar de quem negocia.'},{id:'cafetao',p:200,n:'Wolfin Cafetão',d:'Veludo roxo, ouro e muita pose.'},{id:'tommy',p:150,n:'Wolfin Tommy',d:'Camisa havaiana e jeito de quem tá de boa.'},{id:'meme',p:120,n:'Wolfin Meme',d:'Todo de preto, sério e misterioso.'},{id:'kratos',p:250,n:'Wolfin Kratos',d:'Armadura, cicatriz e zero paciência.'},{id:'morgan',p:200,n:'Wolfin Morgan',d:'Casaco de couro e chapéu de fora da lei.'},{id:'cj',p:150,n:'Wolfin CJ',d:'Regata, correntão e estilo de rua.'},{id:'tyler',p:250,n:'Wolfin Tyler',d:'Jaqueta vermelha e cigarro no canto da boca.'},{id:'heisenberg',p:250,n:'Wolfin Heisenberg',d:'Macacão amarelo e muita química.'},{id:'arabe',p:200,n:'Wolfin Árabe',d:'Túnica, manto bordado e lenço xadrez.'}];
@@ -1100,7 +1101,7 @@ function vDes(){const rows=rowsOf('exp',vm),fx=rows.filter(i=>i.fixed),vr=rows.f
   ${ps.length?`<div class="lbl" style="margin-top:6px">${pn} de ${ps.length} pagas · pendente ${brl(pe)}</div>${bar(pn/ps.length*100,'g')}`:''}
   <div class="acts"><button class="b1" data-act="hist" data-id="${x.id}">${open[x.id]?'Ocultar linha do tempo':'Linha do tempo'}</button><button class="b2" data-act="addp" data-id="${x.id}">+ Parcela</button></div>
   ${open[x.id]?`<div class="lbl" style="margin-top:10px">Linha do tempo · ${esc(x.n)}</div><div class="tl">${ps.length?ps.map(p=>`<div class="row ${p.paid?'p':''}"><div class="t"><b>${mlabel(p.ym)}</b><span class="lbl">${dueOf(p)?'Vence '+dmy(dueOf(p)):(p.h?'Histórico anterior':'Parcela')}${p.paidOn?' · pago em '+dmy(p.paidOn):(p.paid?' · pago (data não registrada)':'')}</span></div><div class="a">${brl(p.c)}<br><span class="tag ${p.paid?'ok':'pend'}">${p.paid?'Pago':'Pendente'}</span></div>${p.paid?'':`<button class="ib" data-act="remp" data-id="${p.id}" aria-label="Lembrar de pagar">${bxIc('alarme',26,0)}</button>`}<button class="ib" data-act="${p.paid?'tgp':'payp'}" data-id="${p.id}" aria-label="${p.paid?'Voltar para pendente':'Registrar pagamento'}">${p.paid?'↺':'✓'}</button><button class="ib" data-act="edp" data-id="${p.id}" aria-label="Editar">${bxIc('lapis',26,0)}</button></div>`).join(''):'<div class="empty">Nenhuma parcela ainda. Toque em "+ Parcela".</div>'}</div>`:''}</div>`}).join('');
- return `<h2>Despesas</h2><button class="b2 full" data-act="nav" data-id="cc" style="margin-bottom:10px">Cartões de crédito ›</button><div class="card"><div class="sw"><button class="ib" data-act="mp" aria-label="Mês anterior">‹</button><b>${mlabel(vm)}</b><button class="ib" data-act="mn" aria-label="Próximo mês">›</button></div>
+ return `<h2>Despesas</h2><button class="b2 full" data-act="nav" data-id="cc" style="margin-bottom:10px">Cartões de crédito ›</button><button class="b2 full" data-act="cmp" style="margin-bottom:10px" aria-label="Ler comprovante em PDF e preencher uma despesa">Ler comprovante (PDF)</button><input type="file" id="cmpf" accept="application/pdf,.pdf" hidden><div class="card"><div class="sw"><button class="ib" data-act="mp" aria-label="Mês anterior">‹</button><b>${mlabel(vm)}</b><button class="ib" data-act="mn" aria-label="Próximo mês">›</button></div>
  <div class="grid"><div><div class="lbl">Previstas no mês</div><div class="v">${brl(prev)}</div></div><div><div class="lbl">Já pagas</div><div class="v neg">${brl(real)}</div></div></div>${(S.cards||[]).length?'<p class="lbl" style="margin-top:8px">Não inclui faturas de cartão: veja em Cartões.</p>':''}${rows.length?'<p class="lbl hint">Toque em um item para editar ou excluir.</p>':''}</div>
  ${blk('Fixas',fx,'+ Despesa fixa',1,'Nenhuma despesa fixa neste mês.')}
  ${blk('Variáveis',vr,'+ Despesa variável',0,'Nenhuma despesa variável neste mês.')}
@@ -1651,13 +1652,13 @@ function calMount(w){ /* calendário travado no mês/ano do lançamento; com dat
 $('#ov').addEventListener('click',e=>{const n=e.target.closest('.calnv');if(n){const w=n.closest('.calw');w.dataset.ym=shift(w.dataset.ym,+n.dataset.nv);calMount(w);const k=w.querySelector('.calnv[data-nv="'+n.dataset.nv+'"]');if(k)k.focus();return}const b=e.target.closest('.cd');if(!b)return;const w=b.closest('.calw');w.dataset.sel=b.dataset.d;calMount(w)});
 $('#ov').addEventListener('change',e=>{if(e.target.name==='ym'){const w=$('#ov .calw');if(w&&/^\d{4}-\d{2}$/.test(e.target.value)){w.dataset.ym=e.target.value;w.dataset.sel='';calMount(w)}}});
 
-function itemForm(t,id,f0){const i=id?find(S.items,id):null;t=t||i.t;const inc=t==='inc',cl=[...CATS[t]];if(i&&i.cat&&!cl.includes(i.cat))cl.push(i.cat);
+function itemForm(t,id,f0,pre){pre=pre||{};const i=id?find(S.items,id):null;t=t||i.t;const inc=t==='inc',cl=[...CATS[t]];if(i&&i.cat&&!cl.includes(i.cat))cl.push(i.cat);
  const ym=vm,dt0=i?(i.dt&&i.dt.startsWith(ym+'-')?i.dt:ym+'-'+pad(Math.min(i.day,dimOf(ym)))):'';
  const fx0=i?!!i.fixed:(f0!=null?Number(f0)===1:true);
  const fxF={k:'fx',l:'Tipo',t:'sel',v:i?(i.fixed?1:0):(f0!=null?Number(f0):1),o:inc?[[1,'Fixa (todo mês)'],[0,'Só em '+mlabel(vm)]]:[[1,'Fixa (todo mês)'],[0,'Variável (só em '+mlabel(vm)+')']]};
- const fl=[{k:'d',l:'Descrição',v:i?.d},{k:'c',l:'Valor (R$)',t:'money',v:fin(i?.c),p:'0,00'}];
- if(inc)fl.push({k:'day',l:'Dia do mês (1 a 31)',t:'num',v:i?.day??''},fxF);else fl.push(fxF,{k:'dt',l:'Data da despesa',t:'cal',ym,v:i&&!i.fixed?dt0:'',w:'dtw',hide:fx0});
- fl.push({k:'cat',l:'Categoria',t:'sel',v:i?.cat||cl[cl.length-1],o:cl.map(c=>[c,c])},{k:'pay',l:'Forma de pagamento',t:'sel',v:i?(i.pay||'Outro'):'Pix',o:PAYS.map(p=>[p,p])});
+ const fl=[{k:'d',l:'Descrição',v:i?i.d:pre.d},{k:'c',l:'Valor (R$)',t:'money',v:i?fin(i.c):fin(pre.c),p:'0,00'}];
+ if(inc)fl.push({k:'day',l:'Dia do mês (1 a 31)',t:'num',v:i?.day??''},fxF);else fl.push(fxF,{k:'dt',l:'Data da despesa',t:'cal',ym,v:i&&!i.fixed?dt0:(pre.dt||''),w:'dtw',hide:fx0});
+ fl.push({k:'cat',l:'Categoria',t:'sel',v:i?.cat||(pre.cat&&cl.includes(pre.cat)?pre.cat:cl[cl.length-1]),o:cl.map(c=>[c,c])},{k:'pay',l:'Forma de pagamento',t:'sel',v:i?(i.pay||'Outro'):(pre.pay&&PAYS.includes(pre.pay)?pre.pay:'Pix'),o:PAYS.map(p=>[p,p])});
  const AF=accFld(i?.acc,!i,inc?'Receber em qual conta?':'Pagar com qual conta?');if(AF)fl.push(AF);
  FDEL=i?['deli',i.id,'Excluir '+(inc?'receita':'despesa')]:null;
 form((i?'Editar ':'Nova ')+(inc?'receita':'despesa'),fl,v=>{
@@ -1669,7 +1670,7 @@ form((i?'Editar ':'Nova ')+(inc?'receita':'despesa'),fl,v=>{
  if(!inc){const d0=i&&i.fixed?dayAt(i,ym):Math.min(new Date().getDate(),dimOf(ym)),sel=$('#f select[name=fx]');
   $('#dtw').insertAdjacentHTML('beforebegin',`<div id="fxw"${fx0?'':' hidden'}><label>Dia do vencimento<select name="fday">${Array.from({length:31},(_,k)=>`<option value="${k+1}"${k+1===d0?' selected':''}>${pad(k+1)}</option>`).join('')}</select></label></div>`);
   $('#dtw').insertAdjacentHTML('afterend','<div class="lbl fxh" id="fxh">Fixa: dia do vencimento, repetido todos os meses. Variável: data exata da despesa.</div>');
-  if(sel)sel.addEventListener('change',()=>{const f=sel.value==='1';$('#fxw').hidden=!f;$('#dtw').hidden=f})}}
+  if(sel)sel.addEventListener('change',()=>{const f=sel.value==='1';$('#fxw').hidden=!f;$('#dtw').hidden=f})}if(pre.note)$('#f').insertAdjacentHTML('afterbegin',`<p class="lbl cmpn" role="note">${esc(pre.note)}</p>`)}
 function instForm(id){const x=id?find(S.inst,id):null;
  const fl=[{k:'n',l:'Nome',v:x?.n,p:'Ex.: Celular'},{k:'c',l:'Valor total (opcional)',t:'money',v:fin(x?.c)},{k:'day',l:'Dia de vencimento (opcional)',t:'num',v:x?.day??''},
   {k:'pay',l:'Forma de pagamento',t:'sel',v:x?(x.pay||'Outro'):'Pix',o:PAYS.map(p=>[p,p])},{k:'paid',l:'Situação',t:'sel',v:x?.paid?1:0,o:[[0,'Em aberto'],[1,'Já pago']]},{k:'np',l:'Nº de parcelas (opcional)',t:'num',v:x?.np??''}];
@@ -2679,6 +2680,20 @@ else if(hasCrypto&&!localStorage.getItem('wallstreet.secskip'))viewSetup(false);
 
 
 /* Ajustes → Aparência → Efeito de vidro */
+/* v7.49 Ler comprovante (PDF): o leitor (wolfin-comprovante.js) só é baixado ao tocar no botão; abre o formulário preenchido, sem salvar sozinho */
+function cmpLoad(){return new Promise((ok,no)=>{if(window.WolfinComprovante)return ok();const s=document.createElement('script');s.src='wolfin-comprovante.js';s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function cmpRead(file){
+ if(!file)return;const nm=file.name||'';
+ if(/\.(png|jpe?g|webp|heic|heif|gif)$/i.test(nm)||/^image\//.test(file.type||'')){toast('Fotos e prints ainda não são lidos. Use o PDF do comprovante.',5000);return}
+ toast('Lendo o comprovante…',2500);
+ try{await cmpLoad()}catch(e){toast('Não consegui abrir o leitor agora. Tente de novo.',4500);return}
+ const r=await window.WolfinComprovante.ler(file);
+ if(!r.ok){toast({'nao-pdf':'Esse arquivo não é um PDF válido.',grande:'PDF grande demais (máximo 8 MB).','sem-texto':'Esse PDF parece ser uma imagem, sem texto para ler. Cadastre a despesa manualmente.',tempo:'A leitura demorou demais. Cadastre a despesa manualmente.'}[r.erro]||'Não consegui ler esse PDF. Cadastre a despesa manualmente.',5500);return}
+ const c=r.campos,pre={d:c.d,c:c.c,dt:c.dt,pay:c.pay,cat:c.cat,note:'Dados lidos do comprovante. Confira tudo antes de salvar.'+(r.falta.length?' Não encontrei: '+r.falta.join(', ')+'.':'')};
+ if(c.dt)vm=c.dt.slice(0,7);
+ go('des');itemForm('exp',null,0,pre);{const t=$('#toast');if(t){clearTimeout(toast.h);t.className=''}}}
+Object.assign(ACT,{cmp:()=>{const i=document.getElementById('cmpf');if(i)i.click()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='cmpf'){const f=e.target.files&&e.target.files[0];e.target.value='';cmpRead(f)}});
 Object.assign(ACT,{sndon:(id)=>{const c=sndC();c.on=id==='1'?1:0;sndSave();if(c.on){sndWake();sndPlay('ok',1)}else sndOff();render()},sndprev:()=>{sndPrev(1)}});
 document.addEventListener('input',e=>{if(e.target.id==='sndVol'){const c=sndC();c.vol=Math.max(0,Math.min(100,+e.target.value||0));const l=document.getElementById('sndVl');if(l)l.textContent=c.vol+'%'}});
 document.addEventListener('change',e=>{if(e.target.id==='sndVol'){sndSave();sndPrev(0)}else if(e.target.id==='sndSt'){const c=sndC();c.st=['g','d','p'].includes(e.target.value)?e.target.value:'g';sndSave();sndPrev(0)}else if(sndC().on&&e.target.tagName==='SELECT'&&!e.target.closest('#cs-snd'))snd('drop')});
