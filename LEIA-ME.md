@@ -553,3 +553,11 @@ Só ajustes de uso; nenhuma função foi removida e **nenhum dado mudou de forma
 - **Tela de PIN**: logo azul original (`icon-512.png`) sobre a borda do cartão, sem mascote; botão sol/lua (já existia) alterna o tema; teclado, biometria e "Esqueci o PIN · usar senha" intactos. Só a tela de PIN muda.
 - **Ler comprovante**: um único botão para PDF e imagem (PNG/JPG/WEBP). Imagens usam OCR sob demanda (pasta `ocr/`, Web Worker, imagem reduzida a 1800 px, limite de 15 MB e 90 s). **Para ativar a leitura de imagens, rode uma vez o workflow "Instalar leitor de imagens (OCR)" no GitHub (Actions).** Enquanto a pasta `ocr/` não existir, o app avisa e o PDF continua funcionando. O motor não entra no pré-cache: baixa na primeira leitura e depois fica no cache do app.
 - CSP: acrescentado `'wasm-unsafe-eval'` em `script-src` (necessário ao motor de OCR); continua sem rede externa além do blog.
+
+
+## v7.52 — Despesas variáveis pagas por comprovante
+- **Formulário de despesa variável** ganhou "Situação" (Pendente/Pago) e "Data do pagamento" (editável; se não escolher, usa a data da despesa). Usa os campos que já existiam: `done[ym]` e `paidOn[ym]`. Fixas não mostram esses campos.
+- **Ler comprovante**: se o texto confirmar pagamento concluído, o formulário abre com Situação = Pago e a data da transação; ao salvar, a despesa fica paga nessa data (sem segunda confirmação). Agendamento, transação pendente ou sem confirmação segura abrem como Pendente, com aviso para o usuário decidir.
+- **Botão ✓** numa despesa variável com data de hoje ou anterior registra o pagamento na data da despesa (antes usava sempre a data de hoje). Fixas continuam com a data de hoje.
+- Registros antigos não são alterados; um antigo pago sem data continua assim se salvo sem mudanças.
+- Leitor: a descrição agora lê o "Nome" que vem depois da seção "Destino" (antes aparecia "Destino") e nomes que começam com "Loja…" não perdem a primeira palavra.

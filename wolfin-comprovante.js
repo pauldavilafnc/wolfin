@@ -206,14 +206,19 @@ function campos(text){
   /* descrição */
   const dlab=/^(?:nome (?:do )?(?:favorecido|recebedor|destinat[aá]rio|benefici[aá]rio)|favorecido|destinat[aá]rio|recebedor|benefici[aá]rio|estabelecimento|raz[aã]o social|nome fantasia|pago a|pagar a|para|loja|comerciante)\s*:?\s*(.*)$/i;
   let ds='';
-  for(let i=0;i<lines.length&&!ds;i++){const m=dlab.exec(lines[i]);if(!m)continue;let v=limpa(m[1]);if(!v&&lines[i+1]&&!dlab.test(lines[i+1]))v=limpa(lines[i+1]);if(v&&/[A-Za-zÀ-ÿ]{2}/.test(v)&&!/^(nome|cpf|cnpj|institui|ag[eê]ncia|conta|chave)/i.test(v))ds=v}
-  if(!ds){const skip=/comprovante|banco|pix|transfer|pagamento|valor|data|hor[aá]rio|protocolo|autentica|id da|conta|ag[eê]ncia|cpf|cnpj|institui|r\$|\d{4,}/i;ds=(lines.find(l=>l.length>=4&&/[A-Za-zÀ-ÿ]{4}/.test(l)&&!skip.test(l))||'');ds=limpa(ds)}
+  {const k=lines.findIndex(l=>/^(destino|favorecido|para quem)\s*:?$/i.test(l));if(k>=0)for(let j=k+1;j<Math.min(lines.length,k+5)&&!ds;j++){const m=/^nome(?: (?:do )?(?:favorecido|recebedor|destinat[aá]rio))?\s*:?\s*(.*)$/i.exec(lines[j]);if(m){let v=limpa(m[1]);if(!v&&lines[j+1])v=limpa(lines[j+1]);if(v&&/[A-Za-zÀ-ÿ]{2}/.test(v))ds=v}}}
+  for(let i=0;i<lines.length&&!ds;i++){const m=dlab.exec(lines[i]);if(!m)continue;if(/^(loja|comerciante|para|pago a|pagar a)\s+\S/i.test(lines[i])&&!/:/.test(lines[i]))continue;let v=limpa(m[1]);const nx=lines[i+1]||'',nxLab=dlab.test(nx)&&(/:/.test(nx)||!/^(loja|comerciante|para|pago a|pagar a)\s+\S/i.test(nx));if(!v&&nx&&!nxLab)v=limpa(nx);if(v&&/[A-Za-zÀ-ÿ]{2}/.test(v)&&!/^(nome|cpf|cnpj|institui|ag[eê]ncia|conta|chave)/i.test(v))ds=v}
+  if(!ds){const skip=/^(destino|origem|favorecido|detalhes|dados)\b|comprovante|banco|pix|transfer|pagamento|valor|data|hor[aá]rio|protocolo|autentica|id da|conta|ag[eê]ncia|cpf|cnpj|institui|r\$|\d{4,}/i;ds=(lines.find(l=>l.length>=4&&/[A-Za-zÀ-ÿ]{4}/.test(l)&&!skip.test(l))||'');ds=limpa(ds)}
   ds=titulo(ds).slice(0,60);if(ds)res.d=ds;else falta.push('descrição');
   /* forma de pagamento e categoria (palpites; o usuário confere) */
   const T=text.toLowerCase();
   if(/\bpix\b/.test(T))res.pay='Pix';else if(/cart[aã]o de cr[eé]dito|\bcr[eé]dito\b/.test(T))res.pay='Cartão de crédito';else if(/cart[aã]o de d[eé]bito|\bd[eé]bito\b/.test(T))res.pay='Cartão de débito';else if(/dinheiro|esp[eé]cie/.test(T))res.pay='Dinheiro/Espécie';
   const K=[['Alimentação',/mercado|supermercado|padaria|restaurante|lanchonete|pizzaria|ifood|a[cç]ougue|hortifruti|bar |caf[eé]/],['Transporte',/uber|99 ?pop|posto|combust[ií]vel|estacionamento|ped[aá]gio|metr[oô]|[oô]nibus/],['Saúde',/farm[aá]cia|drogaria|cl[ií]nica|hospital|laborat[oó]rio|consulta|dentista/],['Educação',/escola|faculdade|curso|universidade|col[eé]gio|livraria/],['Casa',/energia|[aá]gua|luz|g[aá]s|aluguel|condom[ií]nio|internet|telefone|m[oó]veis/],['Tecnologia',/eletr[oô]nic|inform[aá]tica|software|assinatura|app store|google play/],['Roupas',/roupa|moda|cal[cç]ados|vestu[aá]rio|sapato/],['Lazer',/cinema|teatro|ingresso|show|streaming|netflix|spotify|viagem|hotel/],['Cuidados pessoais',/sal[aã]o|barbearia|est[eé]tica|cosm[eé]tic|perfumaria/]];
   const base=(res.d||'')+' '+T;for(const [c,r] of K)if(r.test(base.toLowerCase())){res.cat=c;break}
+  /* pagamento concluído? só marca quando o texto confirma; agendado/pendente/boleto sem confirmação ficam para o usuário decidir */
+  const conf=/comprovante de (pagamento|transfer|pix)|pagamento (realizado|efetuado|conclu|confirmado|aprovado|feito)|transfer[eê]ncia (realizada|efetuada|conclu|enviada)|pix (enviado|realizado|efetuado)|compra aprovada|pago com sucesso|realizad[oa] com sucesso|efetivad[oa] com sucesso/i,
+    nao=/agendad|agendamento|ser[aá] (realizad|efetivad|debitad|processad)|programad|pendente|em processamento|processando|aguardando|em an[aá]lise|n[aã]o (foi |ser[aá] )?(realizad|efetivad|conclu|processad)|negad|recusad|falh|cancelad|estornad/i;
+  res.pago=conf.test(T)&&!nao.test(T);
   return {campos:res,falta};
 }
 async function lerPdf(file){
