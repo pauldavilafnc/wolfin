@@ -546,3 +546,10 @@ Só ajustes de uso; nenhuma função foi removida e **nenhum dado mudou de forma
 4. Segurança: blocos separados — PIN de entrada rápida, Bloqueio automático, Senha e recuperação.
 5. Setas indicadoras em todos os avisos expansíveis (Entenda os indicadores, Como a avaliação é feita, "?" do saldo, Transferências, Contas arquivadas, Detalhes do saldo).
 6. Ícones de caixinhas e contas só com o desenho (nome mantido para leitores de tela).
+
+
+## v7.51 — Notícias, PIN e comprovantes em imagem
+- **Notícias** (nova composição): banner "Wolfin Insights" com o mascote em destaque (`wolfin-insights.webp`, PNG transparente reduzido), botão "Conhecer o blog", seção "Destaques do blog" em carrossel deslizante (capa, categoria, título e data; "Ver todos") com indicadores, e "Notícias financeiras" (Brasil/Mundo) em cartões compactos. As imagens das notícias financeiras não existem no feed atual, então o cartão usa um ícone. A barra inferior fica oculta só nessa tela (classe `nonav` no `body`).
+- **Tela de PIN**: logo azul original (`icon-512.png`) sobre a borda do cartão, sem mascote; botão sol/lua (já existia) alterna o tema; teclado, biometria e "Esqueci o PIN · usar senha" intactos. Só a tela de PIN muda.
+- **Ler comprovante**: um único botão para PDF e imagem (PNG/JPG/WEBP). Imagens usam OCR sob demanda (pasta `ocr/`, Web Worker, imagem reduzida a 1800 px, limite de 15 MB e 90 s). **Para ativar a leitura de imagens, rode uma vez o workflow "Instalar leitor de imagens (OCR)" no GitHub (Actions).** Enquanto a pasta `ocr/` não existir, o app avisa e o PDF continua funcionando. O motor não entra no pré-cache: baixa na primeira leitura e depois fica no cache do app.
+- CSP: acrescentado `'wasm-unsafe-eval'` em `script-src` (necessário ao motor de OCR); continua sem rede externa além do blog.

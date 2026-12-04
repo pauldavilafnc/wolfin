@@ -216,7 +216,7 @@ function campos(text){
   const base=(res.d||'')+' '+T;for(const [c,r] of K)if(r.test(base.toLowerCase())){res.cat=c;break}
   return {campos:res,falta};
 }
-async function ler(file){
+async function lerPdf(file){
   try{
     if(!file)return {ok:false,erro:'sem-arquivo'};
     const buf=await file.arrayBuffer();const h=new Uint8Array(buf.slice(0,5));
@@ -226,6 +226,43 @@ async function ler(file){
     if(text===null)return {ok:false,erro:'tempo'};
     if(text.replace(/\s/g,'').length<12)return {ok:false,erro:'sem-texto'};
     const r=campos(text);return {ok:true,text,campos:r.campos,falta:r.falta};
+  }catch(e){return {ok:false,erro:'falha'}}
+}
+/* v7.51 — imagens (PNG/JPG/WEBP) por OCR sob demanda. O motor (pasta ocr/, tesseract.js + dados em português) só é baixado aqui,
+   roda num Web Worker (a tela não trava) e depois fica guardado pelo cache do app. Nada é enviado para fora. */
+const OCR_DIR='ocr/';let _ocrJs=null;
+function ocrLoad(){if(window.Tesseract)return Promise.resolve();if(_ocrJs)return _ocrJs;
+  _ocrJs=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=OCR_DIR+'tesseract.min.js';sc.async=true;sc.onload=()=>window.Tesseract?ok():no(new Error('x'));sc.onerror=()=>{_ocrJs=null;no(new Error('x'))};document.head.appendChild(sc)});return _ocrJs}
+/* reduz a imagem (lado maior 1800px), tons de cinza e contraste simples: menos memória e leitura mais rápida no celular */
+async function prepImg(file){
+  let bmp;try{bmp=await createImageBitmap(file)}catch(e){return null}
+  const m=1800,k=Math.min(1,m/Math.max(bmp.width,bmp.height)),w=Math.max(1,Math.round(bmp.width*k)),h=Math.max(1,Math.round(bmp.height*k));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(bmp,0,0,w,h);try{bmp.close()}catch(e){}
+  try{const id=cx.getImageData(0,0,w,h),d=id.data;let lo=255,hi=0;for(let i=0;i<d.length;i+=4){const g=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000;d[i]=d[i+1]=d[i+2]=g;if(g<lo)lo=g;if(g>hi)hi=g}
+    const sp=Math.max(1,hi-lo);for(let i=0;i<d.length;i+=4){const v=Math.max(0,Math.min(255,(d[i]-lo)*255/sp));d[i]=d[i+1]=d[i+2]=v}cx.putImageData(id,0,0)}catch(e){}
+  return cv}
+async function lerImagem(file,opt){
+  const prog=opt&&opt.onProgress;
+  if(file.size>15*1024*1024)return {ok:false,erro:'grande-img'};
+  try{await ocrLoad()}catch(e){return {ok:false,erro:'sem-ocr'}}
+  const cv=await prepImg(file);if(!cv)return {ok:false,erro:'img-invalida'};
+  let wk=null;
+  const job=(async()=>{
+    wk=await window.Tesseract.createWorker('por',1,{workerPath:OCR_DIR+'worker.min.js',corePath:OCR_DIR,langPath:OCR_DIR,gzip:true,workerBlobURL:false,cacheMethod:'none',logger:m=>{if(prog&&m&&typeof m.progress==='number'&&m.status==='recognizing text')prog(Math.round(m.progress*100))}});
+    const r=await wk.recognize(cv);return r&&r.data&&r.data.text||''})();
+  try{
+    const text=await Promise.race([job,new Promise(r=>setTimeout(()=>r(null),90000))]);
+    if(text===null)return {ok:false,erro:'tempo'};
+    if(text.replace(/\s/g,'').length<12)return {ok:false,erro:'sem-texto-img'};
+    const r=campos(text);return {ok:true,text,campos:r.campos,falta:r.falta,ocr:true};
+  }catch(e){return {ok:false,erro:'falha'}}
+  finally{job.then(()=>{},()=>{}).then(()=>{if(wk)wk.terminate().catch(()=>{})});cv.width=cv.height=0}
+}
+async function ler(file,opt){
+  try{
+    if(!file)return {ok:false,erro:'sem-arquivo'};
+    if(/^image\/(png|jpe?g|webp)$/i.test(file.type||'')||/\.(png|jpe?g|webp)$/i.test(file.name||''))return await lerImagem(file,opt);
+    return await lerPdf(file);
   }catch(e){return {ok:false,erro:'falha'}}
 }
 window.WolfinComprovante={ler,_campos:campos,_texto:extractText};
