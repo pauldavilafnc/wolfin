@@ -1,0 +1,45 @@
+name: Instalar leitor de imagens (OCR)
+
+# Rode UMA vez (Actions > Instalar leitor de imagens (OCR) > Run workflow).
+# Baixa o tesseract.js e os dados em português e guarda na pasta ocr/ do próprio site,
+# para o botão "Ler comprovante" conseguir ler PNG/JPG sem enviar nada para fora.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ocr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Baixar tesseract.js e dados em português
+        run: |
+          set -e
+          mkdir -p /tmp/o && cd /tmp/o && npm init -y >/dev/null
+          npm install --no-audit --no-fund tesseract.js@5 tesseract.js-core@5 @tesseract.js-data/por@1
+          cd "$GITHUB_WORKSPACE"
+          rm -rf ocr && mkdir -p ocr
+          cp /tmp/o/node_modules/tesseract.js/dist/tesseract.min.js ocr/
+          cp /tmp/o/node_modules/tesseract.js/dist/worker.min.js ocr/
+          cp /tmp/o/node_modules/tesseract.js-core/tesseract-core*.js ocr/
+          cp /tmp/o/node_modules/tesseract.js-core/tesseract-core*.wasm ocr/ 2>/dev/null || true
+          f=$(find /tmp/o/node_modules/@tesseract.js-data/por -name 'por.traineddata.gz' | grep best_int | head -1)
+          [ -z "$f" ] && f=$(find /tmp/o/node_modules/@tesseract.js-data/por -name 'por.traineddata.gz' | head -1)
+          cp "$f" ocr/por.traineddata.gz
+          ls -la ocr
+      - name: Salvar no repositório
+        run: |
+          git config user.name "wallstreet-bot"
+          git config user.email "wallstreet-bot@users.noreply.github.com"
+          git add ocr
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -m "Instala leitor de imagens (OCR) em português"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          exit 1
