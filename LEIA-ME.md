@@ -1,3 +1,12 @@
+## v7.53 — Visual, intro e mascotes (04/12/2026)
+- **Intro em vídeo** (`wolfin-intro.mp4`, ~320 KB, sem áudio): toca 1 vez por sessão, sai com transição suave, e é pulada sozinha se falhar, demorar ou se o aparelho estiver com "reduzir movimento". Toque na tela pula. Fica guardada para funcionar offline.
+- **Tela de PIN nova:** só título, bolinhas, teclado redondo em vidro, digital, "Esqueci o PIN · usar senha" (menor) e o botão sol/lua. Sem logo, mascote, nome ou slogan. Autenticação, biometria e recuperação não mudaram.
+- **Carrossel de boas-vindas:** novos mascotes (`wolfin-boasvindas.js` regenerado), mesmos textos e navegação.
+- **Paletas:** Prata virou **Branco** e Grafite virou **Preto** (quem usava continua com a equivalente, sem perder dados). Azul segue padrão e o escuro é o inicial para novos usuários.
+- **Mascotes simplificados:** removidos seleção/personalização, tela Mascotes e mascotes antigos (Home, tutorial, login, resumo do mês). Mantidos: Situação Financeira, Wolfin Insights, conquistas e todos os dados (campos antigos ficam guardados, sem uso). Arquivos `wolfin-brasil.js` e `wolfin-estilos.js` **podem ser apagados do GitHub**.
+- **Home:** assistente visual com 10 expressões (`wolfin-home-*.webp`) ligadas à situação real: Sério (atraso/saldo negativo), Preocupado (limites/compromissos), Dúvida (sem receitas no mês), Lembrete (vencimentos/backup), Feliz, Orgulhoso (meta batida/conquista), Empolgado (progresso), Pensativo/Apontando (dicas). Alertas têm prioridade.
+- Enviar: `index.html`, `sw.js`, `wolfin-boasvindas.js`, `wolfin-intro.mp4`, os 10 `wolfin-home-*.webp`, `LEIA-ME.md`, `tests.zip`.
+
 ## v7.50 — Parceladas pelo valor pago (03/12/2026)
 - Despesa parcelada agora mostra Pago / Restante / % pelo VALOR efetivamente pago em relação ao valor total (ex.: R$ 200 pagos de R$ 500 = 40%, Em aberto). "Quitado" só quando o valor pago alcança o total (ou o plano de parcelas informado foi todo pago, ou foi marcada "Já pago").
 - Sem nº de parcelas informado, a 1ª parcela paga não quita mais a despesa; texto "Parcelas: 1 lançada" no lugar de "Parcelas: 1". Pagamento acima do total mostra "pago a mais".
