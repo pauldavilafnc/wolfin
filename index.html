@@ -257,7 +257,7 @@ nav button{letter-spacing:-.25px}
 main{padding-bottom:calc(150px + env(safe-area-inset-bottom))} /* o último botão de cada tela fica livre da calculadora (canto inferior direito) */
 @media(max-width:380px){.hello{font-size:17px!important}}
 #cfab{opacity:.86}#cfab:hover,#cfab:focus-visible,#cfab[aria-expanded=true],#cfab.drag{opacity:1}
-#fabhint{position:fixed;z-index:11;max-width:210px;padding:10px 12px;border-radius:14px;background:var(--navy);color:#fff;font-size:13px;line-height:1.35;box-shadow:0 10px 24px rgba(11,23,48,.3);pointer-events:none;animation:fhin .3s ease both}
+#fabhint{position:fixed;z-index:11;max-width:210px;padding:11px 13px;border-radius:14px;background:linear-gradient(160deg,#1d4fd8,#0b2a7a);color:#fff;border:1px solid rgba(160,196,255,.75);font-size:13.5px;font-weight:600;line-height:1.35;box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 3px rgba(59,130,246,.28);pointer-events:none;animation:fhin .3s ease both}
 @keyframes fhin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#fabhint{animation:none}}
 </style>
@@ -1985,7 +1985,8 @@ window.addEventListener('storage',async e=>{if(e.storageArea!==localStorage||STA
  const fab=$('#cfab');if(!fab)return;let el=null,n=0,stop=0,tm=0;
  const mark=()=>{try{localStorage.setItem(KH,'1')}catch(e){}},rm=()=>{if(el){el.remove();el=null}};
  fab.addEventListener('pointerdown',()=>{mark();rm();stop=1;clearTimeout(tm)});
- const tick=()=>{if(stop||++n>180)return;
+ const tourOn=()=>!!document.getElementById('tour')||(!window.__WS_NOTOUR&&typeof S!=='undefined'&&!!S&&!!S.flags&&!S.flags.tour);
+ const tick=()=>{if(stop)return;if(tourOn()){tm=setTimeout(tick,1200);return}if(++n>180)return;
   const lk=$('#lock'),ov=$('#ov');
   if((window.__WS_NOTOUR&&!window.__WS_FABHINT)||document.hidden||(lk&&!lk.hidden)||(ov&&!ov.hidden)||!fab.getClientRects().length){tm=setTimeout(tick,1000);return}
   stop=1;mark();const r=fab.getBoundingClientRect();el=document.createElement('div');el.id='fabhint';el.setAttribute('role','status');el.textContent='Dica: arraste este botão para onde ficar melhor para você.';

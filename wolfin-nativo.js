@@ -2,7 +2,12 @@
    Resolve o que o WebView do Android não faz sozinho: baixar arquivos (backup, imagem do resumo, lembrete .ics),
    compartilhar arquivos e abrir links externos. Se algo falhar, o app continua funcionando como antes. */
 (function(){'use strict';
-var C=window.Capacitor;if(!C||!(C.isNativePlatform&&C.isNativePlatform()))return;
+/* 0) o WebView mostra um ícone "play" cinza enquanto o vídeo da intro carrega: troca por um quadro azul-marinho do mesmo tom do app */
+try{var POSTER='data:image/gif;base64,R0lGODlhAQABAIAAAAMLIgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
+ var pst=function(v){if(v&&v.tagName==='VIDEO'&&!v.getAttribute('poster'))v.setAttribute('poster',POSTER)};
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){pst(n);if(n.querySelectorAll)n.querySelectorAll('video').forEach(pst)}})})}).observe(document,{childList:true,subtree:true});
+ var cv=document.createElement.bind(document);document.createElement=function(t){var e=cv.apply(document,arguments);if(String(t).toLowerCase()==='video')pst(e);return e}}catch(e){}
+function nativo(C){
 var FS,SH,BR;try{FS=C.registerPlugin('Filesystem');SH=C.registerPlugin('Share');BR=C.registerPlugin('Browser')}catch(e){return}
 function nome(n){return String(n||'wolfin').replace(/[^\w.\- ]+/g,'_').slice(0,80)||'wolfin'}
 function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){var s=String(r.result);ok(s.slice(s.indexOf(',')+1))};r.onerror=function(){no(r.error)};r.readAsDataURL(blob)})}
@@ -23,9 +28,7 @@ try{navigator.canShare=function(d){return !!d&&(!!d.files||!!d.text||!!d.url||!!
 /* 3) window.open de links externos → navegador do sistema */
 var open0=window.open;
 window.open=function(u){try{if(/^https?:\/\//i.test(String(u||''))){BR.open({url:String(u)});return null}}catch(e){}return open0.apply(window,arguments)};
-/* 4) o WebView mostra um ícone "play" cinza enquanto o vídeo da intro carrega: troca por um quadro azul-marinho do mesmo tom do app */
-try{var POSTER='data:image/gif;base64,R0lGODlhAQABAIAAAAMLIgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
- var pst=function(v){if(v&&v.tagName==='VIDEO'&&!v.getAttribute('poster'))v.setAttribute('poster',POSTER)};
- new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){pst(n);if(n.querySelectorAll)n.querySelectorAll('video').forEach(pst)}})})}).observe(document,{childList:true,subtree:true});
- var cv=document.createElement.bind(document);document.createElement=function(t){var e=cv.apply(document,arguments);if(String(t).toLowerCase()==='video')pst(e);return e}}catch(e){}
+}
+/* o Capacitor injeta a ponte dele no início da página; se ainda não chegou, espera um pouco (máx. ~4 s) */
+var tent=0;(function tenta(){var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()){nativo(C);return}if(!C&&++tent<80)setTimeout(tenta,50)})();
 })();
