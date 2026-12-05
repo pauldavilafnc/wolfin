@@ -73,5 +73,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="app-${{ github.run_number }}"
-          gh release create "$TAG" saida/Wolfin.apk --title "Wolfin app Android #${{ github.run_number }} ($TIPO)" --notes "APK $TIPO gerado automaticamente. Instale tocando no arquivo Wolfin.apk." --prerelease
+          gh release create "$TAG" saida/Wolfin.apk --title "Wolfin app Android #${{ github.run_number }} ($TIPO)" --notes "APK $TIPO gerado automaticamente. Instale tocando no arquivo Wolfin.apk." --latest
           
