@@ -23,4 +23,9 @@ try{navigator.canShare=function(d){return !!d&&(!!d.files||!!d.text||!!d.url||!!
 /* 3) window.open de links externos → navegador do sistema */
 var open0=window.open;
 window.open=function(u){try{if(/^https?:\/\//i.test(String(u||''))){BR.open({url:String(u)});return null}}catch(e){}return open0.apply(window,arguments)};
+/* 4) o WebView mostra um ícone "play" cinza enquanto o vídeo da intro carrega: troca por um quadro azul-marinho do mesmo tom do app */
+try{var POSTER='data:image/gif;base64,R0lGODlhAQABAIAAAAMLIgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
+ var pst=function(v){if(v&&v.tagName==='VIDEO'&&!v.getAttribute('poster'))v.setAttribute('poster',POSTER)};
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){pst(n);if(n.querySelectorAll)n.querySelectorAll('video').forEach(pst)}})})}).observe(document,{childList:true,subtree:true});
+ var cv=document.createElement.bind(document);document.createElement=function(t){var e=cv.apply(document,arguments);if(String(t).toLowerCase()==='video')pst(e);return e}}catch(e){}
 })();
