@@ -41,7 +41,10 @@ jobs:
       - name: Compilar
         working-directory: nativo/android
         run: |
-          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then ./gradlew --no-daemon assembleRelease; else ./gradlew --no-daemon assembleDebug; fi
+          # o repositório público de pacotes às vezes responde "429 Too Many Requests"; tenta de novo até 4 vezes
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then T=assembleRelease; else T=assembleDebug; fi
+          for i in 1 2 3 4; do ./gradlew --no-daemon $T && exit 0; echo "tentativa $i falhou; esperando para tentar de novo"; sleep $((i*45)); done
+          exit 1
       - name: Alinhar e assinar
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -74,4 +77,3 @@ jobs:
         run: |
           TAG="app-${{ github.run_number }}"
           gh release create "$TAG" saida/Wolfin.apk --title "Wolfin app Android #${{ github.run_number }} ($TIPO)" --notes "APK $TIPO gerado automaticamente. Instale tocando no arquivo Wolfin.apk." --latest
-          
