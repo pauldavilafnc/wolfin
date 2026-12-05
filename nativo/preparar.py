@@ -11,7 +11,7 @@ def sub1(txt,old,new,qual):
     return txt.replace(old,new,1)
 def fazer_www():
     www=os.path.join(NAT,'www');shutil.rmtree(www,ignore_errors=True);os.makedirs(www)
-    ign=('tests','scripts','nativo','.github','.git','LEIA-ME.md','tests.zip')
+    ign=('icone-app.png','tests','scripts','nativo','.github','.git','LEIA-ME.md','tests.zip')
     for n in os.listdir(RAIZ):
         if n in ign or n.startswith('.'):continue
         p=os.path.join(RAIZ,n)
@@ -32,13 +32,26 @@ def android(vc,vn):
     mf=os.path.join(A,'app','src','main','AndroidManifest.xml');m=open(mf).read()
     if 'screenOrientation' not in m:m=sub1(m,'<activity','<activity android:screenOrientation="portrait"','<activity no manifest')
     open(mf,'w').write(m)
-    # ícone: remove o ícone adaptativo padrão e usa o do Wolfin (PNG em cada densidade)
+    # ícone: a logo oficial (icone-app.png), igual à enviada pelo Paul. Adaptativo (Android 8+) e PNG para Androids antigos
+    lg=Image.open(os.path.join(RAIZ,'icone-app.png')).convert('RGBA')
+    bb=lg.split()[3].point(lambda v:255 if v>200 else 0).getbbox();l,t,r_,b_=bb;cx,cy=(l+r_)/2,(t+b_)/2;lado=max(r_-l,b_-t)
+    def quadro(tam,frac):  # logo centralizada num quadro tam×tam; o quadradinho ocupa 'frac' do quadro
+        k=tam*frac/lado;w=max(1,int(lg.size[0]*k));im=lg.resize((w,w),Image.LANCZOS);q=Image.new('RGBA',(tam,tam),(0,0,0,0))
+        q.paste(im,(int(tam/2-cx*k),int(tam/2-cy*k)),im);return q
+    for d,s_ in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
+        pasta=os.path.join(res,'mipmap-'+d);os.makedirs(pasta,exist_ok=True)
+        for f in('ic_launcher.png','ic_launcher_round.png'):quadro(s_,0.92).save(os.path.join(pasta,f))
+    for d,s_ in {'mdpi':108,'hdpi':162,'xhdpi':216,'xxhdpi':324,'xxxhdpi':432}.items():
+        pasta=os.path.join(res,'mipmap-'+d);quadro(s_,0.70).save(os.path.join(pasta,'ic_launcher_foreground.png'))
     for d in os.listdir(res):
         if d.startswith('mipmap-anydpi'):shutil.rmtree(os.path.join(res,d))
-    ic=Image.open(os.path.join(RAIZ,'icon-maskable-512.png')).convert('RGBA')
-    for d,s in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
-        pasta=os.path.join(res,'mipmap-'+d);os.makedirs(pasta,exist_ok=True)
-        for f in('ic_launcher.png','ic_launcher_round.png','ic_launcher_foreground.png'):ic.resize((s,s),Image.LANCZOS).save(os.path.join(pasta,f))
+    ad=os.path.join(res,'mipmap-anydpi-v26');os.makedirs(ad)
+    xml='<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/ic_launcher_background"/>\n    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n'
+    for f in('ic_launcher.xml','ic_launcher_round.xml'):open(os.path.join(ad,f),'w').write(xml)
+    open(os.path.join(res,'values','ic_launcher_background.xml'),'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0340BA</color>\n</resources>\n')
+    for f in os.listdir(os.path.join(res,'drawable-v24')) if os.path.isdir(os.path.join(res,'drawable-v24')) else []:
+        if f=='ic_launcher_foreground.xml':os.remove(os.path.join(res,'drawable-v24',f))
+    if os.path.isfile(os.path.join(res,'drawable','ic_launcher_background.xml')):os.remove(os.path.join(res,'drawable','ic_launcher_background.xml'))
     # tela de abertura: fundo azul-marinho do Wolfin com o ícone ao centro
     ic2=Image.open(os.path.join(RAIZ,'icon-512.png')).convert('RGBA').resize((220,220),Image.LANCZOS)
     for raiz,_,fs in os.walk(res):
@@ -54,4 +67,4 @@ if __name__=='__main__':
     if a[0]=='www':fazer_www()
     elif a[0]=='android' and len(a)==3:android(a[1],a[2])
     else:die('uso: preparar.py www | android <versionCode> <versionName>')
-  
+         
