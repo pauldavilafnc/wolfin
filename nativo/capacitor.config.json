@@ -1,0 +1,7 @@
+{
+  "appId": "app.wolfin.controle",
+  "appName": "Wolfin",
+  "webDir": "www",
+  "backgroundColor": "#030B22",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+}
