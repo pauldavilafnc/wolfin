@@ -1,3 +1,15 @@
+# v7.54 · App Android nativo (Capacitor, gratuito)
+
+O app de verdade (sem navegador por baixo) é gerado pelo GitHub, de graça, pelo workflow **App Android**.
+
+**Arquivos novos para subir no GitHub:** `wolfin-nativo.js`, `nativo/package.json`, `nativo/capacitor.config.json`, `nativo/preparar.py`, `.github/workflows/android.yml` e o `tests.zip` novo. O `index.html` NÃO muda.
+
+**Gerar o APK:** Actions → App Android → Run workflow. Em ~10 min o `Wolfin.apk` aparece em Releases (página inicial do repositório). Sem as chaves secretas ele sai como APK de TESTE.
+
+**Chaves (uma vez só):** Settings → Secrets and variables → Actions → New repository secret, 4 vezes: `ANDROID_KEYSTORE_BASE64` (texto do arquivo ks_base64.txt), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (wolfin) e `ANDROID_KEY_PASSWORD`. Guarde o arquivo `wolfin.jks` e as senhas fora do GitHub: se perder, não dá para atualizar o app por cima. NUNCA suba keystore/senha para o repositório.
+
+**Migrar os dados:** o app novo (id `app.wolfin.controle`) guarda dados à parte do APK/PWA antigo. No antigo: Exportar backup; no novo: Importar backup.
+
 ## v7.53 — Visual, intro e mascotes (04/12/2026)
 - **Intro em vídeo** (`wolfin-intro.mp4`, ~320 KB, sem áudio): toca 1 vez por sessão, sai com transição suave, e é pulada sozinha se falhar, demorar ou se o aparelho estiver com "reduzir movimento". Toque na tela pula. Fica guardada para funcionar offline.
 - **Tela de PIN nova:** só título, bolinhas, teclado redondo em vidro, digital, "Esqueci o PIN · usar senha" (menor) e o botão sol/lua. Sem logo, mascote, nome ou slogan. Autenticação, biometria e recuperação não mudaram.

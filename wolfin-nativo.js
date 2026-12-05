@@ -1,0 +1,26 @@
+/* Wolfin · ponte nativa (Android/Capacitor). Só faz algo DENTRO do app instalado; no site/PWA não tem efeito algum.
+   Resolve o que o WebView do Android não faz sozinho: baixar arquivos (backup, imagem do resumo, lembrete .ics),
+   compartilhar arquivos e abrir links externos. Se algo falhar, o app continua funcionando como antes. */
+(function(){'use strict';
+var C=window.Capacitor;if(!C||!(C.isNativePlatform&&C.isNativePlatform()))return;
+var FS,SH,BR;try{FS=C.registerPlugin('Filesystem');SH=C.registerPlugin('Share');BR=C.registerPlugin('Browser')}catch(e){return}
+function nome(n){return String(n||'wolfin').replace(/[^\w.\- ]+/g,'_').slice(0,80)||'wolfin'}
+function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){var s=String(r.result);ok(s.slice(s.indexOf(',')+1))};r.onerror=function(){no(r.error)};r.readAsDataURL(blob)})}
+async function gravar(blob,fn){var d=await b64(blob);var r=await FS.writeFile({path:'wolfin/'+nome(fn),data:d,directory:'CACHE',recursive:true});return r.uri}
+async function compartilhar(blob,fn,titulo){var uri=await gravar(blob,fn);await SH.share({title:titulo||nome(fn),files:[uri],dialogTitle:titulo||'Salvar ou enviar'})}
+function toast(m){try{if(typeof window.toast==='function')window.toast(m)}catch(e){}}
+/* 1) "baixar" (link com download + blob:) → abre a folha de compartilhar do Android (Salvar em arquivos, Drive, WhatsApp...) */
+var click0=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){var a=this;
+ if(a.hasAttribute('download')&&/^blob:/.test(a.href||'')){
+  fetch(a.href).then(function(r){return r.blob()}).then(function(b){return compartilhar(b,a.getAttribute('download'))}).catch(function(e){if(!(e&&/cancel/i.test(String(e.message||e))))toast('Não foi possível salvar o arquivo.')});return}
+ return click0.apply(this,arguments)};
+/* 2) navegator.share com arquivos (o WebView não tem) */
+try{navigator.canShare=function(d){return !!d&&(!!d.files||!!d.text||!!d.url||!!d.title)};
+ navigator.share=async function(d){d=d||{};
+  if(d.files&&d.files.length){var f=d.files[0];try{await compartilhar(f,f.name,d.title)}catch(e){if(e&&/cancel/i.test(String(e.message||e))){var x=new Error('cancelado');x.name='AbortError';throw x}throw e}return}
+  await SH.share({title:d.title,text:d.text,url:d.url})}}catch(e){}
+/* 3) window.open de links externos → navegador do sistema */
+var open0=window.open;
+window.open=function(u){try{if(/^https?:\/\//i.test(String(u||''))){BR.open({url:String(u)});return null}}catch(e){}return open0.apply(window,arguments)};
+})();
