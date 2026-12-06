@@ -171,3 +171,31 @@ main>section :is(button,a,input,select,summary):focus-visible{outline:3px solid 
 @media(max-width:375px){.wf-agenda-row{gap:8px}.wf-agenda-money{font-size:11px}.wf-agenda-day{flex-basis:42px}.wf-agenda-card{padding:2px 11px!important}}
 
 #nav .wfnav-ic svg{display:block;width:26px;height:26px;max-width:100%}#nav .wfnav-quick .wfnav-ic svg{width:32px;height:32px;stroke:#fff}
+
+
+/* V5 — fluxo inicial e bloqueio com hierarquia consistente, sem qualquer passo de paleta */
+#lock:not([hidden]){background:var(--bg);background-image:radial-gradient(circle at 85% 8%,color-mix(in srgb,var(--blue) 18%,transparent),transparent 44%),radial-gradient(circle at 9% 90%,color-mix(in srgb,var(--blue2) 9%,transparent),transparent 40%);min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 15px calc(22px + env(safe-area-inset-bottom));}
+#lock .lk{max-width:420px;width:100%;border-radius:29px;padding:26px 23px 23px;background:color-mix(in srgb,var(--card) 87%,transparent);border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 color-mix(in srgb,#fff 15%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#lock .lk h2{font-size:clamp(21px,5.8vw,27px);letter-spacing:-.035em;line-height:1.2;margin:9px 0 10px}
+#lock .lk h2+.lbl{font-size:13px;line-height:1.55;max-width:320px;margin:0 auto 18px!important;text-align:center}
+#lock .lk label{font-size:13px;font-weight:650;color:var(--navy)}
+#lock .lk input{border:1px solid var(--edge);border-radius:15px;background:color-mix(in srgb,var(--card) 91%,var(--blue) 9%);color:var(--navy);min-height:49px}
+#lock .lk input:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+#lock .lk form .b1{min-height:50px;border-radius:16px;background:linear-gradient(135deg,var(--blue2),var(--blue))}
+#lock .lk form .b2,#lock .lk p>.b2{border:1px solid var(--edge);border-radius:14px;background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--navy)}
+#lock .obic{width:51px;height:51px;border-radius:17px;margin:0 auto 10px}
+#lock .obdots{margin:4px auto 10px}
+#lock .obst{font-size:11px;color:var(--gray);letter-spacing:.02em}
+#lock .obhave{margin-top:18px;font-size:12px}
+#lock .obhave .obln{min-height:40px}
+#lock .lk .pw .eyl{min-height:40px}
+/* Apresentação inicial: mantém os três mascotes e mais espaço para suas imagens. */
+#lock.wcar{background-color:#041328;background-image:radial-gradient(ellipse at 82% 10%,rgba(28,111,215,.22),transparent 52%),linear-gradient(165deg,#061b39,#031023)}
+#lock.wcar .wcv{width:min(100%,500px)}
+#lock.wcar .wctx h2{font-size:clamp(21px,5.7vw,26px);line-height:1.2;letter-spacing:-.032em}
+#lock.wcar .wctx p{line-height:1.5;font-size:13px}
+#lock.wcar .wcbt{transition:background .15s,transform .15s}
+#lock.wcar .wcbt:active{transform:scale(.985)}
+@media(max-width:370px){#lock .lk{padding:22px 15px 17px}#lock .lk h2{font-size:21px}}
+@media(max-height:650px){#lock .lk{padding-top:16px;padding-bottom:16px}#lock .obic{width:38px;height:38px;margin-bottom:3px}}
+@media(prefers-reduced-motion:reduce){#lock.wcar .wcbt{transition:none!important}}
