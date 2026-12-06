@@ -74,12 +74,14 @@ header{position:fixed;inset:12px 0 auto;z-index:70}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 16px}
 .fine{font-size:.86rem;color:var(--dim)}.fine a{color:var(--mut)}
 
-/* faixa que corre */
-.mq{border-block:1px solid var(--line);background:rgba(255,255,255,.015);overflow:hidden;padding:15px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.mq div{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite}
-.mq:hover div{animation-play-state:paused}
-.mq span{display:inline-flex;align-items:center;gap:44px;color:var(--mut);font-weight:600;font-size:.95rem;white-space:nowrap;letter-spacing:.02em}
-.mq span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--b);opacity:.7}
+/* faixas de chips: duas linhas, uma vai e outra volta */
+.mqs{display:grid;gap:12px;padding:22px 0;border-block:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq{overflow:hidden}
+.mq>div{display:flex;gap:12px;width:max-content;animation:mq 46s linear infinite}
+.mq.rev>div{animation-direction:reverse;animation-duration:52s}
+.mqs:hover .mq>div{animation-play-state:paused}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));color:var(--ink);font-weight:500;font-size:.98rem;white-space:nowrap}
+.chip svg{width:19px;height:19px;stroke:var(--bl);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 section{padding:96px 0;scroll-margin-top:60px}
@@ -118,15 +120,22 @@ section{padding:96px 0;scroll-margin-top:60px}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:none;width:280px;scroll-snap-align:center;opacity:.38;transform:scale(.86);transition:opacity .4s,transform .4s}
 .slide.on{opacity:1;transform:none}
-.ph{aspect-ratio:390/800;border-radius:38px;padding:8px;background:linear-gradient(160deg,#16275c,#050c26);border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 60px rgba(47,107,255,.14)}
-.ph div{height:100%;border-radius:30px;overflow:hidden;background:#071a52;padding-top:26px;position:relative}
-.ph div::before{content:"";position:absolute;top:8px;left:50%;translate:-50% 0;width:64px;height:16px;border-radius:10px;background:#020611;z-index:2}
-.ph img{width:100%;height:100%!important;object-fit:cover;object-position:top;border-radius:16px 16px 0 0}
+.ph{aspect-ratio:390/800;border-radius:42px;padding:9px;background:linear-gradient(160deg,#252a35,#07090d 55%,#14171d);border:1px solid rgba(255,255,255,.13);box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 70px rgba(47,107,255,.12),inset 0 0 0 2px #000}
+.ph div{height:100%;border-radius:34px;overflow:hidden;background:#040815;padding-top:30px;position:relative}
+.ph div::before{content:"";position:absolute;top:9px;left:50%;translate:-50% 0;width:78px;height:21px;border-radius:12px;background:#000;z-index:2}
+.ph img{width:100%;height:100%!important;object-fit:cover;object-position:top;border-radius:18px 18px 0 0;filter:brightness(.8) contrast(1.05)}
 .cap{text-align:center;margin-top:18px}.cap b{display:block;font-size:1.05rem}.cap span{color:var(--mut);font-size:.9rem}
 .arr{position:absolute;top:42%;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(6,14,38,.8);backdrop-filter:blur(10px);display:none;place-items:center;cursor:pointer;z-index:3;transition:background .2s}
 .arr:hover{background:rgba(47,107,255,.3)}.arr.l{left:max(6px,calc(50% - 480px))}.arr.r{right:max(6px,calc(50% - 480px))}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:8px}.dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(255,255,255,.2);cursor:pointer;padding:0;transition:width .3s,background .3s}.dots button.on{width:26px;background:var(--b)}
 @media(min-width:760px){.arr{display:grid}}
+
+.tabs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 18px 22px;justify-content:flex-start}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);color:var(--mut);font-weight:500;font-size:.97rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tabs button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button:hover{color:#fff;border-color:rgba(120,160,255,.45)}
+.tabs button.on{background:#fff;color:#07102a;border-color:#fff}
+@media(min-width:620px){.tabs{justify-content:center}}
 
 /* aparelhos */
 .dev{display:grid;gap:32px;align-items:center;text-align:center}
@@ -191,6 +200,11 @@ footer{padding:36px 0 56px;color:var(--dim);font-size:.86rem}
  <symbol id="i-finger" viewBox="0 0 24 24"><path d="M12 11a3 3 0 013 3v1M12 11V6.5a1.5 1.5 0 013 0V13M9 14a3 3 0 016 0M8 13v4a5 5 0 005 5h1a5 5 0 005-5v-3"/></symbol>
  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></symbol>
  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+ <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.5-2-.6-1.3.2-2.5 1.6-2.5H17a4 4 0 004-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></symbol>
+ <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+ <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
 </defs></svg>
 
 <div class="bgfx" aria-hidden="true"></div><div class="prog" id="prog" aria-hidden="true"></div>
@@ -225,10 +239,7 @@ footer{padding:36px 0 56px;color:var(--dim);font-size:.86rem}
   </div>
 </div>
 
-<div class="mq" aria-hidden="true"><div>
-  <span>Receitas</span><span>Despesas</span><span>Cartões</span><span>Parcelas</span><span>Dívidas</span><span>Caixinhas</span><span>Metas</span><span>Relatórios</span><span>Backup</span><span>PIN e biometria</span>
-  <span>Receitas</span><span>Despesas</span><span>Cartões</span><span>Parcelas</span><span>Dívidas</span><span>Caixinhas</span><span>Metas</span><span>Relatórios</span><span>Backup</span><span>PIN e biometria</span>
-</div></div>
+<div class="mqs" aria-hidden="true"><div class="mq"><div><span class="chip"><svg><use href="#i-wallet"/></svg>Visão do mês</span><span class="chip"><svg><use href="#i-cal"/></svg>Contas fixas</span><span class="chip"><svg><use href="#i-card"/></svg>Cartões e faturas</span><span class="chip"><svg><use href="#i-card"/></svg>Parcelas no mês certo</span><span class="chip"><svg><use href="#i-pulse"/></svg>Saúde financeira</span><span class="chip"><svg><use href="#i-goal"/></svg>Caixinhas e metas</span><span class="chip"><svg><use href="#i-chart"/></svg>Relatórios do mês</span><span class="chip"><svg><use href="#i-bell"/></svg>Lembretes de vencimento</span><span class="chip"><svg><use href="#i-wallet"/></svg>Visão do mês</span><span class="chip"><svg><use href="#i-cal"/></svg>Contas fixas</span><span class="chip"><svg><use href="#i-card"/></svg>Cartões e faturas</span><span class="chip"><svg><use href="#i-card"/></svg>Parcelas no mês certo</span><span class="chip"><svg><use href="#i-pulse"/></svg>Saúde financeira</span><span class="chip"><svg><use href="#i-goal"/></svg>Caixinhas e metas</span><span class="chip"><svg><use href="#i-chart"/></svg>Relatórios do mês</span><span class="chip"><svg><use href="#i-bell"/></svg>Lembretes de vencimento</span></div></div><div class="mq rev"><div><span class="chip"><svg><use href="#i-palette"/></svg>Tema Azul, Preto ou Branco</span><span class="chip"><svg><use href="#i-moon"/></svg>Modo claro e escuro</span><span class="chip"><svg><use href="#i-finger"/></svg>PIN e biometria</span><span class="chip"><svg><use href="#i-eye"/></svg>Ocultar valores</span><span class="chip"><svg><use href="#i-save"/></svg>Backup em arquivo</span><span class="chip"><svg><use href="#i-calc"/></svg>Calculadora embutida</span><span class="chip"><svg><use href="#i-note"/></svg>Anotações e tarefas</span><span class="chip"><svg><use href="#i-wallet"/></svg>Previsão até o fim do mês</span><span class="chip"><svg><use href="#i-palette"/></svg>Tema Azul, Preto ou Branco</span><span class="chip"><svg><use href="#i-moon"/></svg>Modo claro e escuro</span><span class="chip"><svg><use href="#i-finger"/></svg>PIN e biometria</span><span class="chip"><svg><use href="#i-eye"/></svg>Ocultar valores</span><span class="chip"><svg><use href="#i-save"/></svg>Backup em arquivo</span><span class="chip"><svg><use href="#i-calc"/></svg>Calculadora embutida</span><span class="chip"><svg><use href="#i-note"/></svg>Anotações e tarefas</span><span class="chip"><svg><use href="#i-wallet"/></svg>Previsão até o fim do mês</span></div></div></div>
 
 <!-- O QUE ENTREGA -->
 <section id="entrega"><div class="wrap">
@@ -254,15 +265,15 @@ footer{padding:36px 0 56px;color:var(--dim);font-size:.86rem}
   <div class="sh rv"><span class="tag"><i></i>Por dentro</span><h2>Simples de usar, <span class="soft">do primeiro toque.</span></h2></div>
 </div>
 <div class="car rv" id="car" aria-roledescription="carrossel" aria-label="Telas do aplicativo">
+  <div class="tabs" id="dt" role="tablist" aria-label="Escolher tela"></div>
   <button class="arr l" id="pv" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="track" id="tr">
-    <figure class="slide"><div class="ph"><div><img src="lp-home.webp" alt="Tela inicial do Wolfin com saldo, entradas e saídas do mês" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Início</b><span>Saldo e próximos compromissos</span></figcaption></figure>
-    <figure class="slide"><div class="ph"><div><img src="lp-despesas.webp" alt="Tela de despesas com contas fixas e status de pagamento" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Despesas</b><span>Cada conta com data e status</span></figcaption></figure>
-    <figure class="slide"><div class="ph"><div><img src="lp-relatorios.webp" alt="Tela de relatórios com a situação financeira do mês" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Relatórios</b><span>Como está o seu mês, em um selo</span></figcaption></figure>
-    <figure class="slide"><div class="ph"><div><img src="lp-caixinhas.webp" alt="Tela de caixinhas com metas e progresso" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Caixinhas</b><span>Metas com progresso visível</span></figcaption></figure>
+    <figure class="slide" data-l="Início" data-i="wallet"><div class="ph"><div><img src="lp-home.webp" alt="Tela inicial do Wolfin com saldo, entradas e saídas do mês" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Início</b><span>Saldo e próximos compromissos</span></figcaption></figure>
+    <figure class="slide" data-l="Despesas" data-i="cal"><div class="ph"><div><img src="lp-despesas.webp" alt="Tela de despesas com contas fixas e status de pagamento" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Despesas</b><span>Cada conta com data e status</span></figcaption></figure>
+    <figure class="slide" data-l="Relatórios" data-i="chart"><div class="ph"><div><img src="lp-relatorios.webp" alt="Tela de relatórios com a situação financeira do mês" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Relatórios</b><span>Como está o seu mês, em um selo</span></figcaption></figure>
+    <figure class="slide" data-l="Caixinhas" data-i="goal"><div class="ph"><div><img src="lp-caixinhas.webp" alt="Tela de caixinhas com metas e progresso" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Caixinhas</b><span>Metas com progresso visível</span></figcaption></figure>
   </div>
   <button class="arr r" id="nx" aria-label="Próxima"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div class="dots" id="dt" role="tablist" aria-label="Escolher tela"></div>
 </div></section>
 
 <!-- APARELHOS -->
@@ -347,8 +358,8 @@ footer{padding:36px 0 56px;color:var(--dim);font-size:.86rem}
  }
  /* carrossel */
  var tr=$('tr'),sl=[].slice.call(tr.children),dt=$('dt'),cur=0,timer=null,paused=false;
- sl.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Tela '+(i+1));b.onclick=function(){go(i)};dt.appendChild(b)});
- function mark(){var c=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;sl.forEach(function(s,i){var d=Math.abs(s.offsetLeft+s.offsetWidth/2-c);if(d<bd){bd=d;best=i}});cur=best;sl.forEach(function(s,i){s.classList.toggle('on',i===best)});[].forEach.call(dt.children,function(b,i){b.classList.toggle('on',i===best)})}
+ sl.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<svg><use href="#i-'+s.dataset.i+'"/></svg>'+s.dataset.l;b.onclick=function(){go(i)};dt.appendChild(b)});
+ function mark(){var c=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;sl.forEach(function(s,i){var d=Math.abs(s.offsetLeft+s.offsetWidth/2-c);if(d<bd){bd=d;best=i}});cur=best;sl.forEach(function(s,i){s.classList.toggle('on',i===best)});[].forEach.call(dt.children,function(b,i){b.classList.toggle('on',i===best);b.setAttribute('aria-selected',i===best)});var ab=dt.children[best];if(ab&&dt.scrollWidth>dt.clientWidth)dt.scrollTo({left:ab.offsetLeft-dt.clientWidth/2+ab.offsetWidth/2,behavior:'smooth'})}
  function go(i){i=(i+sl.length)%sl.length;var s=sl[i];tr.scrollTo({left:s.offsetLeft+s.offsetWidth/2-tr.clientWidth/2,behavior:RM?'auto':'smooth'})}
  var raf;tr.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(mark)},{passive:true});
  $('pv').onclick=function(){go(cur-1)};$('nx').onclick=function(){go(cur+1)};
