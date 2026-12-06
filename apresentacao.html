@@ -20,7 +20,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:400 16.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
-img{max-width:100%;display:block}a{color:inherit}button{font:inherit;color:inherit}
+img{max-width:100%;height:auto;display:block}a{color:inherit}button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--bl);outline-offset:3px;border-radius:8px}
 .wrap{width:min(var(--wrap),100% - 36px);margin-inline:auto}
 h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:700}
@@ -64,7 +64,7 @@ header{position:fixed;inset:12px 0 auto;z-index:70}
  background:linear-gradient(180deg,#5d8dff 0%,#2350d6 46%,rgba(14,32,110,.35) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(47,107,255,.25))}
 .aura{position:absolute;left:50%;top:46%;translate:-50% -50%;width:min(620px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.34),rgba(20,52,160,.1) 52%,transparent 70%)}
 .wolfwrap{position:absolute;left:50%;top:0;bottom:0;translate:-50% 0;height:100%;aspect-ratio:958/1584;max-width:78%;will-change:transform}
-.wolf{height:100%;width:100%;object-fit:contain;animation:flt 6.5s ease-in-out infinite;transform-origin:50% 60%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.wolf{height:100%!important;width:100%;object-fit:contain;animation:flt 6.5s ease-in-out infinite;transform-origin:50% 60%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
 .floor{position:absolute;left:50%;bottom:-6px;translate:-50% 0;width:46%;height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,120,255,.5),transparent 70%);filter:blur(8px);animation:shd 6.5s ease-in-out infinite}
 @keyframes flt{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-18px) rotate(.8deg)}}
 @keyframes shd{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.8);opacity:.5}}
@@ -121,7 +121,7 @@ section{padding:96px 0;scroll-margin-top:60px}
 .ph{aspect-ratio:390/800;border-radius:38px;padding:8px;background:linear-gradient(160deg,#16275c,#050c26);border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 60px rgba(47,107,255,.14)}
 .ph div{height:100%;border-radius:30px;overflow:hidden;background:#071a52;padding-top:26px;position:relative}
 .ph div::before{content:"";position:absolute;top:8px;left:50%;translate:-50% 0;width:64px;height:16px;border-radius:10px;background:#020611;z-index:2}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:16px 16px 0 0}
+.ph img{width:100%;height:100%!important;object-fit:cover;object-position:top;border-radius:16px 16px 0 0}
 .cap{text-align:center;margin-top:18px}.cap b{display:block;font-size:1.05rem}.cap span{color:var(--mut);font-size:.9rem}
 .arr{position:absolute;top:42%;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(6,14,38,.8);backdrop-filter:blur(10px);display:none;place-items:center;cursor:pointer;z-index:3;transition:background .2s}
 .arr:hover{background:rgba(47,107,255,.3)}.arr.l{left:max(6px,calc(50% - 480px))}.arr.r{right:max(6px,calc(50% - 480px))}
@@ -130,7 +130,7 @@ section{padding:96px 0;scroll-margin-top:60px}
 
 /* aparelhos */
 .dev{display:grid;gap:32px;align-items:center;text-align:center}
-.dev img{width:min(900px,100%);margin-inline:auto;filter:drop-shadow(0 40px 60px rgba(20,52,160,.35))}
+.dev img{width:min(900px,100%);height:auto;margin-inline:auto;filter:drop-shadow(0 40px 60px rgba(20,52,160,.35))}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .chips span{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:.9rem;color:var(--mut);font-weight:500}
 .chips b{color:var(--ink)}
@@ -211,7 +211,7 @@ footer{padding:36px 0 56px;color:var(--dim);font-size:.86rem}
   <div class="stage" id="stage">
     <div class="aura"></div>
     <div class="bigname" aria-hidden="true">WOLFIN</div>
-    <div class="wolfwrap" id="wolfwrap"><img class="wolf" src="lp-lobo.webp" alt="Mascote lobo do Wolfin flutuando" width="600" height="992" fetchpriority="high"><div class="floor"></div></div>
+    <div class="wolfwrap" id="wolfwrap"><img class="wolf" src="lp-lobo.webp" alt="Mascote lobo do Wolfin flutuando" width="604" height="1000" fetchpriority="high"><div class="floor"></div></div>
   </div>
   <div class="wrap hcopy rv">
     <span class="tag"><i></i>Controle financeiro pessoal</span>
@@ -256,10 +256,10 @@ footer{padding:36px 0 56px;color:var(--dim);font-size:.86rem}
 <div class="car rv" id="car" aria-roledescription="carrossel" aria-label="Telas do aplicativo">
   <button class="arr l" id="pv" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="track" id="tr">
-    <figure class="slide"><div class="ph"><div><img src="lp-home.webp" alt="Tela inicial do Wolfin com saldo, entradas e saídas do mês" width="560" height="1212" loading="lazy"></div></div><figcaption class="cap"><b>Início</b><span>Saldo e próximos compromissos</span></figcaption></figure>
-    <figure class="slide"><div class="ph"><div><img src="lp-despesas.webp" alt="Tela de despesas com contas fixas e status de pagamento" width="560" height="1212" loading="lazy"></div></div><figcaption class="cap"><b>Despesas</b><span>Cada conta com data e status</span></figcaption></figure>
-    <figure class="slide"><div class="ph"><div><img src="lp-relatorios.webp" alt="Tela de relatórios com a situação financeira do mês" width="560" height="1212" loading="lazy"></div></div><figcaption class="cap"><b>Relatórios</b><span>Como está o seu mês, em um selo</span></figcaption></figure>
-    <figure class="slide"><div class="ph"><div><img src="lp-caixinhas.webp" alt="Tela de caixinhas com metas e progresso" width="560" height="1212" loading="lazy"></div></div><figcaption class="cap"><b>Caixinhas</b><span>Metas com progresso visível</span></figcaption></figure>
+    <figure class="slide"><div class="ph"><div><img src="lp-home.webp" alt="Tela inicial do Wolfin com saldo, entradas e saídas do mês" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Início</b><span>Saldo e próximos compromissos</span></figcaption></figure>
+    <figure class="slide"><div class="ph"><div><img src="lp-despesas.webp" alt="Tela de despesas com contas fixas e status de pagamento" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Despesas</b><span>Cada conta com data e status</span></figcaption></figure>
+    <figure class="slide"><div class="ph"><div><img src="lp-relatorios.webp" alt="Tela de relatórios com a situação financeira do mês" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Relatórios</b><span>Como está o seu mês, em um selo</span></figcaption></figure>
+    <figure class="slide"><div class="ph"><div><img src="lp-caixinhas.webp" alt="Tela de caixinhas com metas e progresso" width="560" height="1211" loading="lazy"></div></div><figcaption class="cap"><b>Caixinhas</b><span>Metas com progresso visível</span></figcaption></figure>
   </div>
   <button class="arr r" id="nx" aria-label="Próxima"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="dots" id="dt" role="tablist" aria-label="Escolher tela"></div>
@@ -267,8 +267,8 @@ footer{padding:36px 0 56px;color:var(--dim);font-size:.86rem}
 
 <!-- APARELHOS -->
 <section style="padding-top:30px"><div class="wrap dev">
-  <div class="rv"><span class="tag"><i></i>Em qualquer tela</span><h2 style="margin:16px 0 0">No celular, no tablet <span class="soft">e no computador.</span></h2></div>
-  <img class="rv" src="lp-aparelhos.webp" alt="Wolfin em um tablet, um celular e um notebook" width="1400" height="788" loading="lazy">
+  <div class="rv"><span class="tag"><i></i>Em qualquer tela</span><h2 style="margin:16px 0 0">No celular <span class="soft">e no computador.</span></h2></div>
+  <img class="rv" src="lp-aparelhos.webp" alt="Wolfin em um celular e um notebook" width="1400" height="831" loading="lazy">
   <div><div class="chips rv"><span><b>Android</b> · instale o APK</span><span><b>iPhone</b> · adicione à tela inicial</span><span><b>Computador</b> · abra no navegador</span></div><p class="note">Imagem ilustrativa.</p></div>
 </div></section>
 
