@@ -199,3 +199,11 @@ main>section :is(button,a,input,select,summary):focus-visible{outline:3px solid 
 @media(max-width:370px){#lock .lk{padding:22px 15px 17px}#lock .lk h2{font-size:21px}}
 @media(max-height:650px){#lock .lk{padding-top:16px;padding-bottom:16px}#lock .obic{width:38px;height:38px;margin-bottom:3px}}
 @media(prefers-reduced-motion:reduce){#lock.wcar .wcbt{transition:none!important}}
+
+/* V6 — estados de salvamento e erros legíveis em todos os formulários financeiros */
+#ov form button[type=submit]:disabled{opacity:.63;cursor:progress;filter:saturate(.7)}
+#ov form button[aria-busy=true]{position:relative;padding-right:42px}
+#ov form button[aria-busy=true]::after{content:"";position:absolute;right:14px;top:calc(50% - 8px);width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:wf-save-spin .7s linear infinite}
+@keyframes wf-save-spin{to{transform:rotate(360deg)}}
+#ov form .err:not(:empty){display:block;margin:10px 0;padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--red) 12%,transparent);border:1px solid color-mix(in srgb,var(--red) 28%,transparent);color:var(--navy);font-size:13px;line-height:1.45}
+@media(prefers-reduced-motion:reduce){#ov form button[aria-busy=true]::after{animation:none}}

@@ -1730,7 +1730,18 @@ let FDEL=null;
 function form(title,fields,onsave){
  const o=$('#ov');o.innerHTML=`<div class="sheet"><h3>${esc(title)}</h3><form id="f" autocomplete="off">${fields.map(f=>f.t==='cal'?calHtml(f):f.t==='ic'?icHtml(f):`<label>${esc(f.l)}${f.t==='sel'?`<select name="${f.k}">${f.o.map(([v,t])=>`<option value="${v}"${String(v)===String(f.v)?' selected':''}>${esc(t)}</option>`).join('')}</select>`:
  `<input name="${f.k}" type="${f.t==='date'||f.t==='month'?f.t:f.t==='pw'?'password':'text'}"${f.t==='pw'?` autocomplete="${f.ac||'off'}"`:''}${f.t==='money'?' inputmode="decimal"':f.t==='num'?' inputmode="numeric"':''} value="${esc(f.v??'')}"${f.p?` placeholder="${esc(f.p)}"`:''}>`}</label>`).join('')}<div class="err" role="alert" id="er"></div><div class="btns"><button type="button" class="b2" data-act="close">Cancelar</button><button class="b1" type="submit">Salvar</button></div>${FDEL?`<button type="button" class="b2 full neg fdel" data-act="${FDEL[0]}" data-id="${FDEL[1]}">${esc(FDEL[2])}</button>`:''}</form></div>`;FDEL=null;
- o.hidden=false;o.querySelectorAll('.calw').forEach(calMount);$('#f').onsubmit=e=>{e.preventDefault();Promise.resolve(onsave(Object.fromEntries(new FormData(e.target)))).then(r=>{if(r){const e=$('#er');if(e)e.textContent=r}else{closeOv();snd('ok')}})}}
+ o.hidden=false;o.querySelectorAll('.calw').forEach(calMount);
+ // Uma operação financeira por envio. Um toque duplo não pode cadastrar duas vezes.
+ const f=$('#f'),saveBtn=f.querySelector('button[type=submit]');let saving=false;
+ f.onsubmit=async e=>{e.preventDefault();if(saving)return;
+  saving=true;saveBtn.disabled=true;saveBtn.setAttribute('aria-busy','true');
+  const er=f.querySelector('#er');if(er)er.textContent='';
+  try{
+   const result=await onsave(Object.fromEntries(new FormData(f)));
+   if(result){if(er)er.textContent=String(result)}else{if(o.contains(f)){closeOv();snd('ok')}}
+  }catch(err){console.error('Falha ao salvar formulário:',err);if(er)er.textContent='Não foi possível salvar. Confira os dados e tente novamente.'}
+  finally{saving=false;if(o.contains(f)){saveBtn.disabled=false;saveBtn.removeAttribute('aria-busy')}}
+ };}
 function ask(msg,ok){pend=ok;$('#ov').innerHTML=`<div class="sheet"><h3>Confirmar</h3><p style="margin-bottom:14px">${esc(msg)}</p><div class="btns"><button class="b2" data-act="close">Cancelar</button><button class="b1" data-act="yes" style="background:#DC2626">Confirmar</button></div></div>`;$('#ov').hidden=false}
 const money=(v,req)=>{const c=parseMoney(v);if(Number.isNaN(c))return{e:'Valor inválido.'};if(c==null)return req?{e:'Informe um valor.'}:{c:null};if(req&&c<=0)return{e:'O valor deve ser maior que zero.'};return{c}};
 const dOk=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&new Date(s+'T12:00:00').toISOString().slice(0,10)===s;
