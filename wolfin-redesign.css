@@ -150,3 +150,24 @@ main>section :is(button,a,input,select,summary):focus-visible{outline:3px solid 
 #s-news .nws .ncc .nck b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 #s-home .wf-section-title+.card{margin-top:0}
 @media(max-width:350px){.wf-fin-summary{padding:17px 13px}.wf-fin-stats b{font-size:13px}.wf-section-title{font-size:15px}}
+
+/* V4 · agenda financeira com informação progressiva */
+.wf-agenda-note{color:var(--gray);font-size:12px;line-height:1.55;padding:12px 14px;border:1px solid var(--edge);border-radius:15px;background:color-mix(in srgb,var(--card) 86%,transparent);margin-bottom:16px}
+.wf-agenda-card{padding:2px 16px!important}
+.wf-agenda-row{display:flex;align-items:center;gap:12px;padding:14px 0;min-width:0}
+.wf-agenda-row+.wf-agenda-row{border-top:1px solid var(--edge)}
+.wf-agenda-day{flex:0 0 47px;min-height:49px;background:color-mix(in srgb,var(--blue) 13%,var(--card));border:1px solid var(--edge);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;color:var(--navy)}
+.wf-agenda-day strong{font-size:18px}.wf-agenda-day small{font-size:10px;color:var(--gray)}
+.wf-agenda-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.wf-agenda-info strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere;color:var(--navy)}
+.wf-agenda-info small{font-size:11px;color:var(--gray)}
+.wf-agenda-money{flex:0 0 auto;max-width:42%;font-size:13px;font-weight:760;white-space:nowrap;letter-spacing:-.025em}
+.wf-agenda-more{width:100%;border:0;border-top:1px solid var(--edge);background:none;color:var(--blue2);font-weight:760;min-height:48px;text-align:center}
+.wf-agenda-open{width:100%;display:flex;align-items:center;gap:13px;text-align:left;color:var(--navy);background:var(--gbg);border:1px solid var(--edge);border-radius:19px;padding:13px 15px;min-height:73px;box-shadow:var(--shadow)}
+.wf-agenda-open>span:nth-child(2){flex:1;display:grid;gap:4px}.wf-agenda-open strong{font-size:13px}.wf-agenda-open small{font-size:11px;color:var(--gray)}
+.wf-agenda-icon{display:grid;place-items:center;flex:0 0 41px;width:41px;height:41px;font-size:24px;background:color-mix(in srgb,var(--blue) 20%,var(--card));border-radius:13px;color:var(--blue2)}
+.wf-fin-agenda{margin:15px 0 6px}
+#s-agenda .wf-section-title{margin-top:20px}
+@media(max-width:375px){.wf-agenda-row{gap:8px}.wf-agenda-money{font-size:11px}.wf-agenda-day{flex-basis:42px}.wf-agenda-card{padding:2px 11px!important}}
+
+#nav .wfnav-ic svg{display:block;width:26px;height:26px;max-width:100%}#nav .wfnav-quick .wfnav-ic svg{width:32px;height:32px;stroke:#fff}
