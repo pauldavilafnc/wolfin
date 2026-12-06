@@ -1,6 +1,32 @@
 {
- "at": "2026-12-06T01:12-03:00",
+ "at": "2026-12-06T04:27-03:00",
  "items": [
+  {
+   "c": "br",
+   "t": "Produção de maracujá cresce perto de grandes cidades no ES e vira alternativa de renda para agricultores",
+   "f": "G1 Economia",
+   "d": "2026-12-06",
+   "h": "04:00",
+   "u": "https://g1.globo.com/es/espirito-santo/agronegocios/noticia/2026/12/06/producao-de-maracuja-cresce-perto-de-grandes-cidades-no-es-e-vira-alternativa-de-renda-para-agricultores.ghtml",
+   "s": "Produção de maracujá ganha destaque na Grande Vitória Tradicionalmente concentrada no Norte do Espírito Santo, a produção de maracujá vem ganhando espaço também na Região Metropolitana de Vitória. Perto de grandes cidades e do…"
+  },
+  {
+   "c": "mu",
+   "t": "China tenta proibir que pessoas se apaixonem por robôs",
+   "f": "G1 Economia",
+   "d": "2026-12-06",
+   "h": "03:00",
+   "u": "https://g1.globo.com/tecnologia/noticia/2026/12/06/china-tenta-proibir-que-pessoas-se-apaixonem-por-robos.ghtml"
+  },
+  {
+   "c": "br",
+   "t": "Como a Nvidia virou uma máquina de fazer dinheiro avaliada em trilhões de dólares",
+   "f": "G1 Economia",
+   "d": "2026-12-06",
+   "h": "03:00",
+   "u": "https://g1.globo.com/tecnologia/noticia/2026/12/06/como-a-nvidia-virou-uma-maquina-de-fazer-dinheiro-avaliada-em-trilhoes-de-dolares.ghtml",
+   "s": "Nvidia anuncia volta de Jensen Huang ao comando da empresa A Nvidia é uma das empresas de tecnologia mais influentes do mundo. Ela fornece os microchips e a tecnologia de computação responsáveis pelo boom da inteligência…"
+  },
   {
    "c": "br",
    "t": "Mega-Sena 3095 pode pagar R$ 130 milhões neste domingo; g1 transmite ao vivo",
@@ -56,15 +82,6 @@
    "s": "O mercado de criptomoedas perdeu US$ 242 bilhões em menos de 24 horas depois que o governo dos Estados Unidos alertou que ferramentas de inteligência artificial encontraram falhas nos sistemas que protegem dados na internet…"
   },
   {
-   "c": "mu",
-   "t": "Como a Nvidia virou uma máquina de fazer dinheiro avaliada em trilhões de dólares",
-   "f": "BBC News Brasil",
-   "d": "2026-12-05",
-   "h": "12:08",
-   "u": "https://www.bbc.com/portuguese/articles/cmlywdjn8j5wo?at_medium=RSS&at_campaign=rss",
-   "s": "Em poucos anos, a empresa fabricante de chips cresceu até se tornar uma das empresas de tecnologia mais importantes do mundo. A BBC detalha como tudo isso aconteceu."
-  },
-  {
    "c": "br",
    "t": "Berço da futura Transoceânica, Ilhéus já sente impactos do projeto",
    "f": "Agência Brasil",
@@ -90,24 +107,6 @@
    "h": "09:29",
    "u": "https://g1.globo.com/mundo/blog/sandra-cohen/post/2026/12/05/de-billie-holiday-a-condenados-por-trafico-sonegacao-fiscal-e-crimes-ambientais-a-extensa-lista-de-perdoados-por-trump.ghtml",
    "s": "A cantora Billie Holiday Reprodução: TV Globo No novo lote de 63 indultos e comutações de penas assinados pelo presidente Donald Trump, há condenados por tráfico de drogas, crimes ambientais e sonegadores fiscais. Com isso, ele…"
-  },
-  {
-   "c": "br",
-   "t": "Binance anuncia programa de US$ 10 milhões para proteger criptomoedas de ameaças da IA",
-   "f": "G1 Economia",
-   "d": "2026-12-05",
-   "h": "05:42",
-   "u": "https://g1.globo.com/economia/noticia/2026/12/05/binance-anuncia-programa-de-us-10-milhoes-para-proteger-criptomoedas-de-ameacas-da-ia.ghtml",
-   "s": "Binance teve US$ 6,3 bilhões em ativos de criptomoedas roubados. REUTERS/Dado Ruvic/Ilustração A Binance anunciou neste sábado (5) um programa de US$ 10 milhões (R$ 50 milhões) para ajudar o setor de criptomoedas a se preparar…"
-  },
-  {
-   "c": "br",
-   "t": "Um banqueiro na Fazenda: como Trabuco pode ajudar o governo a reduzir o endividamento?",
-   "f": "G1 Economia",
-   "d": "2026-12-05",
-   "h": "05:00",
-   "u": "https://g1.globo.com/economia/noticia/2026/12/05/um-banqueiro-na-fazenda-como-trabuco-pode-ajudar-o-governo-a-reduzir-o-endividamento.ghtml",
-   "s": "Luiz Carlos Trabuco faz primeiro discurso depois de ser escolhido ministro da Fazenda A escolha de Luiz Carlos Trabuco como ministro da Fazenda repercutiu positivamente no mercado financeiro e entre economistas, que esperam maior…"
   },
   {
    "c": "mu",
