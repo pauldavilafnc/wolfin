@@ -5,7 +5,7 @@
    Este arquivo só cria, lê e apaga caches com essa identificação (e o nome antigo wallstreet-vN usado
    por versões anteriores deste app). Caches de outros projetos do mesmo domínio nunca são tocados.
    Não guarda dados financeiros (eles ficam no localStorage). */
-const VERSAO = '30';
+const VERSAO = '31';
 const ESCOPO = new URL(self.registration.scope).pathname;            // ex.: /wallstreet/
 const PREFIXO = 'wallstreet::' + ESCOPO + '::';
 const CACHE = PREFIXO + 'v' + VERSAO;
@@ -64,10 +64,25 @@ async function responder(e, r) {
     return res;
   });
   e.waitUntil(rede.catch(() => {}));
+  // O limite de espera deve sempre devolver uma resposta, mesmo sem cache.
+  // Antes, na ausência de cópia local, o timer não resolvia a Promise: com uma
+  // conexão pendurada, a tela ficava carregando indefinidamente.
+  let timer;
+  const limite = new Promise(resolve => {
+    timer = setTimeout(async () => {
+      const copia = await guardada(r);
+      resolve(copia || new Response('Sem conexão e sem cópia guardada deste arquivo.', {
+        status: 503, statusText: 'Offline',
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      }));
+    }, ESPERA_REDE);
+  });
   try {
-    return await Promise.race([rede, new Promise(ok => setTimeout(async () => { const x = await guardada(r); if (x) ok(x); }, ESPERA_REDE))]);
+    return await Promise.race([rede, limite]);
   } catch (_) {
     return (await guardada(r)) || new Response('Sem conexão e sem cópia guardada deste arquivo.', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  } finally {
+    clearTimeout(timer);
   }
 }
 
