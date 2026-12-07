@@ -830,7 +830,7 @@ v.src="wolfin-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var 
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Wolfin atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.55 · Redesign V14 · 06/12/2026';
+const KEY='wallstreet.v1',BUILD='7.56 · Redesign V15 · 06/12/2026';
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -2663,9 +2663,26 @@ document.addEventListener('keydown',e=>{if(LK.hidden||!LK.querySelector('.qkp'))
 function qkOffer(cb){if(!hasCrypto||!SECMODE||!DEK||qkHas()||((window.__WS_NOTOUR||navigator.webdriver)&&!window.__WS_QK)){cb&&cb();return}
  if(localStorage.getItem(QKASK)){cb&&cb();return}viewPinNew(cb)}
 async function lockNow(){try{await persistQ}catch(e){}location.reload()}
-async function finishSetup(st,u,p){STALE=false;STALEW=0;await gClear();localStorage.setItem(SECK,JSON.stringify(st.sec));
- const chk=await tryPw(st.sec,u,p);if(!chk||JSON.stringify(chk.data)!==(st.snap||JSON.stringify(S))){localStorage.removeItem(SECK);throw new Error('verificação')}
- SECOBJ=st.sec;SEC0=st.sec;DEK=chk.dek;SECMODE=true;Object.keys(localStorage).filter(k=>k===KEY||k.startsWith(KEY+'.pre-v2')||k.startsWith(KEY+'.invalido-')).forEach(k=>localStorage.removeItem(k));persist();markWelcomed();WEL.on=false}
+/* V15: a cópia legível só pode ser removida após confirmar que o registro
+   cifrado foi realmente persistido e pode ser aberto com a senha escolhida.
+   Alguns armazenamentos falham silenciosamente ou ficam sem espaço. */
+async function finishSetup(st,u,p){
+ const serialized=JSON.stringify(st.sec),previous=localStorage.getItem(SECK);
+ const chk=await tryPw(st.sec,u,p);
+ if(!chk||JSON.stringify(chk.data)!==(st.snap||JSON.stringify(S)))throw new Error('Não foi possível verificar os dados protegidos');
+ try{
+  localStorage.setItem(SECK,serialized);
+  if(localStorage.getItem(SECK)!==serialized)throw new Error('A gravação criptografada não foi confirmada');
+ }catch(e){
+  /* Reversão: nunca apagar a cópia sem senha após erro na gravação. */
+  try{if(previous===null)localStorage.removeItem(SECK);else localStorage.setItem(SECK,previous)}catch(x){}
+  throw new Error('Não foi possível salvar a proteção. Seus dados anteriores foram preservados.');
+ }
+ STALE=false;STALEW=0;await gClear();
+ SECOBJ=st.sec;SEC0=st.sec;DEK=chk.dek;SECMODE=true;
+ /* A escrita já contém a versão completa dos dados; só agora remover texto legível. */
+ Object.keys(localStorage).filter(k=>k===KEY||k.startsWith(KEY+'.pre-v2')||k.startsWith(KEY+'.invalido-')).forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});
+ persist();markWelcomed();WEL.on=false}
 LK.addEventListener('click',async e=>{const b=e.target.closest('[data-lk]');if(!b)return;const a=b.dataset.lk;if(a==='pinback'){viewPin();return}if(a==='pk'||a==='pdel'||a==='pbio'||a==='qklen'||a==='qkskip'||a==='qkbio'||a==='qkskip2'){qkAct(a,b);return}
  if(a==='eye'){const i=b.parentElement.querySelector('input'),sh=i.type==='password';const fm=b.closest('form');(fm&&(fm.id==='sf'||fm.id==='rf')?fm.querySelectorAll('input[name=p],input[name=c]'):[i]).forEach(x=>{x.type=sh?'text':'password'});b.classList.toggle('on',i.type==='text');b.setAttribute('aria-pressed',i.type==='text'?'true':'false');}
  else if(a==='theme')lockTheme();else if(a==='rec')viewRecover();else if(a==='back')viewLogin();else if(a==='skip'){try{localStorage.setItem('wallstreet.secskip','1')}catch(x){}if(FIRST||WEL.on){achCheck(true);markWelcomed();WEL.on=false;save();closeLk();render();toast('Tudo pronto!')}else closeLk()}else if(a==='cancel')closeLk();
