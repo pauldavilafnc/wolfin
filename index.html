@@ -830,7 +830,7 @@ v.src="wolfin-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var 
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Wolfin atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='Redesign V13 · 06/12/2026';
+const KEY='wallstreet.v1',BUILD='7.55 · Redesign V14 · 06/12/2026';
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -2722,9 +2722,29 @@ function newCodeForm(){form('Gerar novo código de recuperação',[{k:'cur',l:'S
 function offForm(){form('Remover proteção',[{k:'cur',l:'Senha atual',t:'pw',ac:'current-password'}],async v=>{
  if(secBusy)return'Aguarde…';secBusy=true;try{{const e=await gCheckPw(v.cur);if(e)return e}
   await persistQ;const plain=JSON.stringify(S);
-  try{localStorage.setItem(KEY,plain);if(localStorage.getItem(KEY)!==plain)throw Error('Não foi possível conferir a cópia sem senha');
-   localStorage.removeItem(SECK);if(localStorage.getItem(SECK)!==null)throw Error('Não foi possível remover a proteção antiga')
-  }catch(e){return'Não foi possível concluir a remoção da proteção. Os dados protegidos permanecem disponíveis. Verifique o armazenamento e tente novamente.'}
+  /* V14: se a remoção da cópia criptografada falhar, não deixar uma
+     cópia legível ao lado das credenciais ainda ativas. */
+  try{
+   localStorage.setItem(KEY,plain);
+   if(localStorage.getItem(KEY)!==plain)throw Error('Falha na conferência da cópia sem senha');
+  }catch(e){
+   try{if(localStorage.getItem(SECK)!==null)localStorage.removeItem(KEY)}catch(x){}
+   return'Não foi possível gravar e conferir a cópia sem senha. A proteção foi mantida.'
+  }
+  try{
+   localStorage.removeItem(SECK);
+   if(localStorage.getItem(SECK)!==null)throw Error('Não foi possível remover o registro criptografado');
+  }catch(e){
+   /* Só apaga a cópia legível se a versão criptografada ainda existir.
+      Se a remoção já aconteceu, a cópia legível é a única restante. */
+   let encryptedStillExists=true;
+   try{encryptedStillExists=localStorage.getItem(SECK)!==null}catch(x){}
+   if(encryptedStillExists){
+    try{localStorage.removeItem(KEY)}catch(x){}
+    return'Não foi possível remover a proteção. A cópia sem senha foi descartada; seus dados protegidos continuam disponíveis.';
+   }
+   /* A remoção foi efetivada, apesar de erro na conferência. */
+  }
   qkDrop();SECMODE=false;DEK=null;SECOBJ=null;SEC0=null;toast('Proteção removida — dados voltaram a ficar sem senha');render()}finally{secBusy=false}})}
 /* ===== BACKUP CRIPTOGRAFADO: arquivo .json cifrado com uma senha própria (AES-256-GCM, chave derivada por PBKDF2 de 600.000 voltas) ===== */
 async function saveText(fn,txt){try{const dl=window.claude&&await window.claude.use('downloads');if(dl){await dl.save({filename:fn,data:txt});return true}
