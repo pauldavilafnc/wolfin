@@ -2722,16 +2722,19 @@ async function bkpHash(str,alg){if(alg==='sha256'){const h=new Uint8Array(await 
  let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return 'fnv:'+(h>>>0).toString(16)+'-'+str.length}
 const bkAlg=()=>(typeof crypto!=='undefined'&&crypto.subtle)?'sha256':'fnv';
 const bkpSig=o=>bkpHash(JSON.stringify([o.owner,o.opening||null,o.recon||[],o.limits||{},o.items,o.inst,o.parc,o.debts,o.boxes,o.cards||[],o.acc||[],o.xf||[],o.org||null,o.pref?[o.pref.theme,o.pref.pal,o.pref.mc,JSON.stringify(o.pref.av||null)]:null]),bkAlg());
-async function bkpExportText(){let sum='';try{sum=await bkpHash(JSON.stringify(S),bkAlg())}catch(e){}return JSON.stringify({...S,__backup:{app:'wallstreet-backup',fmt:2,build:BUILD,at:new Date().toISOString(),sum}},null,1)}
+async function bkpExportText(){let sum;try{sum=await bkpHash(JSON.stringify(S),bkAlg())}catch(e){sum=await bkpHash(JSON.stringify(S),'fnv')}if(!sum||!/^(?:sha256:[a-f0-9]{64}|fnv:[a-f0-9]+-\d+)$/.test(sum))throw Error('Falha ao calcular integridade do backup');return JSON.stringify({...S,__backup:{app:'wallstreet-backup',fmt:2,build:BUILD,at:new Date().toISOString(),sum}},null,1)}
 function bkpScan(x,d){if(d>14)return'aninhamento excessivo';if(x&&typeof x==='object')for(const k of Object.keys(x)){if(k==='__proto__'||k==='constructor'||k==='prototype')return k;const r=bkpScan(x[k],d+1);if(r)return r}return''}
 function bkpCheck(o){const E=[],W=[];
  if(!o||typeof o!=='object'||Array.isArray(o))return{E:['o conteúdo não é um backup do Wolfin (formato inesperado)'],W};
  const bad=bkpScan(o,0);if(bad)return{E:['o arquivo tem estrutura suspeita ('+bad+') e por segurança não foi aberto'],W};
  const miss=['items','inst','parc','debts','boxes'].filter(k=>!Array.isArray(o[k]));
- if(o.recon!=null&&(!Array.isArray(o.recon)||o.recon.some(r=>!r||typeof r!=='object'||!Number.isInteger(r.c)||!Number.isInteger(r.adj)||!/^\d{4}-\d{2}-\d{2}$/.test(r.d||''))))return{E:['o histórico de conferências de saldo do arquivo está danificado'],W};
- if(o.acc!=null&&(!Array.isArray(o.acc)||o.acc.some(a=>!a||typeof a!=='object'||typeof a.id!=='string'||typeof a.n!=='string'||!Number.isInteger(a.o))))return{E:['a lista de contas (Minhas contas) do arquivo está danificada'],W};
- if(o.xf!=null&&(!Array.isArray(o.xf)||o.xf.some(x=>!x||typeof x!=='object'||!bkM(x.c)||x.c<=0||typeof x.from!=='string'||!x.from||typeof x.to!=='string'||!x.to||x.from===x.to||!bkDate(x.d))))return{E:['as transferências entre contas do arquivo estão danificadas ou possuem data/conta inválida'],W};
- if(o.xf!=null&&(!Array.isArray(o.xf)||o.xf.some(x=>!x||typeof x!=='object'||!Number.isInteger(x.c)||x.c<=0||typeof x.from!=='string'||typeof x.to!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.d||''))))return{E:['as transferências entre contas do arquivo estão danificadas'],W};
+ if(o.recon!=null&&(!Array.isArray(o.recon)||o.recon.some(r=>!r||typeof r!=='object'||!Number.isInteger(r.c)||!Number.isInteger(r.adj)||!bkDate(r.d||''))))return{E:['o histórico de conferências de saldo do arquivo está danificado'],W};
+ if(o.acc!=null&&(!Array.isArray(o.acc)||o.acc.some(a=>!a||typeof a!=='object'||typeof a.id!=='string'||!a.id||a.id==='prev'||typeof a.n!=='string'||!Number.isInteger(a.o)||!bkM(a.o,1))||new Set(o.acc.map(a=>a.id)).size!==o.acc.length))return{E:['a lista de contas (Minhas contas) do arquivo está danificada ou contém identificações repetidas'],W};
+ if(o.xf!=null){
+  const contas=new Set(['prev',...(Array.isArray(o.acc)?o.acc:[]).map(a=>a.id)]);
+  if(!Array.isArray(o.xf)||o.xf.some(x=>!x||typeof x!=='object'||typeof x.id!=='string'||!x.id||!bkM(x.c)||x.c<=0||!contas.has(x.from)||!contas.has(x.to)||x.from===x.to||!bkDate(x.d)))return{E:['as transferências estão danificadas, têm datas inválidas ou apontam para contas inexistentes'],W};
+  if(new Set(o.xf.map(x=>x.id)).size!==o.xf.length)return{E:['as transferências possuem identificações repetidas'],W};
+ }
  if(miss.length)return{E:['o arquivo está incompleto ou não é um backup do Wolfin (faltam: '+miss.join(', ')+')'],W};
  if(typeof o.owner!=='string')E.push('o nome do proprietário não é um texto válido');
  if(o.v!=null){if(!Number.isInteger(o.v)||o.v<1)E.push('a versão dos dados é inválida');else if(o.v>BK_V)E.push('ele foi feito por uma versão mais nova do aplicativo (dados v'+o.v+'); atualize o app antes de importar')}else W.push('feito por uma versão antiga do app (será atualizado)');
@@ -2765,7 +2768,15 @@ async function bkpPrepare(o,meta,welcome){const fail=m=>({err:'Backup inválido:
  const {E,W}=bkpCheck(o);if(E.length)return fail(E[0]+(E.length>1?' (e mais '+(E.length-1)+(E.length>2?' problemas)':' problema)'):''));
  const mt=o.__backup;
  if(mt!=null){if(!mt||typeof mt!=='object'||Array.isArray(mt))return fail('o selo de integridade está danificado');
-  if(typeof mt.sum==='string'){const {__backup,...rest}=o,al=mt.sum.split(':')[0];if(al==='fnv'||(al==='sha256'&&typeof crypto!=='undefined'&&crypto.subtle)){if(await bkpHash(JSON.stringify(rest),al)!==mt.sum)return fail('o arquivo foi alterado ou está corrompido (a verificação de integridade falhou)')}}}
+  if(mt.sum==null||mt.sum===''){if(mt.fmt>=2)return fail('o selo de integridade obrigatório está ausente');}
+  else {
+   if(typeof mt.sum!=='string')return fail('o selo de integridade não é válido');
+   const {__backup,...rest}=o,al=mt.sum.split(':')[0];
+   if(al!=='fnv'&&al!=='sha256')return fail('o algoritmo de verificação de integridade não é reconhecido');
+   if(!/^(?:sha256:[a-f0-9]{64}|fnv:[a-f0-9]+-\d+)$/.test(mt.sum))return fail('o selo de integridade está malformado');
+   if(al==='sha256'&&!(typeof crypto!=='undefined'&&crypto.subtle))return fail('este navegador não permite verificar a integridade deste backup');
+   if(await bkpHash(JSON.stringify(rest),al)!==mt.sum)return fail('o arquivo foi alterado ou está corrompido (a verificação de integridade falhou)');
+  }}
  let n;try{n=JSON.parse(JSON.stringify(o))}catch(e){return fail('não foi possível ler o conteúdo')}
  delete n.__backup;if(!valid(n)||typeof n.owner!=='string')return fail('os dados não passaram na verificação de estrutura');
  migrate(n);if(!n.pref||typeof n.pref!=='object')n.pref=S.pref;fixPref(n);
