@@ -1897,7 +1897,7 @@ function xfOpts(){const o=accAct().map(a=>[a.id,a.n]),B=accBals();if(B.prev!==0|
 function xfForm(id,from0){const x=id?(S.xf||[]).find(y=>y.id===id):null,O=xfOpts();if(O.length<2){toast('Cadastre pelo menos 2 contas para transferir dinheiro.');return}
  const f0=x?x.from:(from0&&O.some(o=>o[0]===from0)?from0:O[0][0]),t0=x?x.to:(O.find(o=>o[0]!==f0)||O[1])[0];
  form(x?'Editar transferência':'Transferir dinheiro',[{k:'from',l:'Sai de',t:'sel',v:f0,o:O},{k:'to',l:'Vai para',t:'sel',v:t0,o:O},{k:'c',l:'Valor (R$)',t:'money',v:x?fin(x.c):'',p:'0,00'},{k:'d',l:'Data',t:'date',v:x?x.d:todayStr()},{k:'note',l:'Observação (opcional)',v:x?.note}],v=>{
-  if(v.from===v.to)return'Escolha contas diferentes: não dá para transferir para a mesma conta.';const m=money(v.c,1);if(m.e)return m.e;if(!/^\d{4}-\d{2}-\d{2}$/.test(v.d||''))return'Informe a data.';if(v.d>todayStr())return'A data da transferência não pode ser no futuro.';
+  if(v.from===v.to)return'Escolha contas diferentes: não dá para transferir para a mesma conta.';if(!O.some(a=>a[0]===v.from)||!O.some(a=>a[0]===v.to))return'Escolha duas contas disponíveis.';const m=money(v.c,1);if(m.e)return m.e;if(!bkDate(v.d))return'Informe uma data válida.';if(v.d>todayStr())return'A data da transferência não pode ser no futuro.';
   const r={d:v.d,from:v.from,to:v.to,c:m.c,note:(v.note||'').trim().slice(0,80)};if(x)Object.assign(x,r);else S.xf=(S.xf||[]).concat([{id:uid(),...r}]);commit(x?'Transferência salva ✓':'Transferência feita ✓')});
  if(x)FDEL=null}
 /* ---- telas ---- */
@@ -2715,6 +2715,8 @@ function expEncForm(){form('Exportar backup criptografado',[{k:'p',l:'Senha do b
   if(await saveText('wolfin-backup-criptografado-'+todayStr()+'.json',out))setTimeout(()=>{toast('Backup criptografado exportado');flagBkp()},60)}catch(e){return'Não foi possível exportar.'}finally{secBusy=false}})}
 /* ===== BACKUP: validação completa, confirmação com resumo, proteção contra duplicadas e importação atômica ===== */
 const BK_V=2,BKYM=/^\d{4}-(0[1-9]|1[0-2])$/,BKDT=/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;let IMPBUSY=0;
+/* V9: além do formato AAAA-MM-DD, exigir uma data real no calendário (inclusive fevereiro/bissexto). */
+const bkDate=v=>{if(typeof v!=='string'||!BKDT.test(v))return false;const [y,m,d]=v.split('-').map(Number),leap=y%4===0&&(y%100!==0||y%400===0);return y>=1&&d<=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][m-1]};
 const bkM=(v,neg)=>Number.isSafeInteger(v)&&(neg||v>=0)&&Math.abs(v)<=1e12,bkDay=v=>Number.isInteger(v)&&v>=1&&v<=31,bkTx=v=>typeof v==='string'?v.slice(0,28):'';
 async function bkpHash(str,alg){if(alg==='sha256'){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(str)));return 'sha256:'+[...h].map(b=>b.toString(16).padStart(2,'0')).join('')}
  let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return 'fnv:'+(h>>>0).toString(16)+'-'+str.length}
@@ -2728,6 +2730,7 @@ function bkpCheck(o){const E=[],W=[];
  const miss=['items','inst','parc','debts','boxes'].filter(k=>!Array.isArray(o[k]));
  if(o.recon!=null&&(!Array.isArray(o.recon)||o.recon.some(r=>!r||typeof r!=='object'||!Number.isInteger(r.c)||!Number.isInteger(r.adj)||!/^\d{4}-\d{2}-\d{2}$/.test(r.d||''))))return{E:['o histórico de conferências de saldo do arquivo está danificado'],W};
  if(o.acc!=null&&(!Array.isArray(o.acc)||o.acc.some(a=>!a||typeof a!=='object'||typeof a.id!=='string'||typeof a.n!=='string'||!Number.isInteger(a.o))))return{E:['a lista de contas (Minhas contas) do arquivo está danificada'],W};
+ if(o.xf!=null&&(!Array.isArray(o.xf)||o.xf.some(x=>!x||typeof x!=='object'||!bkM(x.c)||x.c<=0||typeof x.from!=='string'||!x.from||typeof x.to!=='string'||!x.to||x.from===x.to||!bkDate(x.d))))return{E:['as transferências entre contas do arquivo estão danificadas ou possuem data/conta inválida'],W};
  if(o.xf!=null&&(!Array.isArray(o.xf)||o.xf.some(x=>!x||typeof x!=='object'||!Number.isInteger(x.c)||x.c<=0||typeof x.from!=='string'||typeof x.to!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.d||''))))return{E:['as transferências entre contas do arquivo estão danificadas'],W};
  if(miss.length)return{E:['o arquivo está incompleto ou não é um backup do Wolfin (faltam: '+miss.join(', ')+')'],W};
  if(typeof o.owner!=='string')E.push('o nome do proprietário não é um texto válido');
@@ -2745,13 +2748,13 @@ function bkpCheck(o){const E=[],W=[];
   if(i.fixed){if(!BKYM.test(i.from||''))E.push(w+' tem mês de início inválido')}else if(!BKYM.test(i.ym||''))E.push(w+' tem mês inválido');
   if(i.done!=null&&(!obj(i.done)||Object.entries(i.done).some(([k,v])=>!BKYM.test(k)||!bkM(v))))E.push(w+' tem registro de pagamento inválido')});
  o.inst.forEach((i,x)=>{if(!obj(i))return E.push('o parcelado nº '+(x+1)+' está danificado');if(i.n!=null&&typeof i.n!=='string')E.push('o parcelado nº '+(x+1)+' tem nome inválido');if(i.c!=null&&!bkM(i.c))E.push('o parcelado "'+bkTx(i.n)+'" tem valor inválido')});
- o.parc.forEach((p,x)=>{if(!obj(p))return E.push('a parcela nº '+(x+1)+' está danificada');if(!bkM(p.c))E.push('a parcela nº '+(x+1)+' tem valor inválido');if(!BKYM.test(p.ym||''))E.push('a parcela nº '+(x+1)+' tem mês inválido');if(p.due!=null&&p.due!==''&&!BKDT.test(p.due))E.push('a parcela nº '+(x+1)+' tem vencimento inválido')});
+ o.parc.forEach((p,x)=>{if(!obj(p))return E.push('a parcela nº '+(x+1)+' está danificada');if(!bkM(p.c))E.push('a parcela nº '+(x+1)+' tem valor inválido');if(!BKYM.test(p.ym||''))E.push('a parcela nº '+(x+1)+' tem mês inválido');if(p.due!=null&&p.due!==''&&!bkDate(p.due))E.push('a parcela nº '+(x+1)+' tem vencimento inválido')});
  o.debts.forEach((d,x)=>{if(!obj(d))return E.push('a dívida nº '+(x+1)+' está danificada');const w='a dívida "'+bkTx(d.n)+'" (nº '+(x+1)+')';if(!bkM(d.o))E.push(w+' tem valor inválido');if(d.n!=null&&typeof d.n!=='string')E.push(w+' tem nome inválido');
-  if(d.due!=null&&d.due!==''&&!BKDT.test(d.due))E.push(w+' tem vencimento inválido');if(!Array.isArray(d.pays)||d.pays.some(p=>!obj(p)||!bkM(p.c,1)||!BKDT.test(p.d||'')))E.push(w+' tem pagamentos inválidos')});
+  if(d.due!=null&&d.due!==''&&!bkDate(d.due))E.push(w+' tem vencimento inválido');if(!Array.isArray(d.pays)||d.pays.some(p=>!obj(p)||!bkM(p.c,1)||!bkDate(p.d||'')))E.push(w+' tem pagamentos inválidos')});
  o.boxes.forEach((b,x)=>{if(!obj(b))return E.push('a caixinha nº '+(x+1)+' está danificada');const w='a caixinha "'+bkTx(b.n)+'" (nº '+(x+1)+')';if(b.n!=null&&typeof b.n!=='string')E.push(w+' tem nome inválido');
-  if(b.g!=null&&!bkM(b.g))E.push(w+' tem meta inválida');if(b.m!=null&&!bkM(b.m))E.push(w+' tem valor mensal inválido');if(!Array.isArray(b.moves)||b.moves.some(p=>!obj(p)||!bkM(p.c,1)||!BKDT.test(p.d||'')))E.push(w+' tem movimentações inválidas')});
+  if(b.g!=null&&!bkM(b.g))E.push(w+' tem meta inválida');if(b.m!=null&&!bkM(b.m))E.push(w+' tem valor mensal inválido');if(!Array.isArray(b.moves)||b.moves.some(p=>!obj(p)||!bkM(p.c,1)||!bkDate(p.d||'')))E.push(w+' tem movimentações inválidas')});
  (o.cards||[]).forEach((k,x)=>{if(!obj(k))return E.push('o cartão nº '+(x+1)+' está danificado');const w='o cartão "'+bkTx(k.n)+'" (nº '+(x+1)+')';if(typeof k.n!=='string')E.push(w+' tem nome inválido');if(!bkM(k.lim))E.push(w+' tem limite inválido');if(!bkDay(k.cl)||!bkDay(k.dd))E.push(w+' tem dia de fechamento/vencimento inválido');
-  if(!Array.isArray(k.buys)||k.buys.some(b=>!obj(b)||!bkM(b.c)||!BKDT.test(b.dt||'')||!Number.isInteger(b.np)||b.np<1||b.np>120))E.push(w+' tem compras inválidas');if(!Array.isArray(k.pays)||k.pays.some(p=>!obj(p)||!bkM(p.c)||!BKYM.test(p.ym||'')||!BKDT.test(p.d||'')))E.push(w+' tem pagamentos inválidos')});
+  if(!Array.isArray(k.buys)||k.buys.some(b=>!obj(b)||!bkM(b.c)||!bkDate(b.dt||'')||!Number.isInteger(b.np)||b.np<1||b.np>120))E.push(w+' tem compras inválidas');if(!Array.isArray(k.pays)||k.pays.some(p=>!obj(p)||!bkM(p.c)||!BKYM.test(p.ym||'')||!bkDate(p.d||'')))E.push(w+' tem pagamentos inválidos')});
  const dup=a=>{const s=new Set();let n=0;a.forEach(i=>{if(obj(i)&&typeof i.id==='string'){if(s.has(i.id))n++;s.add(i.id)}});return n},dn=['items','inst','parc','debts','boxes'].reduce((a,k)=>a+dup(o[k]),0);
  if(dn)W.push(dn+(dn>1?' registros com identificação repetida':' registro com identificação repetida'));
  return{E,W}}
@@ -2769,10 +2772,10 @@ async function bkpPrepare(o,meta,welcome){const fail=m=>({err:'Backup inválido:
  const sig=await bkpSig(n);if(!welcome&&sig===await bkpSig(S))return{same:true};
  const a=bkCnt(n),b=bkCnt(S),at=(meta&&meta.at)||(mt&&typeof mt.at==='string'?mt.at.slice(0,10):''),ws=W.slice();
  [['inc','receitas'],['exp','despesas'],['debts','dívidas'],['parc','parcelas'],['boxes','caixinhas'],['cards','cartões'],['acc','contas bancárias']].forEach(([k,t])=>{if(b[k]>a[k])ws.push('o backup tem menos '+t+' ('+a[k]+') do que os seus dados atuais ('+b[k]+')')});
- const lb=S.flags&&S.flags.bkpAt;if(BKDT.test(at)&&BKDT.test(lb||'')&&at<lb)ws.push('ele é mais antigo que o seu último backup ('+dmy(lb)+')');
+ const lb=S.flags&&S.flags.bkpAt;if(bkDate(at)&&bkDate(lb||'')&&at<lb)ws.push('ele é mais antigo que o seu último backup ('+dmy(lb)+')');
  const ja=((S.flags&&Array.isArray(S.flags.imp))?S.flags.imp:[]).find(x=>x&&x.h===sig);if(ja)ws.push('você já importou este mesmo backup em '+dmy(ja.at));
  const resumo=bkRes(a);
- const msg='Importar o backup'+(BKDT.test(at)?' de '+dmy(at):'')+' de "'+(n.owner||'sem nome')+'" ('+resumo+')? Seus dados atuais ('+bkRes(b)+') serão SUBSTITUÍDOS e isso não pode ser desfeito.'+(ws.length?' Atenção: '+ws.join('; ')+'.':'')+' Continuar?';
+ const msg='Importar o backup'+(bkDate(at)?' de '+dmy(at):'')+' de "'+(n.owner||'sem nome')+'" ('+resumo+')? Seus dados atuais ('+bkRes(b)+') serão SUBSTITUÍDOS e isso não pode ser desfeito.'+(ws.length?' Atenção: '+ws.join('; ')+'.':'')+' Continuar?';
  return{n,sig,msg,resumo}}
 /* aplica de uma vez; se gravar falhar, volta tudo como estava */
 async function bkpApply(r){if(IMPBUSY)return;IMPBUSY=1;const prev=S,prevOpen=open;
