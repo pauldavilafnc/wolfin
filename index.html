@@ -886,7 +886,9 @@ function lookPref(){try{const l=JSON.parse(localStorage.getItem('wallstreet.look
 let LASTTH=null;
 function applyPref(){const p=(SECMODE&&!DEK)?lookPref():S.pref,r=document.documentElement;HIDE=p.hide?1:0;{const nt=p.theme==='dark'?'dark':'light';if(LASTTH&&LASTTH!==nt&&!RM.matches){r.classList.add('thm');setTimeout(()=>r.classList.remove('thm'),450)}LASTTH=nt}r.dataset.theme=p.theme==='dark'?'dark':'light';r.dataset.pal=PALS.some(x=>x[0]===p.pal)?p.pal:'blue';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=r.dataset.pal==='prata'?(p.theme==='dark'?'#0A0C10':'#EEF0F3'):(p.theme==='dark'?'#0B1220':'#0B1730');try{r.dataset.glass={hi:'on',mid:'mid',lo:'off'}[qual(p)];{const lk=(SECMODE&&!DEK),o=lk?(JSON.parse(localStorage.getItem('wallstreet.look')||'{}')||{}):{};localStorage.setItem('wallstreet.look',JSON.stringify({t:r.dataset.theme,p:r.dataset.pal,g:qual(p)==='lo'?0:1,q:qual(p),m:lk?o.m:(p.mc||'wolfin'),w:lk?o.w:undefined,wv:undefined}))}}catch(e){}}
 let view='home',vm=ymOf(new Date()),ry=new Date().getFullYear(),rm='',pend=null,open={};
-function save(){if(FIRST)return true;if(STALE){staleWarn();return false}if(SECMODE){if(!DEK)return false;persist();return true}try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Não foi possível salvar (armazenamento cheio ou bloqueado). As últimas alterações podem não ter sido gravadas.',5000);return false}}
+/* V7: registrar se a gravação de cada operação terminou de verdade. */
+let WF_SAVE_SEQ=0,WF_SAVE_OK=true,WF_SAVE_PROMISE=Promise.resolve(true);
+function save(){WF_SAVE_SEQ++;if(FIRST){WF_SAVE_OK=true;return true}if(STALE){WF_SAVE_OK=false;staleWarn();return false}if(SECMODE){if(!DEK){WF_SAVE_OK=false;return false}WF_SAVE_PROMISE=persist();WF_SAVE_OK=true;return true}try{localStorage.setItem(KEY,JSON.stringify(S));WF_SAVE_OK=localStorage.getItem(KEY)===JSON.stringify(S);if(!WF_SAVE_OK)throw new Error('conferência');return true}catch(e){WF_SAVE_OK=false;toast('Não foi possível salvar (armazenamento cheio ou bloqueado). As últimas alterações podem não ter sido gravadas.',5000);return false}}
 if(!(RAW0!==null&&JSON.stringify(S)===RAW0))save();
 /* v7.47 Sons e feedback: Web Audio sintetizado (sem arquivos), desligado por padrão, preferência só neste aparelho */
 var SNDC=null,SNDX=null,SNDQ=0,SNDT0=0,SNDLN='',SNDLT=0,SNDOB=0,SNDPV=[],SNDBUSY=0;
@@ -903,7 +905,7 @@ function sndPrev(all){SNDPV.forEach(clearTimeout);SNDPV=[];const L=all?[['pop',0
 function sndOff(){SNDPV.forEach(clearTimeout);SNDPV=[];if(SNDQ){clearTimeout(SNDQ);SNDQ=0}if(SNDX){try{SNDX.close()}catch(e){}SNDX=null}}
 function sndCard(){const c=sndC();return `<div class="card" id="cs-snd"><h3>Sons e feedback</h3><p class="lbl" style="margin:0 0 8px">Sons suaves e curtos nas ações principais. Ficam desligados até você ativar e funcionam sem internet.</p><div class="acts" style="margin:0"><button class="${c.on?'b1':'b2'}" style="flex:1" data-act="sndon" data-id="1" aria-pressed="${!!c.on}">Ligados</button><button class="${!c.on?'b1':'b2'}" style="flex:1" data-act="sndon" data-id="0" aria-pressed="${!c.on}">Desligados</button></div><label style="margin-top:12px">Estilo<select id="sndSt"><option value="g"${c.st==='g'?' selected':''}>Gotas e vidro</option><option value="d"${c.st==='d'?' selected':''}>Digital</option><option value="p"${c.st==='p'?' selected':''}>Pop</option></select></label><label>Volume: <b id="sndVl">${c.vol}%</b><input type="range" id="sndVol" min="0" max="100" step="5" value="${c.vol}" aria-label="Volume dos sons"></label><button class="b2" data-act="sndprev" style="width:100%;margin-top:8px">Ouvir prévia</button></div>`}
 function toast(m,ms){if(SAVING&&!toast.now){SAVQ.push(m);return}const t=$('#toast');t.textContent=m;t.className='s';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',ms||1800)}
-function commit(msg){const nw=achCheck();if(save()){toast(msg||'Salvo ✓');snd('ok')}render();if(nw.length)celebrate(nw)}
+function commit(msg){const nw=achCheck(),ok=save();if(ok){if(SECMODE){const p=WF_SAVE_PROMISE;p.then(saved=>{if(saved){toast(msg||'Salvo ✓');snd('ok')}else toast('Não foi possível confirmar a gravação protegida. Confira seus dados antes de continuar.',5000)})}else{toast(msg||'Salvo ✓');snd('ok')}}render();if(nw.length)celebrate(nw);return ok}
 
 /* ----- cálculos ----- */
 const rowsOf=(t,m)=>S.items.filter(i=>i.t===t&&(i.fixed?m>=i.from:i.ym===m)).sort((a,b)=>a.day-b.day);
@@ -1736,9 +1738,18 @@ function form(title,fields,onsave){
  f.onsubmit=async e=>{e.preventDefault();if(saving)return;
   saving=true;saveBtn.disabled=true;saveBtn.setAttribute('aria-busy','true');
   const er=f.querySelector('#er');if(er)er.textContent='';
+  const previous=JSON.stringify(S),beforeSeq=WF_SAVE_SEQ;
   try{
    const result=await onsave(Object.fromEntries(new FormData(f)));
-   if(result){if(er)er.textContent=String(result)}else{if(o.contains(f)){closeOv();snd('ok')}}
+   if(result){if(er)er.textContent=String(result)}else{
+    // Se uma operação mexeu no saldo/lançamentos, só concluir após a gravação confirmada.
+    const changed=WF_SAVE_SEQ!==beforeSeq;
+    const saved=!changed||(WF_SAVE_OK&&(!SECMODE||await WF_SAVE_PROMISE));
+    if(!saved){
+     S=JSON.parse(previous);render();
+     if(er)er.textContent='Não foi possível gravar as alterações. Seus dados anteriores foram mantidos. Libere espaço ou recarregue o aplicativo antes de tentar novamente.';
+    }else if(o.contains(f)){closeOv();snd('ok')}
+   }
   }catch(err){console.error('Falha ao salvar formulário:',err);if(er)er.textContent='Não foi possível salvar. Confira os dados e tente novamente.'}
   finally{saving=false;if(o.contains(f)){saveBtn.disabled=false;saveBtn.removeAttribute('aria-busy')}}
  };}

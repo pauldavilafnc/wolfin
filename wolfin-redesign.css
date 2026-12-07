@@ -207,3 +207,7 @@ main>section :is(button,a,input,select,summary):focus-visible{outline:3px solid 
 @keyframes wf-save-spin{to{transform:rotate(360deg)}}
 #ov form .err:not(:empty){display:block;margin:10px 0;padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--red) 12%,transparent);border:1px solid color-mix(in srgb,var(--red) 28%,transparent);color:var(--navy);font-size:13px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){#ov form button[aria-busy=true]::after{animation:none}}
+
+/* V7: feedback visível quando a gravação de dados está em andamento. */
+#f button[type="submit"][aria-busy="true"]{opacity:.72;cursor:progress;filter:saturate(.8)}
+#f .err:not(:empty){display:block;line-height:1.5;margin:8px 0 12px}
