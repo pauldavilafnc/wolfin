@@ -830,7 +830,7 @@ v.src="wolfin-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var 
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Wolfin atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.53 · Visual, intro e mascotes · 04/12/2026';
+const KEY='wallstreet.v1',BUILD='Redesign V13 · 06/12/2026';
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -2319,7 +2319,7 @@ async function pump(){let last=true;
 addEventListener('beforeunload',e=>{if(SAVING||SNAP){e.preventDefault();e.returnValue='';return''}});
 /* outra janela/aba do app mexeu nos dados: esta página fica só leitura até recarregar, para nunca sobrescrever dados mais novos com antigos */
 function staleWarn(){if(STALEW){toast('Não foi possível salvar: os dados foram alterados em outra janela do app. Recarregue a página.',5000);return}STALEW=1;ask('Seus dados foram alterados em outra janela ou aba do aplicativo. Para não perder nada, esta página precisa ser recarregada. Recarregar agora?',()=>location.reload())}
-addEventListener('storage',e=>{if(e.storageArea!==localStorage||STALE)return;if(e.key===null||e.key===KEY||e.key===SECK){STALE=true;if(!(SECMODE&&!DEK)&&$('#lock').hidden)staleWarn()}});
+/* O listener de storage com conferência de conteúdo está definido adiante; não bloquear antes dessa conferência. */
 const secNow=()=>{try{const r=JSON.parse(localStorage.getItem(SECK));if(r&&r.d&&r.w)return(SEC0=r)}catch(e){}return SEC0};
 /* ----- controle de tentativas de acesso (senha e código de recuperação) -----
    Conta ANTES de verificar (fechar a aba no meio não escapa e tentativas paralelas não multiplicam palpites), espera progressiva
@@ -2682,7 +2682,7 @@ LK.addEventListener('submit',async e=>{e.preventDefault();if(secBusy)return;cons
  else if(id==='nf'){const nm=String(f.n||'').trim().replace(/\s+/g,' ');if(!nm){err('Digite seu nome.');return}if(nm.length>30){err('Use no máximo 30 caracteres.');return}WEL.name=nm;S.owner=nm;G=null;if(WEL.nosec||!hasCrypto)finishNoSec();else viewSetup(false,'welcome')}
  else if(id==='mf'){viewName()}
  else if(id==='cf'){viewName()}
- else if(id==='bf'){const o=WEL.bk;await go(async()=>{let d;try{d=JSON.parse(dec.decode(await unseal(await kdf(np(f.p),ub64(o.s),o.it),{iv:o.iv,ct:o.ct})))}catch(x){viewBkPw(o,'Senha incorreta ou arquivo corrompido.');return}await welApply(d,{at:o.at})})}
+ else if(id==='bf'){const o=WEL.bk;await go(async()=>{let d;try{const raw=await unseal(await kdf(np(f.p),ub64(o.s),o.it),{iv:o.iv,ct:o.ct});if(raw.byteLength>5e6){viewBkPw(o,'Backup grande demais (máximo 5 MB após descriptografar).');return}d=JSON.parse(dec.decode(raw))}catch(x){viewBkPw(o,'Senha incorreta ou arquivo corrompido.');return}await welApply(d,{at:o.at})})}
  else if(id==='sf'){const m=pwErr(f.u,f.p,f.c);if(m){err(m);return}
   await go(async()=>{const dek=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']),raw=new Uint8Array(await crypto.subtle.exportKey('raw',dek)),{sec,code}=await wrapAll(f.u,f.p,raw,true);const snap=JSON.stringify(S);sec.d=await seal(dek,enc.encode(snap));
    viewCode(code,async()=>{await finishSetup({sec,snap},f.u,f.p);closeLk();render();toast(WEL.ctx==='welcome'?'Conta criada! Tudo pronto ✓':'Proteção ativada ✓');{const nw=WEL.ctx==='welcome';WEL.ctx='';qkOffer(()=>{if(nw)tourSoon()})}},'Seu código de recuperação')})}});
@@ -2780,7 +2780,7 @@ function bkpCheck(o){const E=[],W=[];
  (o.cards||[]).forEach((k,x)=>{if(!obj(k))return E.push('o cartão nº '+(x+1)+' está danificado');const w='o cartão "'+bkTx(k.n)+'" (nº '+(x+1)+')';if(typeof k.n!=='string')E.push(w+' tem nome inválido');if(!bkM(k.lim))E.push(w+' tem limite inválido');if(!bkDay(k.cl)||!bkDay(k.dd))E.push(w+' tem dia de fechamento/vencimento inválido');
   if(!Array.isArray(k.buys)||k.buys.some(b=>!obj(b)||!bkM(b.c)||!bkDate(b.dt||'')||!Number.isInteger(b.np)||b.np<1||b.np>120))E.push(w+' tem compras inválidas');if(!Array.isArray(k.pays)||k.pays.some(p=>!obj(p)||!bkM(p.c)||!BKYM.test(p.ym||'')||!bkDate(p.d||'')))E.push(w+' tem pagamentos inválidos')});
  const dup=a=>{const s=new Set();let n=0;a.forEach(i=>{if(obj(i)&&typeof i.id==='string'){if(s.has(i.id))n++;s.add(i.id)}});return n},dn=['items','inst','parc','debts','boxes'].reduce((a,k)=>a+dup(o[k]),0);
- if(dn)W.push(dn+(dn>1?' registros com identificação repetida':' registro com identificação repetida'));
+ if(dn)E.push(dn+(dn>1?' registros com identificação repetida':' registro com identificação repetida')+'; a importação foi bloqueada para evitar referências ambíguas');
  return{E,W}}
 const bkCnt=x=>({inc:x.items.filter(i=>i.t==='inc').length,exp:x.items.filter(i=>i.t==='exp').length,debts:x.debts.length,parc:x.parc.length,boxes:x.boxes.length,cards:(x.cards||[]).length,acc:(x.acc||[]).length});
 const bkRes=c=>[[c.inc,'receita','receitas'],[c.exp,'despesa','despesas'],[c.debts,'dívida','dívidas'],[c.parc,'parcela','parcelas'],[c.boxes,'caixinha','caixinhas'],[c.cards,'cartão','cartões'],[c.acc,'conta bancária','contas bancárias']].filter(x=>x[0]>0).map(x=>x[0]+' '+(x[0]===1?x[1]:x[2])).join(', ')||'nenhum registro';
@@ -2825,7 +2825,7 @@ function importEnc(o){if(!hasCrypto)return toast('Este navegador não consegue a
  if(!(Number.isInteger(o.it)&&o.it>=100000&&o.it<=2000000)||typeof o.s!=='string'||typeof o.iv!=='string'||typeof o.ct!=='string')return toast('Backup criptografado danificado ou incompleto. Seus dados atuais não foram alterados.',6000);
  if(o.v!=null&&(!Number.isInteger(o.v)||o.v>1))return toast('Backup criptografado de uma versão mais nova do app; atualize o app antes de importar.',6000);
  form('Backup criptografado',[{k:'p',l:'Senha do backup',t:'pw',ac:'current-password'}],async v=>{if(secBusy)return'Aguarde…';secBusy=true;let d;
-  try{d=JSON.parse(dec.decode(await unseal(await kdf(np(v.p),ub64(o.s),o.it),{iv:o.iv,ct:o.ct})))}catch(e){return'Senha incorreta ou arquivo corrompido.'}finally{secBusy=false}
+  try{const raw=await unseal(await kdf(np(v.p),ub64(o.s),o.it),{iv:o.iv,ct:o.ct});if(raw.byteLength>5e6)return'Backup grande demais (máximo 5 MB após descriptografar).';d=JSON.parse(dec.decode(raw))}catch(e){return'Senha incorreta ou arquivo corrompido.'}finally{secBusy=false}
   setTimeout(()=>importObj(d,{at:o.at}),60)})}
 /* ----- bloqueio automático ao ficar fora do app ----- */
 document.addEventListener('visibilitychange',()=>{if(!SECMODE||!DEK)return;if(document.hidden)hid=Date.now();else if(hid&&S.pref.lk>=0&&Date.now()-hid>=S.pref.lk*60000)lockNow()});
