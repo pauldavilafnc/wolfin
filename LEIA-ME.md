@@ -1,3 +1,13 @@
+# v7.61 · Contatos Pix (para validação — ainda NÃO publicado)
+
+**Novo:** Ajustes → **Contatos Pix** (agenda de destinatários com várias chaves: CPF, CNPJ, celular, e-mail e aleatória; busca, favoritos, validação, aviso de duplicidade). Nas despesas (e parceladas) há o campo opcional **Destinatário Pix** e, nas pendentes, a barra **Pix · nome** com **Copiar chave Pix** e **Copiar valor**. Copiar nunca marca como pago. Tudo fica só no aparelho, entra no backup e backups antigos continuam abrindo (a lista nasce vazia).
+
+**Também corrigido (v7.60):** em tela larga (tablet deitado/computador) a barra de navegação virava um painel gigante; agora continua uma cápsula embaixo.
+
+**Arquivos:** `index.html`, `sw.js` (cache v25) e `tests.zip`. Ponto de restauração: `index_v7.60-redesign.html` (versão anterior ao Pix).
+
+---
+
 # v7.54 · App Android nativo (Capacitor, gratuito)
 
 O app de verdade (sem navegador por baixo) é gerado pelo GitHub, de graça, pelo workflow **App Android**.
