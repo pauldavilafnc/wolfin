@@ -1,3 +1,18 @@
+# v7.63 · Simplificação (para validação — ainda NÃO publicado)
+
+**Removido:** Notícias e o blog (Wolfin Insights): tela, código, `noticias.json`, `wolfin-insights.webp`, script de atualização e as permissões de rede externa (a política de segurança agora só permite o próprio site).
+
+**Corrigido:** *Mais → Anotações* não abria (o botão apontava para uma ação que não existia). Agora abre; o Voltar de Anotações, Avisos e Conquistas retorna à aba Mais.
+
+**Ajustes só na aba Mais:** Avisos, Anotações, Conquistas e **Contatos Pix** ficam em "Seu espaço"; Perfil, Aparência, Contas e saldos, Segurança e backups e Sobre o Wolfin ficam em "Ajustes" (e "Sair da conta" quando há senha). A foto do canto agora só leva à aba Mais. "Zerar todos os dados" e "Voltar ao início" passaram para Segurança e backups.
+
+**Avisos escondidos:** textos longos e óbvios ficam atrás de uma setinha "Informações" (Pix, Valores a receber, Avisos, Gerenciamento de dados, Backup, Contas e saldos, foto do perfil). Nada foi apagado: o aviso continua lá, só recolhido.
+
+**Arquivos:** `index.html`, `sw.js` (cache v27) e `tests.zip`. Ponto de restauração: `index_v7.62-receber.html` (+ `sw_v7.62-receber.js`).
+**No GitHub, apague:** `noticias.json`, `wolfin-insights.webp`, a pasta `scripts` (atualizar_noticias.py), o arquivo `.github/workflows/noticias.yml` (já removido da pasta entregue) e, se ainda estiverem lá, `wolfin-brasil.js` e `wolfin-estilos.js`.
+
+---
+
 # v7.62 · Valores a receber (para validação — ainda NÃO publicado)
 
 **Novo:** na aba **Receitas** há duas subseções: *Receitas* (como sempre) e *Valores a receber*. Cadastro de quem deve a você (nome, motivo, valor, origem, data prevista, categoria, observação, vínculo opcional com a saída já lançada), painel (a receber, recebido, em atraso, pendentes, próximos recebimentos), busca, filtro por situação, ordenação e histórico. **Registrar recebimento** (parcial ou total) com conta de destino, juros/acréscimo opcional, correção e estorno. Relatório novo *Valores a receber*, avisos de atraso e de recebimento próximo, backup/restauração incluídos.
