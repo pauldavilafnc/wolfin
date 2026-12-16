@@ -1,3 +1,15 @@
+# v7.62 · Valores a receber (para validação — ainda NÃO publicado)
+
+**Novo:** na aba **Receitas** há duas subseções: *Receitas* (como sempre) e *Valores a receber*. Cadastro de quem deve a você (nome, motivo, valor, origem, data prevista, categoria, observação, vínculo opcional com a saída já lançada), painel (a receber, recebido, em atraso, pendentes, próximos recebimentos), busca, filtro por situação, ordenação e histórico. **Registrar recebimento** (parcial ou total) com conta de destino, juros/acréscimo opcional, correção e estorno. Relatório novo *Valores a receber*, avisos de atraso e de recebimento próximo, backup/restauração incluídos.
+
+**Regras financeiras:** cadastrar não mexe em conta nenhuma; pendente nunca entra no saldo, no saldo previsto nem nas receitas; empréstimo e reembolso devolvidos entram no saldo como *recuperação* (não são receita); venda a prazo, serviço, outra receita e juros contam como receita; cada recebimento vira movimentação só uma vez (tudo é recalculado a partir dos recebimentos, então estornar/corrigir/excluir não deixa sobra).
+
+**Corrigido (existia desde a v7.61):** a verificação "este backup é igual aos dados atuais" ignorava Contatos Pix; agora considera Contatos Pix e Valores a receber.
+
+**Arquivos:** `index.html`, `sw.js` (cache v26) e `tests.zip`. Ponto de restauração: `index_v7.61-pix.html` (+ `sw_v7.61-pix.js`).
+
+---
+
 # v7.61 · Contatos Pix (para validação — ainda NÃO publicado)
 
 **Novo:** Ajustes → **Contatos Pix** (agenda de destinatários com várias chaves: CPF, CNPJ, celular, e-mail e aleatória; busca, favoritos, validação, aviso de duplicidade). Nas despesas (e parceladas) há o campo opcional **Destinatário Pix** e, nas pendentes, a barra **Pix · nome** com **Copiar chave Pix** e **Copiar valor**. Copiar nunca marca como pago. Tudo fica só no aparelho, entra no backup e backups antigos continuam abrindo (a lista nasce vazia).

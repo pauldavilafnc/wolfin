@@ -853,7 +853,16 @@ nav button.navplus:active{transform:scale(.93)}
 [data-theme=dark] .ab.off .bdg2{color:#DCE5F2}
 #s-home .hero .big{white-space:nowrap;font-size:clamp(25px,7.6vw,34px);letter-spacing:-.02em}
 </style>
-<style id="v761">/* v7.61 Contatos Pix: usa só as variáveis do tema (claro/escuro, paletas, vidro) */
+<style id="v762">
+.rctabs{margin:0 0 12px}.rctabs button{flex:1;min-height:44px}
+.rcp .fgrid{margin-top:0}.rcp .fk{display:flex;flex-direction:column;gap:2px;padding:10px 12px}.rcp .fk span{font-size:12px;color:var(--gray)}.rcp .fk b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--navy);line-height:1.2;overflow-wrap:anywhere}.rcp .fk small{font-size:11.5px;color:var(--gray);line-height:1.3}.rcf select{font-size:15px;padding-left:10px;padding-right:6px}
+.rcn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.rcn>span{min-width:0;overflow-wrap:anywhere}
+.rcf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.rcf #rcq{grid-column:1/-1}
+.rcc{margin-top:10px}.rcc.rc-ok{opacity:.92}.rcw{color:var(--red,#DC2626);font-weight:600}
+.vrr{display:flex;align-items:center;gap:8px}.vrr .rct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vrr .rct .lbl{overflow-wrap:anywhere}
+.vrr .a{white-space:nowrap}
+@media(min-width:620px){.rcf{grid-template-columns:2fr 1fr 1fr}.rcf #rcq{grid-column:auto}}
+</style><style id="v761">/* v7.61 Contatos Pix: usa só as variáveis do tema (claro/escuro, paletas, vidro) */
 .pxinfo p{margin:0 0 8px}.pxinfo p:last-child{margin:0}
 .pxtop{display:flex;gap:8px;align-items:center;margin-bottom:10px}.pxtop input{flex:1;min-width:0;margin-top:0}.pxtop .b1{white-space:nowrap}
 .pxc{padding:10px 0;border-top:1px solid var(--line)}.pxc:first-child{border-top:0}
@@ -915,7 +924,7 @@ v.src="wolfin-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var 
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Wolfin atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.61 · Contatos Pix · 15/12/2026';
+const KEY='wallstreet.v1',BUILD='7.62 · Valores a receber · 15/12/2026';
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -977,8 +986,32 @@ function ensurePix(o){const g=(v,n)=>typeof v==='string'?v.slice(0,n):'',idf=v=>
  o.pix=src.filter(c=>c&&typeof c==='object'&&!Array.isArray(c)).slice(0,500).map(c=>{const id=idf(c.id),ks=(Array.isArray(c.keys)?c.keys:[]).filter(k=>k&&typeof k==='object'&&PXTL[k.t]&&typeof k.v==='string'&&k.v.trim()).slice(0,12).map(k=>({id:idf(k.id),t:k.t,v:g(k.v,120).trim()}));return{id,n:g(c.n,60).trim(),b:g(c.b,40).trim(),o:g(c.o,200).trim(),fav:!!c.fav,keys:ks}}).filter(c=>{if(!c.n||!c.keys.length||seen.has(c.id))return false;seen.add(c.id);return true});
  const cl=p=>{if(!p||typeof p!=='object'||Array.isArray(p)||!PXTL[p.t]||typeof p.v!=='string'||!p.v.trim())return null;const r={n:g(p.n,60).trim(),t:p.t,v:g(p.v,120).trim()};if(typeof p.c==='string'&&seen.has(p.c)){r.c=p.c;if(typeof p.k==='string')r.k=g(p.k,24)}return r};
  [o.items,o.inst].forEach(a=>{if(Array.isArray(a))a.forEach(x=>{if(!x||typeof x!=='object')return;if(x.px===undefined)return;const r=cl(x.px);if(r)x.px=r;else delete x.px})});return o}
+/* ===== v7.62 VALORES A RECEBER =====
+   Registro (S.rcv): {id,n,d,c,od,dd,k,note,lk,pays:[{id,d,c,j,acc,note}]}  — valores em centavos.
+   Cadastrar NÃO mexe em nenhuma conta. Cada recebimento gera, a partir dos dados (nada é gravado em duplicidade):
+     • c = parte do PRINCIPAL: empréstimo/reembolso → 'rv' (recuperação: entra no saldo, não é receita);
+       venda a prazo, serviço, outra receita → 'inc' (receita de fato recebida)
+     • j = juros/acréscimo → sempre 'inc' (receita).
+   Estornar/corrigir/excluir só apaga ou muda o recebimento; as contas se recalculam sozinhas. */
+const RCK=[['emp','Empréstimo a terceiros',1],['reem','Reembolso',1],['venda','Venda a prazo',0],['serv','Serviço prestado',0],['outro','Outra receita a receber',0]];
+const rcKind=k=>RCK.find(x=>x[0]===k)||RCK[4];
+const rcRecov=r=>rcKind(r.k)[2]===1;
+const rcvs=()=>Array.isArray(S.rcv)?S.rcv:[];
+const rcPaid=r=>(r.pays||[]).reduce((t,p)=>t+(p.c>0?p.c:0),0);
+const rcJur=r=>(r.pays||[]).reduce((t,p)=>t+(p.j>0?p.j:0),0);
+const rcRest=r=>Math.max(0,(r.c||0)-rcPaid(r));
+function rcSt(r,td){if(rcRest(r)<=0)return 'ok';if(r.dd&&r.dd<(td||todayStr()))return 'late';return rcPaid(r)>0?'part':'pend'}
+const RCSL={ok:'Quitado',late:'Atrasado',part:'Parcialmente recebido',pend:'Pendente'};
+function ensureRcv(o){const g=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n):'',dt=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'',idf=v=>typeof v==='string'&&/^[\w-]{1,24}$/.test(v)?v:'r'+Math.random().toString(36).slice(2,10),seen=new Set(),pseen=new Set();
+ const src=Array.isArray(o.rcv)?o.rcv:[];
+ o.rcv=src.filter(r=>r&&typeof r==='object'&&!Array.isArray(r)&&Number.isInteger(r.c)&&r.c>0).slice(0,2000).map(r=>{let id=idf(r.id);while(seen.has(id))id=idf();seen.add(id);
+  const pays=(Array.isArray(r.pays)?r.pays:[]).filter(p=>p&&typeof p==='object'&&Number.isInteger(p.c)&&p.c>0&&dt(p.d)).slice(0,500).map(p=>{let pid=idf(p.id);while(pseen.has(pid))pid=idf();pseen.add(pid);
+   const q={id:pid,d:p.d,c:p.c,j:Number.isInteger(p.j)&&p.j>0?p.j:0,acc:g(p.acc,40),note:g(p.note,120)};if(!q.acc)delete q.acc;return q});
+  const x={id,n:g(r.n,60)||'Sem nome',d:g(r.d,120),c:r.c,od:dt(r.od)||todayStr(),dd:dt(r.dd),k:RCK.some(k=>k[0]===r.k)?r.k:'outro',note:g(r.note,200),lk:typeof r.lk==='string'&&/^[\w-]{1,24}\|\d{4}-\d{2}$/.test(r.lk)?r.lk:'',pays};
+  return x});return o}
+
 function migrate(o){ // v2: saldo inicial, notificações, conquistas; parcelas antigas pertencem ao Celular
- ensureAcc(o);
+ ensureAcc(o);ensureRcv(o);
  if(o.ach===undefined)o.ach=null;if(!o.limits||typeof o.limits!=='object')o.limits={};if(!o.flags||typeof o.flags!=='object')o.flags={};
  if(o.opening===undefined)o.opening=null;if(!Array.isArray(o.recon))o.recon=[];o.recon=o.recon.filter(r=>r&&Number.isInteger(r.c)&&Number.isInteger(r.adj)&&/^\d{4}-\d{2}-\d{2}$/.test(r.d||''));if(!o.ntf||typeof o.ntf!=='object'||!o.ntf.read)o.ntf={read:{}};if(!o.ntf.since){const d=new Date();o.ntf.since=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}o.v=2;wcEnsure(o);
  delete o.games;ensurePix(o);ensureOrg(o);ensureCards(o);if(o.pref&&typeof o.pref==='object'&&typeof fixPref==='function')fixPref(o);o.boxes.forEach(b=>{if(!['cofre','moto','carro','casa','viagem','celular','computador','estudos','presente','emergencia','saude','bike'].includes(b.ic))b.ic='cofre'});
@@ -1026,24 +1059,25 @@ function cashEntries(){const o=[];
  S.boxes.forEach(b=>b.moves.forEach(p=>o.push({k:p.d.slice(0,7),t:'bx',c:p.c,d:p.d,a:p.acc||b.acc,n:b.n})));
  (S.cards||[]).forEach(k=>(k.pays||[]).forEach(p=>o.push({k:p.d.slice(0,7),t:'exp',c:p.c,d:p.d,a:p.acc,n:'Fatura '+(k.n||k.name||'do cartão')})));
  (S.parc||[]).forEach(q=>{const k=parcCash(q);if(k&&q.paid&&Number.isFinite(q.c)&&q.c>0){const x=find(S.inst,q.iid);o.push({k,t:'exp',c:q.c,d:/^\d{4}-\d{2}-\d{2}$/.test(q.paidOn||q.due||'')?(q.paidOn||q.due):k,a:q.acc||(x&&x.acc),n:(x&&x.n)||'Parcela'})}});
+ rcvs().forEach(r=>(r.pays||[]).forEach(p=>{const rv=rcRecov(r);if(p.c>0)o.push({k:p.d.slice(0,7),t:rv?'rv':'inc',c:p.c,d:p.d,a:p.acc,n:(rv?'Recuperado de ':'Recebido de ')+r.n});if(p.j>0)o.push({k:p.d.slice(0,7),t:'inc',c:p.j,d:p.d,a:p.acc,n:'Juros de '+r.n})}));
  return o}
 /* o saldo inicial vale no INÍCIO do dia de referência: movimentações desse dia contam; as anteriores já estão dentro do saldo inicial e não entram de novo */
 const preOp=e=>{const od=S.opening&&S.opening.d;return !!od&&e.d<(e.d.length===7?od.slice(0,7):od)};
 function flows(){const m={},g=k=>m[k]||(m[k]={inc:0,exp:0,dp:0,bx:0,aj:0});
- cashEntries().forEach(e=>{if(!preOp(e))g(e.k)[e.t]+=e.c});
+ cashEntries().forEach(e=>{if(!preOp(e)){const x=g(e.k);x[e.t]=(x[e.t]||0)+e.c}});
  reconOn().forEach(r=>{g(r.d.slice(0,7)).aj+=r.adj});return m}
-function preOpen(){let n=0,r=0;cashEntries().forEach(e=>{if(preOp(e)){n++;r+=e.t==='inc'?e.c:-e.c}});return{n,net:r}}
+function preOpen(){let n=0,r=0;cashEntries().forEach(e=>{if(preOp(e)){n++;r+=e.t==='inc'||e.t==='rv'?e.c:-e.c}});return{n,net:r}}
 /* mês em que uma parcela paga saiu do caixa: data do pagamento (paidOn) > vencimento > mês da parcela */
 function parcCash(q){const d=q.paidOn||q.due||(q.ym?q.ym+'-01':'');return /^\d{4}-\d{2}/.test(d)?d.slice(0,7):''}
 function parcMes(ym){return sum((S.parc||[]).filter(q=>q.paid&&Number.isFinite(q.c)&&q.c>0&&parcCash(q)===ym),q=>q.c)}
-const netx=x=>x.inc-x.exp-x.dp-x.bx,net=x=>netx(x)+(x.aj||0);
+const netx=x=>x.inc-x.exp-x.dp-x.bx+(x.rv||0),net=x=>netx(x)+(x.aj||0);
 /* v7.42 MINHAS CONTAS — o saldo geral continua vindo dos mesmos lançamentos; cada lançamento ganha uma conta (campo acc). O que não tem conta fica na conta de transição "Saldo anterior" (virtual: id 'prev'), então o total de quem já usava o app não muda. */
 function accs(){return Array.isArray(S.acc)?S.acc:[]}
 function accGet(id){return accs().find(a=>a.id===id)}
 function accKey(a){return a&&a!=='prev'&&accGet(a)?a:'prev'}
 function openTot(){return (S.opening?S.opening.c:0)+accs().reduce((t,a)=>t+(a.o||0),0)}
 function accBals(upTo,exId){const B={prev:S.opening?S.opening.c:0};accs().forEach(a=>{B[a.id]=(!upTo||!a.od||a.od<=upTo)?(a.o||0):0});
- cashEntries().forEach(e=>{if(preOp(e))return;if(upTo&&!(e.d.length===7?e.d<=upTo.slice(0,7):e.d<=upTo))return;B[accKey(e.a)]+=e.t==='inc'?e.c:-e.c});
+ cashEntries().forEach(e=>{if(preOp(e))return;if(upTo&&!(e.d.length===7?e.d<=upTo.slice(0,7):e.d<=upTo))return;B[accKey(e.a)]+=e.t==='inc'||e.t==='rv'?e.c:-e.c});
  reconOn().forEach(r=>{if(r.id===exId||(upTo&&r.d>upTo))return;B[accKey(r.acc)]+=r.adj});
  (S.xf||[]).forEach(x=>{if(upTo&&x.d>upTo)return;B[accKey(x.from)]-=x.c;B[accKey(x.to)]+=x.c});return B}
 const balance=()=>Object.values(flows()).reduce((a,x)=>a+net(x),0)+openTot();
@@ -1134,7 +1168,7 @@ const ymdOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dayN=ds=>{const [y,m,d]=ds.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)};
 const dd=(a,b)=>dayN(a)-dayN(b);
 const addDays=(ds,k)=>{const [y,m,d]=ds.split('-').map(Number);return ymdOf(new Date(y,m-1,d+k))};
-const NK={bk:['◆','a',1],lim:['%','a',1],late:['⚠','r',0],soon:['⏰','a',1],inc:['↓','g',2],debts:['!','a',3],goal:['★','g',4],daily:['☀','b',5],rem:['⏰','a',0]};
+const NK={bk:['◆','a',1],lim:['%','a',1],late:['⚠','r',0],soon:['⏰','a',1],inc:['↓','g',2],debts:['!','a',3],goal:['★','g',4],daily:['☀','b',5],rem:['⏰','a',0],rl:['⚠','r',1],rs:['↓','g',2]};
 /* ===== LEMBRETE DE BACKUP (semanal por padrão): usa a data do último backup exportado; sem data, conta desde o 1º uso ===== */
 function bkpDue(){const br=S.pref.br;if(!(br>0))return null;const td=todayStr(),at=S.flags&&S.flags.bkpAt,ref=at||(S.ntf&&S.ntf.since)||td,days=dd(td,ref);
  if(days<br)return null;return{days,ref,wk:Math.floor(days/br),mode:at?'date':(S.flags&&S.flags.bkp)?'old':'never'}}
@@ -1154,6 +1188,7 @@ function notifs(){const now=new Date(),td=ymdOf(now),cm=td.slice(0,7),out=[],nm=
  S.parc.filter(q=>!q.paid).forEach(q=>{const x=find(S.inst,q.iid),nmx=x?x.n:'Parcelada';
   if(q.due){const df=dd(q.due,td);if(df<0)add('plate:'+q.id,q.due,'late','Parcela atrasada',`${nmx}: parcela de ${dmy(q.due)} (${brl(q.c)}) ainda pendente.`);else if(df<=3)add('psoon:'+q.id,td,'soon','Parcela próxima do vencimento',`${nmx}: parcela vence ${when(df)}, ${dmy(q.due)} — ${brl(q.c)}.`)}
   else if(q.ym<cm)add('plate:'+q.id,q.ym+'-01','late','Parcela de mês anterior pendente',`${nmx}: parcela de ${mlabel(q.ym)} (${brl(q.c)}) sem baixa.`)});
+ rcvs().forEach(r=>{const rest=rcRest(r);if(rest<=0||!r.dd)return;const df=dd(r.dd,td);if(df<0)add('rl:'+r.id+':'+r.dd,r.dd,'rl','Valor a receber atrasado',`${r.n} ainda deve ${brl(rest)} (previsto para ${dmy(r.dd)}).`);else if(df<=3)add('rs:'+r.id+':'+r.dd,td,'rs','Recebimento próximo',`${r.n}: ${brl(rest)} previsto ${when(df)}, ${dmy(r.dd)}.`)});
  const dv=S.debts.filter(x=>balOf(x)>0);if(dv.length){const wd=(now.getDay()+6)%7,mon=addDays(td,-wd);add('debts:'+mon,td,'debts','Dívidas pendentes',`Você tem ${dv.length} ${dv.length>1?'dívidas pendentes':'dívida pendente'}, somando ${brl(sum(dv,balOf))}.`)}
  {const d=bkpDue();if(d)add('bkp:'+d.ref+':'+d.wk,td,'bk','Hora de fazer backup',bkpText(d))}
  (S.cards||[]).forEach(k=>{[shift(cm,-1),cm,shift(cm,1)].forEach(ym=>{const t=ccTot(k,ym),pd=ccPaid(k,ym);if(!t||pd>=t)return;const ds=ccDue(k,ym),df=dd(ds,td),rest=t-pd;if(df<0)add('cc:'+k.id+':'+ym+':late',ds,'late','Fatura do cartão atrasada',`${k.n}: fatura de ${mlabel(ym)} venceu em ${dmy(ds)} (${brl(rest)}).`);else if(df<=5)add('cc:'+k.id+':'+ym+':soon',td,'soon','Fatura do cartão vence em breve',`${k.n}: fatura de ${mlabel(ym)} vence ${when(df)}, ${dmy(ds)} — ${brl(rest)}.`)})});
@@ -1416,7 +1451,7 @@ function sitCard(full){const r=finSit(),L=FSL[r.level],m=r.m,ord=['crt','atn','e
 /* ===== v7.40: Relatórios = visão geral + análises em telas próprias (mesmos componentes e cálculos de antes) ===== */
 const RGRP=[['Visão mensal',[['mes','Resumo do mês','Entradas, saídas e saldo do mês escolhido','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>'],['comp','Contas do mês e comprometimento da renda','Quanto da sua renda já está reservado','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 8-8v8z"/></svg>']]],
  ['Gastos',[['cat','Gastos por categoria','Limites e quanto foi gasto em cada categoria','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>'],['rec','Despesas que se repetem','Contas fixas, parcelas e compras parceladas','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'],['hm','Mapa de calor','Em quais dias você mais gasta','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.6"/><rect x="14" y="4" width="6" height="6" rx="1.6"/><rect x="4" y="14" width="6" height="6" rx="1.6"/><rect x="14" y="14" width="6" height="6" rx="1.6"/></svg>']]],
- ['Evolução financeira',[['div','Evolução das dívidas','Quanto já foi pago e quanto falta','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>'],['cmp','Comparar dois meses','Veja o que mudou de um mês para outro','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/></svg>'],['ano','Gráficos do ano','Receitas, despesas, saldo, caixinhas e dívidas mês a mês','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-4 3 2 5-6"/></svg>']]],
+ ['Evolução financeira',[['rcv','Valores a receber','Pendentes, atrasados e o que já foi recebido','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>'],['div','Evolução das dívidas','Quanto já foi pago e quanto falta','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>'],['cmp','Comparar dois meses','Veja o que mudou de um mês para outro','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/></svg>'],['ano','Gráficos do ano','Receitas, despesas, saldo, caixinhas e dívidas mês a mês','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-4 3 2 5-6"/></svg>']]],
  ['Compartilhamento',[['shr','Resumo para compartilhar','Uma imagem só com totais, sem nomes nem lançamentos','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>']]]];
 let RPT=null,RELY=0;
 const rptTitle=id=>id==='sit'?'Minha situação financeira':((RGRP.flatMap(g=>g[1]).find(x=>x[0]===id)||[])[1]||'Relatório');
@@ -1438,7 +1473,7 @@ function relAno(){const f=flows(),ms=Array.from({length:12},(_,i)=>ry+'-'+pad(i+
  <div class="rch"><h4>Evolução do saldo (acumulado)</h4>${hasEv&&(has||cum!==0)?chart(L,[ev],['var(--blue)'],{line:1,t:'Evolução do saldo acumulado',ls:ms.map(m=>MN[+m.slice(5)-1])}):noData()}</div>
  <div class="rch"><h4>Progresso das caixinhas</h4>${S.boxes.length?S.boxes.map(b=>{const s=savedOf(b);return `<div class="sw" style="margin:6px 0 0"><span>${esc(b.n)}</span><span class="lbl">${b.g?Math.min(100,Math.round(s/b.g*100))+'%':'sem meta'}</span></div>${b.g?bar(s/b.g*100):''}`}).join(''):noData('Nenhuma caixinha criada.')}</div>
  <div class="rch"><h4>Quitação das dívidas (acumulado pago)</h4>${paidAll?chart(L,[dp],['#16A34A'],{line:1,t:'Total pago das dívidas, acumulado',ls:ms.map(m=>MN[+m.slice(5)-1])})+`<div class="lbl">Quitado até hoje: ${Math.round(paidAll/od*100)}% de ${brl(od)}</div>`:noData('Nenhum pagamento de dívida registrado ainda.')}</div>`}</div>`}
-function rptBody(id){return id==='sit'?sitCard(true):id==='mes'?relResumo():id==='comp'?relComp():id==='cat'?catCard():id==='rec'?relRecor():id==='hm'?hmCard():id==='div'?relDividas():id==='cmp'?relCompara():id==='ano'?relAno():id==='shr'?rsCard():''}
+function rptBody(id){return id==='sit'?sitCard(true):id==='mes'?relResumo():id==='comp'?relComp():id==='cat'?catCard():id==='rec'?relRecor():id==='hm'?hmCard():id==='div'?relDividas():id==='rcv'?relRcv():id==='cmp'?relCompara():id==='ano'?relAno():id==='shr'?rsCard():''}
 function vRpt(){return RPT?subBar(rptTitle(RPT))+rptBody(RPT):subBar('Relatórios')}
 
 const CFGC=[['perfil','Perfil','Nome, foto e informações pessoais.','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.9-4 4-5.5 7.5-5.5s6.6 1.5 7.5 5.5"/></svg>'],
@@ -1793,7 +1828,7 @@ function vMais(){const un=unread(),I=d=>`<svg viewBox="0 0 24 24" fill="none" st
  return `<h2>Mais</h2><button type="button" class="card minsi" data-act="nav" data-id="news"><span class="mic">${I('<rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 8h3v10a2 2 0 01-2 2M7 8h6M7 12h6M7 16h4"/>')}</span><span class="mtx"><b>Notícias e Wolfin Insights</b><small>Educação financeira e as manchetes do dia</small></span>${ch}</button>
  <div class="sec">Seu espaço</div><div class="card mlist">${R('ntf','','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/></svg>','Avisos','Vencimentos e lembretes',un?`<span class="bdg2">${un>9?'9+':un}</span>`:'')}${R('nt','',I('<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>'),'Anotações','Notas, lembretes e tarefas')}${R('nav','conq',I('<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7"/>'),'Conquistas',nA+' de '+ACH.length+' desbloqueadas')}</div>
  <div class="sec">Configurações</div><div class="card mlist">${R('pmgo','own',I('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.9-4 4-5.5 7.5-5.5s6.6 1.5 7.5 5.5"/>'),'Meu perfil','Nome e foto')}${R('nav','cfg',I('<path d="M4 7.5h9M17 7.5h3M4 16.5h3M11 16.5h9"/><circle cx="15" cy="7.5" r="2.2"/><circle cx="9" cy="16.5" r="2.2"/>'),'Configurações','Aparência, segurança e dados')}${R('pmgo','bkp',I('<path d="M4 7.5h16v3H4z"/><path d="M5.5 10.5V19h13v-8.5"/><path d="M12 12.5v4M10 14.8l2 2 2-2"/>'),'Backups','Exportar e restaurar')}${R('pmgo','sec',I('<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'),'Segurança','Senha, PIN e biometria')}</div>`}
-const VIEWS={home:['Home','⌂',vHome,'s-home'],rec:['Receitas','↓',()=>vMonth('inc'),'s-rec'],des:['Despesas','↑',vDes,'s-des'],div:['Dívidas','!',vDiv,'s-div'],cx:['Caixinhas','▣',vCx,'s-cx'],rel:['Relat.','▤',vRel,'s-rel'],cfg:['Ajustes','⚙',vCfg,'s-cfg',1],ntf:['Avisos','🔔',vNtf,'s-ntf',1],news:['Notícias','📰',vNews,'s-news',1],conq:['Conquistas','★',vConq,'s-conq',1],nt:['Anotações','✎',vNt,'s-nt',1],cc:['Cartões','▭',vCc,'s-cc',1],acc:['Minhas contas','$',vAcc,'s-acc',1],rpt:['Relatório','▤',vRpt,'s-rpt',1],mais:['Mais','⊞',vMais,'s-mais',1]};
+const VIEWS={home:['Home','⌂',vHome,'s-home'],rec:['Receitas','↓',vRec,'s-rec'],des:['Despesas','↑',vDes,'s-des'],div:['Dívidas','!',vDiv,'s-div'],cx:['Caixinhas','▣',vCx,'s-cx'],rel:['Relat.','▤',vRel,'s-rel'],cfg:['Ajustes','⚙',vCfg,'s-cfg',1],ntf:['Avisos','🔔',vNtf,'s-ntf',1],news:['Notícias','📰',vNews,'s-news',1],conq:['Conquistas','★',vConq,'s-conq',1],nt:['Anotações','✎',vNt,'s-nt',1],cc:['Cartões','▭',vCc,'s-cc',1],acc:['Minhas contas','$',vAcc,'s-acc',1],rpt:['Relatório','▤',vRpt,'s-rpt',1],mais:['Mais','⊞',vMais,'s-mais',1]};
 let LASTV=null;
 let MEMO=null;const memoR=f=>function(){if(!MEMO)return f.apply(this,arguments);const k=f.name+'|'+Array.prototype.join.call(arguments,',');if(MEMO.has(k))return MEMO.get(k);const v=f.apply(this,arguments);MEMO.set(k,v);return v};
 flows=memoR(flows);accBals=memoR(accBals);prevSaldo=memoR(prevSaldo);relFlow=memoR(relFlow);relCommit=memoR(relCommit);catSpend=memoR(catSpend);finSit=memoR(finSit);
@@ -1933,7 +1968,7 @@ const accChk=(v,F)=>F&&F.req&&!v.acc?'Escolha a conta.':'';
 function accSet(o,v,F){if(!F)return;if(v.acc&&accGet(v.acc)){o.acc=v.acc;S.lastAcc=v.acc}else delete o.acc}
 function accHist(id){const k=accKey(id),L=[],a=accGet(id);
  if(k==='prev'){if(S.opening)L.push({d:S.opening.d,l:'Saldo inicial',s:S.opening.c,k:'open'})}else if(a&&a.o)L.push({d:a.od||'0000',l:'Saldo de abertura',s:a.o,k:'open'});
- cashEntries().forEach(e=>{if(preOp(e)||accKey(e.a)!==k)return;L.push({d:e.d.length===7?e.d+'-01':e.d,l:e.n||'Movimentação',s:e.t==='inc'?e.c:-e.c,k:e.t})});
+ cashEntries().forEach(e=>{if(preOp(e)||accKey(e.a)!==k)return;L.push({d:e.d.length===7?e.d+'-01':e.d,l:e.n||'Movimentação',s:e.t==='inc'||e.t==='rv'?e.c:-e.c,k:e.t})});
  reconOn().forEach(r=>{if(accKey(r.acc)===k)L.push({d:r.d,l:'Ajuste de conferência',s:r.adj,k:'rc'})});
  (S.xf||[]).forEach(x=>{if(accKey(x.from)===k)L.push({d:x.d,l:'Transferência para '+accName(x.to),s:-x.c,k:'xf',id:x.id});if(accKey(x.to)===k)L.push({d:x.d,l:'Transferência de '+accName(x.from),s:x.c,k:'xf',id:x.id})});
  return L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}
@@ -2148,8 +2183,73 @@ const PXACT={
  pxcv:(id,b)=>{const e=pxEnt(b.dataset.kd,id);if(!e||!(e.c>0))return toast('Esta despesa não tem valor para copiar');pxCopy(fin(e.c),'Valor copiado ✓')}};
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='pxq'){const l=$('#pxl');if(l)l.innerHTML=pxList(t.value)}else if(t.id==='pxwq'&&PXW){PXW.q=t.value;const l=$('#pxwl');if(l)l.innerHTML=pxwList()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('pxkt')){const r=t.closest('.pxk'),i=r&&r.querySelector('.pxkv');if(i)i.placeholder=pxPH[t.value]||''}});
+/* ===== v7.62 VALORES A RECEBER — interface (subseção da aba Receitas) ===== */
+let RCT='rec',RCF={q:'',st:'all',so:'due'},RCO={};
+const rcN=()=>rcvs().filter(r=>rcRest(r)>0).length;
+const rcTabs=()=>{const n=rcN(),on=RCT==='rcv';return `<div class="tabs rctabs" role="tablist" aria-label="Receitas"><button type="button" role="tab" aria-selected="${!on}" class="${on?'b2':'b1'}" data-act="vrtab" data-id="rec">Receitas</button><button type="button" role="tab" aria-selected="${on}" class="${on?'b1':'b2'}" data-act="vrtab" data-id="rcv">Valores a receber${n?' ('+n+')':''}</button></div>`};
+function vRec(){return RCT==='rcv'?`<h2>Receitas</h2>${rcTabs()}${vRcv()}`:vMonth('inc').replace('</h2>','</h2>'+rcTabs())}
+function rcTot(){const td=todayStr();let tr=0,rec=0,jur=0,late=0,pend=0;rcvs().forEach(r=>{const rest=rcRest(r);rec+=rcPaid(r);jur+=rcJur(r);if(rest>0){tr+=rest;pend++;if(rcSt(r,td)==='late')late+=rest}});return{tr,rec,jur,late,pend}}
+const rcNext=n=>{const td=todayStr();return rcvs().filter(r=>rcRest(r)>0&&r.dd&&r.dd>=td).sort((a,b)=>a.dd<b.dd?-1:a.dd>b.dd?1:0).slice(0,n)};
+function rcDaysTxt(dt){const df=dd(dt,todayStr());return df===0?'hoje':df===1?'amanhã':df>1?'em '+df+' dias':df===-1?'ontem':'há '+(-df)+' dias'}
+function vRcv(){const T=rcTot(),nx=rcNext(3),k=(t,v,h,c)=>`<div class="fk"><span>${t}</span><b${c?` style="color:var(--${c})"`:''}>${v}</b><small>${h}</small></div>`;
+ return `<div class="card rcp"><div class="fgrid">${k('Total a receber',brl(T.tr),T.pend?T.pend+(T.pend>1?' pendentes':' pendente'):'Nada pendente')+k('Total recebido',brl(T.rec),T.jur>0?'+ '+brl(T.jur)+' de juros':'Já recebido')+k('Em atraso',brl(T.late),T.late>0?'Passou da data prevista':'Nenhum atraso',T.late>0?'red':'')+k('Pendentes',HIDE?'•••':String(T.pend),'Dívidas em aberto')}</div>
+ ${nx.length?`<div class="lbl" style="margin:2px 0 6px"><b>Próximos recebimentos</b></div>${nx.map(r=>`<div class="rcn"><span><b>${esc(r.n)}</b> <span class="lbl">${dmy(r.dd)} · ${rcDaysTxt(r.dd)}</span></span><b>${brl(rcRest(r))}</b></div>`).join('')}`:''}
+ <p class="lbl" style="margin:10px 0 0">Estes valores ainda não são seu dinheiro: não entram no saldo nem nas receitas até você registrar o recebimento.</p></div>
+ <div class="card"><div class="rcf"><input id="rcq" type="search" inputmode="search" maxlength="60" placeholder="Buscar por nome ou descrição" aria-label="Buscar valor a receber" value="${esc(RCF.q)}"><select id="rcs" aria-label="Filtrar por situação">${[['all','Todas'],['pend','Pendente'],['late','Atrasado'],['part','Parcialmente recebido'],['ok','Quitado']].map(([v,t])=>`<option value="${v}"${RCF.st===v?' selected':''}>${t}</option>`).join('')}</select><select id="rco" aria-label="Ordenar">${[['due','Por vencimento'],['val','Por valor'],['nome','Por nome']].map(([v,t])=>`<option value="${v}"${RCF.so===v?' selected':''}>${t}</option>`).join('')}</select></div>
+ <div id="rcl" aria-live="polite">${rcList()}</div><button class="b1 full" style="margin-top:8px" data-act="vrnew">+ Novo valor a receber</button></div>`}
+function rcFiltered(){const q=pxNm(RCF.q||''),td=todayStr();let L=rcvs().filter(r=>(RCF.st==='all'||rcSt(r,td)===RCF.st)&&(!q||pxNm(r.n).includes(q)||pxNm(r.d||'').includes(q)));
+ const so=RCF.so,dk=r=>r.dd||'9999-99-99';L.sort((a,b)=>so==='val'?(rcRest(b)-rcRest(a)||(a.n<b.n?-1:1)):so==='nome'?(pxNm(a.n).localeCompare(pxNm(b.n))||(a.od<b.od?-1:1)):((rcRest(a)>0?0:1)-(rcRest(b)>0?0:1)||(dk(a)<dk(b)?-1:dk(a)>dk(b)?1:0)||(pxNm(a.n).localeCompare(pxNm(b.n)))));return L}
+function rcList(){const L=rcFiltered();if(!rcvs().length)return `<div class="empty">${wEm()}Nenhum valor a receber ainda. Cadastre quem deve a você e acompanhe cada recebimento.</div>`;
+ return L.length?L.map(rcCard).join(''):'<div class="empty">Nada encontrado com esse filtro.</div>'}
+function rcLkTxt(r){if(!r.lk)return '';const [id,ym]=r.lk.split('|'),i=find(S.items,id);if(!i||i.done==null||i.done[ym]==null)return 'Saída vinculada: despesa que foi removida (o vínculo é só informativo).';const p=i.paidOn&&i.paidOn[ym];return `Saída já registrada como despesa: ${i.d} · ${brl(i.done[ym])}${/^\d{4}-\d{2}-\d{2}$/.test(p||'')?' · '+dmy(p):''} (não é descontada de novo).`}
+function rcCard(r){const s=rcSt(r),rest=rcRest(r),pd=rcPaid(r),jur=rcJur(r),tg={ok:'ok',late:'late',part:'pend',pend:'pend'}[s],same=rcvs().filter(x=>x.id!==r.id&&pxNm(x.n)===pxNm(r.n)).length,np=(r.pays||[]).length;
+ return `<div class="card rcc rc-${s}"><div class="sw" style="margin:0"><b style="text-transform:none">${esc(r.n)}</b><span class="hdr"><span class="tag ${tg}">${RCSL[s]}</span><button class="ib" data-act="vredit" data-id="${r.id}" aria-label="Editar ${esc(r.n)}">${bxIc('lapis',26,0)}</button></span></div>
+ <div class="lbl">${esc(rcKind(r.k)[1])}${r.d?' · '+esc(r.d):''}${same?' · este devedor tem mais '+same+(same>1?' registros':' registro'):''}</div>
+ <div class="grid" style="margin-top:6px"><div><div class="lbl">Valor original</div><div class="v">${brl(r.c)}</div></div><div><div class="lbl">Saldo restante</div><div class="v ${rest>0?'neg':'pos'}">${brl(rest)}</div></div><div><div class="lbl">Já recebido</div><div class="v pos">${brl(pd)}</div></div><div><div class="lbl">Recebimento previsto</div><div class="v">${r.dd?dmy(r.dd):'sem data'}</div></div></div>
+ ${bar(r.c?pd/r.c*100:0,s==='ok'?'g':s==='late'?'r':'')}
+ ${s==='late'?`<div class="lbl rcw">Previsto para ${dmy(r.dd)} (${rcDaysTxt(r.dd)})${pd>0?' · recebido em parte':''}</div>`:''}
+ ${jur>0?`<div class="lbl">Juros/acréscimo recebido: ${brl(jur)} (conta como receita)</div>`:''}
+ ${r.lk?`<div class="lbl">${esc(rcLkTxt(r))}</div>`:''}${r.note?`<div class="lbl">${esc(r.note)}</div>`:''}
+ <div class="acts">${rest>0?`<button class="b1" data-act="vrpay" data-id="${r.id}">Registrar recebimento</button>`:''}<button class="b2" data-act="vrhist" data-id="${r.id}">Histórico (${np})</button></div>
+ ${RCO[r.id]?rcHist(r):''}</div>`}
+function rcHist(r){const L=(r.pays||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);if(!L.length)return '<div class="empty">Nenhum recebimento registrado.</div>';
+ return L.map(p=>`<div class="row vrr"><div class="rct"><b>${dmy(p.d)}</b><span class="lbl">${esc(accName(p.acc||'prev'))}${p.j>0?' · inclui '+brl(p.j)+' de juros':''}${rcRecov(r)?' · devolução do valor emprestado':''}${p.note?' · '+esc(p.note):''}</span></div><div class="a pos">${brl(p.c+(p.j||0))}</div><button class="ib" data-act="vrpedit" data-id="${r.id}" data-p="${p.id}" aria-label="Corrigir recebimento de ${dmy(p.d)}">${bxIc('lapis',26,0)}</button><button class="ib" data-act="vrprev" data-id="${r.id}" data-p="${p.id}" aria-label="Estornar recebimento de ${dmy(p.d)}">${bxIc('desfazer',26,0)}</button></div>`).join('')}
+function rcLkOpts(cur,exId){const used=new Set(rcvs().filter(r=>r.id!==exId&&r.lk).map(r=>r.lk)),o=[];
+ S.items.filter(i=>i.t==='exp').forEach(i=>Object.entries(i.done||{}).forEach(([k,c])=>{const key=i.id+'|'+k;if(used.has(key))return;const p=i.paidOn&&i.paidOn[k],dt=/^\d{4}-\d{2}-\d{2}$/.test(p||'')?p:k+'-01';o.push([key,dt,`${i.d} · ${brl(c)} · ${dmy(dt)}`])}));
+ o.sort((a,b)=>a[1]<b[1]?1:-1);const out=[['','Não vincular']].concat(o.slice(0,60).map(x=>[x[0],x[2]]));if(cur&&!out.some(x=>x[0]===cur))out.push([cur,'Vínculo atual (despesa removida)']);return out}
+function rcForm(id){const r=id?find(rcvs(),id):null;if(id&&!r)return;const lo=rcLkOpts(r?r.lk:'',id),fl=[{k:'n',l:'Nome do devedor',v:r&&r.n,p:'Pessoa, empresa…'},{k:'d',l:'Descrição ou motivo',v:r&&r.d,p:'Ex.: empréstimo para o conserto do carro'},{k:'c',l:'Valor original (R$)',t:'money',v:r?fin(r.c):'',p:'0,00'},{k:'od',l:'Data de origem',t:'date',v:r?r.od:todayStr()},{k:'dd',l:'Data prevista para recebimento (opcional)',t:'date',v:r?r.dd:''},{k:'k',l:'Categoria',t:'sel',v:r?r.k:'emp',o:RCK.map(x=>[x[0],x[1]])}];
+ if(lo.length>1)fl.push({k:'lk',l:'Já lancei a saída como despesa? Vincule (opcional)',t:'sel',v:r?r.lk:'',o:lo});fl.push({k:'note',l:'Observações (opcional)',v:r&&r.note});
+ if(r)FDEL=['vrdel',r.id,'Excluir este valor a receber'];
+ form(r?'Editar valor a receber':'Novo valor a receber',fl,v=>{const n=(v.n||'').trim();if(!n)return 'Informe o nome do devedor.';const m=money(v.c,true);if(m.e)return m.e;
+  if(!dOk(v.od||''))return 'Informe a data de origem.';if(v.dd&&!dOk(v.dd))return 'Data prevista inválida.';if(v.dd&&v.dd<v.od)return 'A data prevista não pode ser anterior à data de origem.';
+  if(r&&m.c<rcPaid(r))return `O valor original não pode ser menor que o já recebido (${brl(rcPaid(r))}).`;
+  const o={n:n.slice(0,60),d:(v.d||'').trim().slice(0,120),c:m.c,od:v.od,dd:v.dd||'',k:RCK.some(x=>x[0]===v.k)?v.k:'outro',note:(v.note||'').trim().slice(0,200),lk:lo.length>1&&v.lk&&lo.some(x=>x[0]===v.lk)?v.lk:''};
+  if(r)Object.assign(r,o);else S.rcv=rcvs().concat([{id:uid(),...o,pays:[]}]);commit(r?'Valor a receber atualizado':'Valor a receber cadastrado (nenhuma conta foi alterada)')})}
+function rcPayForm(rid,pid){const r=find(rcvs(),rid);if(!r)return;const p=pid?find(r.pays,pid):null;if(pid&&!p)return;const rest=rcRest(r)+(p?p.c:0);if(rest<=0&&!p){toast('Este valor já foi totalmente recebido.');return}
+ const F=accFld(p?p.acc:'',true,'Conta de destino'),fl=[{k:'v',l:'Valor recebido (R$) · restam '+brl(rest),t:'money',v:p?fin(p.c+(p.j||0)):fin(rest),p:'0,00'},{k:'j',l:'Juros ou acréscimo incluído nesse valor (R$, opcional)',t:'money',v:p&&p.j>0?fin(p.j):'',p:'0,00'},{k:'d',l:'Data do recebimento',t:'date',v:p?p.d:todayStr()}];
+ if(F)fl.push(F);fl.push({k:'note',l:'Observações (opcional)',v:p&&p.note});
+ form(p?'Corrigir recebimento':'Registrar recebimento — '+r.n,fl,v=>{const m=money(v.v,true);if(m.e)return m.e;const jm=money(v.j,false);if(jm.e)return 'Juros: '+jm.e;const j=jm.c||0;if(j<0)return 'Os juros não podem ser negativos.';if(j>=m.c)return 'Os juros precisam ser menores que o valor recebido: o restante abate a dívida.';
+  const pr=m.c-j;if(pr>rest)return `O valor passa do saldo restante (${brl(rest)}). Se a diferença for juros ou acréscimo, informe no campo de juros.`;
+  if(!dOk(v.d||''))return 'Informe a data do recebimento.';if(v.d>todayStr())return 'A data do recebimento não pode ser futura.';if(v.d<r.od)return 'A data do recebimento não pode ser anterior à data de origem ('+dmy(r.od)+').';
+  const e=accChk(v,F);if(e)return e;const o=p||{id:uid()};o.d=v.d;o.c=pr;o.j=j;o.note=(v.note||'').trim().slice(0,120);if(!p)r.pays.push(o);accSet(o,v,F);if(!o.note)delete o.note;
+  const left=rcRest(r);RCO[r.id]=true;commit(left<=0?'Quitado! O valor entrou na conta escolhida.':p?'Recebimento corrigido':'Recebimento registrado — restam '+brl(left))})}
+const RCACT={vrtab:id=>{RCT=id==='rcv'?'rcv':'rec';render()},vrnew:()=>rcForm(),vredit:id=>rcForm(id),vrpay:id=>rcPayForm(id),vrpedit:(id,b)=>rcPayForm(id,b&&b.dataset.p),vrhist:id=>{RCO[id]=!RCO[id];render()},
+ vrprev:(id,b)=>{const r=find(rcvs(),id),p=r&&find(r.pays,b&&b.dataset.p);if(!p)return;ask(`Estornar o recebimento de ${brl(p.c+(p.j||0))} (${dmy(p.d)})? O valor sai da conta, o saldo restante da dívida volta a ${brl(rcRest(r)+p.c)} e nada mais é alterado.`,()=>{r.pays=r.pays.filter(x=>x.id!==p.id);RCO[id]=true;commit('Recebimento estornado')})},
+ vrdel:id=>{const r=find(rcvs(),id);if(!r)return;const n=(r.pays||[]).length;ask(n?`Excluir "${r.n}"? Os ${n} recebimento${n>1?'s':''} registrado${n>1?'s':''} (${brl(rcPaid(r)+rcJur(r))}) também serão apagados e esse dinheiro sai do saldo das contas. Para só desfazer um recebimento, use o estorno no histórico.`:`Excluir "${r.n}"? Nenhuma conta será alterada.`,()=>{S.rcv=rcvs().filter(x=>x.id!==id);delete RCO[id];closeOv();commit('Valor a receber excluído')})}};
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='rcq'){RCF.q=t.value;const l=$('#rcl');if(l)l.innerHTML=rcList()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='rcs'||t.id==='rco'){if(t.id==='rcs')RCF.st=t.value;else RCF.so=t.value;const l=$('#rcl');if(l)l.innerHTML=rcList()}});
+/* relatório: demonstrativo separado dos valores pendentes + recebidos por período */
+function relRcv(){const td=todayStr(),L=rcvs(),T=rcTot(),by={};L.filter(r=>rcRest(r)>0).forEach(r=>{const k=pxNm(r.n),b=by[k]||(by[k]={n:r.n,rest:0,late:0,q:0,nx:''});b.rest+=rcRest(r);b.q++;if(rcSt(r,td)==='late')b.late+=rcRest(r);else if(r.dd&&(!b.nx||r.dd<b.nx))b.nx=r.dd});
+ const D=Object.values(by).sort((a,b)=>b.rest-a.rest),M=[];L.forEach(r=>(r.pays||[]).forEach(p=>{if(p.d.slice(0,7)===rpm)M.push({r,p})}));M.sort((a,b)=>a.p.d<b.p.d?1:-1);
+ const rv=sum(M.filter(x=>rcRecov(x.r)),x=>x.p.c),rin=sum(M,x=>(rcRecov(x.r)?0:x.p.c)+(x.p.j||0)),tot=rv+rin;
+ return `<div class="card"><h3>Valores pendentes <span class="lbl">(à parte do saldo)</span></h3>${L.length?`<div class="grid"><div><div class="lbl">Total a receber</div><div class="v">${brl(T.tr)}</div></div><div><div class="lbl">Em atraso</div><div class="v ${T.late>0?'neg':''}">${brl(T.late)}</div></div><div><div class="lbl">Dívidas pendentes</div><div class="v">${HIDE?'•••':T.pend}</div></div><div><div class="lbl">Já recebido (total)</div><div class="v pos">${brl(T.rec+T.jur)}</div></div></div>
+ ${D.length?D.map(x=>`<div class="sw" style="margin:10px 0 0"><span><b>${esc(x.n)}</b> ${x.late>0?rtag('late','Atrasado'):rtag('pend','Em aberto')}</span><b>${brl(x.rest)}</b></div><div class="lbl">${x.q} dívida${x.q>1?'s':''}${x.late>0?' · '+brl(x.late)+' em atraso':''}${x.nx?' · próximo previsto em '+dmy(x.nx):''}</div>`).join(''):'<div class="empty">Nada pendente.</div>'}
+ <p class="lbl">Estes valores não estão no saldo atual, no saldo previsto nem nas receitas. Só entram quando o recebimento é registrado.</p>`:noData('Nenhum valor a receber cadastrado.')}</div>
+ <div class="card"><h3>Recebidos no período</h3>${relNav('rpp','rpn')}${M.length?`<div class="grid"><div><div class="lbl">Total recebido</div><div class="v pos">${brl(tot)}</div></div><div><div class="lbl">Recuperado <span class="lbl">(não é receita)</span></div><div class="v">${brl(rv)}</div></div><div><div class="lbl">Entrou como receita</div><div class="v">${brl(rin)}</div></div><div><div class="lbl">Recebimentos</div><div class="v">${HIDE?'•••':M.length}</div></div></div>
+ ${M.map(x=>`<div class="rrow"><span>${dmy(x.p.d)} · ${esc(x.r.n)} <span class="lbl">${rcRecov(x.r)?'devolução':'receita'}${x.p.j>0?' + juros':''}</span></span><b>${brl(x.p.c+(x.p.j||0))}</b></div>`).join('')}`:noData('Nenhum recebimento neste mês.')}<p class="lbl">Devolução de empréstimo ou reembolso recupera um dinheiro que já era seu e não conta como receita. Juros, vendas e serviços contam como receita.</p></div>`}
+
 const WFACT={};
-Object.assign(ACT,PXACT,NTACT,ICACT,ST2ACT,WFACT);
+Object.assign(ACT,PXACT,NTACT,ICACT,ST2ACT,WFACT,RCACT);
 Object.assign(ACT,{plus:()=>plusMenu(),qgd:()=>{closeOv();go('cx')},fnav:id=>{id=id||FINLAST;if(SECV.includes(view)&&!SECV.includes(id)){NSTK.pop();try{if(history.state&&history.state.sv)history.replaceState({},'')}catch(e){}go(id,{pop:1})}else go(id)}});
 document.addEventListener('click',e=>{if(e.target.id==='ov'){closeOv();return}const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f)f(b.dataset.id,b)});
 document.addEventListener('change',e=>{if(e.target.id==='rmSel'){rm=e.target.value;render()}});
@@ -2673,9 +2773,9 @@ function relCommit(m){const td=todayStr(),cm=td.slice(0,7),z=()=>({tot:0,paid:0,
  (S.cards||[]).forEach(k=>{const yms=new Set(ccParts(k).map(p=>p.ym).concat((k.pays||[]).map(p=>p.ym)));yms.forEach(ym=>{const dd=ccDue(k,ym);if(dd.slice(0,7)!==m)return;const t=ccTot(k,ym),pd=Math.min(ccPaid(k,ym),t),rest=t-pd;if(!t)return;cc.tot+=t;cc.n++;cc.paid+=pd;if(rest>0){if(dd<td){cc.late+=rest;cc.nl++}else cc.pend+=rest}})});
  const R=sum(inc,i=>i.c),Cm=ct.tot+pt.tot+cc.tot;return{R,Rrec:sum(inc.filter(i=>stat(i,m)==='ok'),i=>i.done[m]),ct,pt,cc,Cm,paid:ct.paid+pt.paid+cc.paid,pend:ct.pend+pt.pend+cc.pend,late:ct.late+pt.late+cc.late,ratio:R>0?Cm/R:0}}
 const relNav=(a,b)=>`<div class="sw"><button class="ib" data-act="${a}" aria-label="Mês anterior">‹</button><b>${mlabel(rpm)}</b><button class="ib" data-act="${b}" aria-label="Próximo mês">›</button></div>`;
-function relResumo(){const f=relFlow(rpm),pp=parcMes(rpm),any=f.inc||f.exp||f.dp||f.bx||S.items.length||S.debts.length||S.parc.length||(S.cards||[]).length;
+function relResumo(){const f=relFlow(rpm),pp=parcMes(rpm),any=f.inc||f.exp||f.dp||f.bx||f.rv||S.items.length||S.debts.length||S.parc.length||(S.cards||[]).length;
  return `<div class="card"><h3>Resumo do mês</h3>${relNav('rpp','rpn')}${any?`<div class="grid"><div><div class="lbl">Receitas recebidas</div><div class="v pos">${brl(f.inc)}</div></div><div><div class="lbl">Despesas pagas</div><div class="v neg">${brl(f.exp)}</div></div><div><div class="lbl">Dívidas pagas</div><div class="v">${brl(f.dp)}</div></div><div><div class="lbl">Guardado (líquido)</div><div class="v">${brl(f.bx)}</div></div></div>
- <div class="rrow"><span>Saldo no início do mês</span><b>${brl(f.ini)}</b></div>${f.aj?`<div class="rrow"><span>Ajuste de conferência do saldo (não é receita nem despesa)</span><b>${brl(f.aj)}</b></div>`:''}<div class="rrow"><span>Resultado do mês (após dívidas e caixinhas)</span><b class="${f.res<0?'neg':'pos'}">${brl(f.res)}</b></div><details class="why"><summary>? De onde vem o saldo no início do mês</summary><p class="lbl">${f.ini<0?'Está negativo porque, até o fim do mês anterior, o que você pagou, guardou e usou para quitar dívidas somou mais do que o que recebeu (junto com o saldo inicial).':'É o saldo inicial somado a tudo o que entrou e saiu até o fim do mês anterior.'} Ele sempre passa para o mês seguinte.</p></details><div class="rrow rtot"><span>Saldo final do mês</span><b class="${f.fin<0?'neg':''}">${brl(f.fin)}</b></div>
+ <div class="rrow"><span>Saldo no início do mês</span><b>${brl(f.ini)}</b></div>${f.aj?`<div class="rrow"><span>Ajuste de conferência do saldo (não é receita nem despesa)</span><b>${brl(f.aj)}</b></div>`:''}${f.rv?`<div class="rrow"><span>Valores a receber recuperados (empréstimo ou reembolso devolvido; não é receita)</span><b class="pos">${brl(f.rv)}</b></div>`:''}<div class="rrow"><span>Resultado do mês (após dívidas e caixinhas)</span><b class="${f.res<0?'neg':'pos'}">${brl(f.res)}</b></div><details class="why"><summary>? De onde vem o saldo no início do mês</summary><p class="lbl">${f.ini<0?'Está negativo porque, até o fim do mês anterior, o que você pagou, guardou e usou para quitar dívidas somou mais do que o que recebeu (junto com o saldo inicial).':'É o saldo inicial somado a tudo o que entrou e saiu até o fim do mês anterior.'} Ele sempre passa para o mês seguinte.</p></details><div class="rrow rtot"><span>Saldo final do mês</span><b class="${f.fin<0?'neg':''}">${brl(f.fin)}</b></div>
  <p class="lbl" style="margin-top:8px">Só entra o que foi marcado como recebido ou pago (pagamentos de fatura de cartão contam na data do pagamento).${pp?` Inclui ${brl(pp)} de parcelas pagas neste mês.`:''}</p>`:noData('Cadastre receitas, despesas e dívidas para ver o resumo.')}</div>`}
 function relCatShare(){const cs=catSpend(rpm),rows=Object.entries(cs).map(([k,r])=>({k,v:r.paid})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),tot=sum(rows,x=>x.v);
  const top=rows.slice(0,5),rest=sum(rows.slice(5),x=>x.v),list=rest>0?[...top,{k:'Outras categorias',v:rest}]:top;
@@ -2879,7 +2979,7 @@ const bkM=(v,neg)=>Number.isSafeInteger(v)&&(neg||v>=0)&&Math.abs(v)<=1e12,bkDay
 async function bkpHash(str,alg){if(alg==='sha256'){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(str)));return 'sha256:'+[...h].map(b=>b.toString(16).padStart(2,'0')).join('')}
  let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return 'fnv:'+(h>>>0).toString(16)+'-'+str.length}
 const bkAlg=()=>(typeof crypto!=='undefined'&&crypto.subtle)?'sha256':'fnv';
-const bkpSig=o=>bkpHash(JSON.stringify([o.owner,o.opening||null,o.recon||[],o.limits||{},o.items,o.inst,o.parc,o.debts,o.boxes,o.cards||[],o.acc||[],o.xf||[],o.org||null,o.pref?[o.pref.theme,o.pref.pal,o.pref.mc,JSON.stringify(o.pref.av||null)]:null]),bkAlg());
+const bkpSig=o=>bkpHash(JSON.stringify([o.owner,o.opening||null,o.recon||[],o.limits||{},o.items,o.inst,o.parc,o.debts,o.boxes,o.cards||[],o.acc||[],o.xf||[],o.pix||[],o.rcv||[],o.org||null,o.pref?[o.pref.theme,o.pref.pal,o.pref.mc,JSON.stringify(o.pref.av||null)]:null]),bkAlg());
 async function bkpExportText(){let sum='';try{sum=await bkpHash(JSON.stringify(S),bkAlg())}catch(e){}return JSON.stringify({...S,__backup:{app:'wallstreet-backup',fmt:2,build:BUILD,at:new Date().toISOString(),sum}},null,1)}
 function bkpScan(x,d){if(d>14)return'aninhamento excessivo';if(x&&typeof x==='object')for(const k of Object.keys(x)){if(k==='__proto__'||k==='constructor'||k==='prototype')return k;const r=bkpScan(x[k],d+1);if(r)return r}return''}
 function bkpCheck(o){const E=[],W=[];
@@ -2888,6 +2988,7 @@ function bkpCheck(o){const E=[],W=[];
  const miss=['items','inst','parc','debts','boxes'].filter(k=>!Array.isArray(o[k]));
  if(o.recon!=null&&(!Array.isArray(o.recon)||o.recon.some(r=>!r||typeof r!=='object'||!Number.isInteger(r.c)||!Number.isInteger(r.adj)||!/^\d{4}-\d{2}-\d{2}$/.test(r.d||''))))return{E:['o histórico de conferências de saldo do arquivo está danificado'],W};
  if(o.acc!=null&&(!Array.isArray(o.acc)||o.acc.some(a=>!a||typeof a!=='object'||typeof a.id!=='string'||typeof a.n!=='string'||!Number.isInteger(a.o))))return{E:['a lista de contas (Minhas contas) do arquivo está danificada'],W};
+ if(o.rcv!=null&&(!Array.isArray(o.rcv)||o.rcv.some(r=>!r||typeof r!=='object'||typeof r.n!=='string'||!Number.isInteger(r.c)||(r.pays!=null&&(!Array.isArray(r.pays)||r.pays.some(p=>!p||typeof p!=='object'||!Number.isInteger(p.c)||typeof p.d!=='string'))))))return{E:['a lista de Valores a receber do arquivo está danificada'],W};
  if(o.pix!=null&&(!Array.isArray(o.pix)||o.pix.some(c=>!c||typeof c!=='object'||typeof c.n!=='string'||!Array.isArray(c.keys)||c.keys.some(k=>!k||typeof k!=='object'||typeof k.v!=='string'))))return{E:['a lista de Contatos Pix do arquivo está danificada'],W};
  if(o.xf!=null&&(!Array.isArray(o.xf)||o.xf.some(x=>!x||typeof x!=='object'||!Number.isInteger(x.c)||x.c<=0||typeof x.from!=='string'||typeof x.to!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.d||''))))return{E:['as transferências entre contas do arquivo estão danificadas'],W};
  if(miss.length)return{E:['o arquivo está incompleto ou não é um backup do Wolfin (faltam: '+miss.join(', ')+')'],W};
@@ -2916,8 +3017,8 @@ function bkpCheck(o){const E=[],W=[];
  const dup=a=>{const s=new Set();let n=0;a.forEach(i=>{if(obj(i)&&typeof i.id==='string'){if(s.has(i.id))n++;s.add(i.id)}});return n},dn=['items','inst','parc','debts','boxes'].reduce((a,k)=>a+dup(o[k]),0);
  if(dn)W.push(dn+(dn>1?' registros com identificação repetida':' registro com identificação repetida'));
  return{E,W}}
-const bkCnt=x=>({inc:x.items.filter(i=>i.t==='inc').length,exp:x.items.filter(i=>i.t==='exp').length,debts:x.debts.length,parc:x.parc.length,boxes:x.boxes.length,cards:(x.cards||[]).length,acc:(x.acc||[]).length});
-const bkRes=c=>[[c.inc,'receita','receitas'],[c.exp,'despesa','despesas'],[c.debts,'dívida','dívidas'],[c.parc,'parcela','parcelas'],[c.boxes,'caixinha','caixinhas'],[c.cards,'cartão','cartões'],[c.acc,'conta bancária','contas bancárias']].filter(x=>x[0]>0).map(x=>x[0]+' '+(x[0]===1?x[1]:x[2])).join(', ')||'nenhum registro';
+const bkCnt=x=>({inc:x.items.filter(i=>i.t==='inc').length,exp:x.items.filter(i=>i.t==='exp').length,debts:x.debts.length,parc:x.parc.length,boxes:x.boxes.length,cards:(x.cards||[]).length,acc:(x.acc||[]).length,rcv:(x.rcv||[]).length});
+const bkRes=c=>[[c.inc,'receita','receitas'],[c.exp,'despesa','despesas'],[c.debts,'dívida','dívidas'],[c.parc,'parcela','parcelas'],[c.boxes,'caixinha','caixinhas'],[c.cards,'cartão','cartões'],[c.acc,'conta bancária','contas bancárias'],[c.rcv,'valor a receber','valores a receber']].filter(x=>x[0]>0).map(x=>x[0]+' '+(x[0]===1?x[1]:x[2])).join(', ')||'nenhum registro';
 /* verifica TUDO antes de mexer em qualquer dado: devolve {err} | {same} | {n (cópia já normalizada), msg, sig, resumo} */
 async function bkpPrepare(o,meta,welcome){const fail=m=>({err:'Backup inválido: '+m+'. Seus dados atuais não foram alterados.'});
  const {E,W}=bkpCheck(o);if(E.length)return fail(E[0]+(E.length>1?' (e mais '+(E.length-1)+(E.length>2?' problemas)':' problema)'):''));
@@ -2929,7 +3030,7 @@ async function bkpPrepare(o,meta,welcome){const fail=m=>({err:'Backup inválido:
  migrate(n);if(!n.pref||typeof n.pref!=='object')n.pref=S.pref;fixPref(n);
  const sig=await bkpSig(n);if(!welcome&&sig===await bkpSig(S))return{same:true};
  const a=bkCnt(n),b=bkCnt(S),at=(meta&&meta.at)||(mt&&typeof mt.at==='string'?mt.at.slice(0,10):''),ws=W.slice();
- [['inc','receitas'],['exp','despesas'],['debts','dívidas'],['parc','parcelas'],['boxes','caixinhas'],['cards','cartões'],['acc','contas bancárias']].forEach(([k,t])=>{if(b[k]>a[k])ws.push('o backup tem menos '+t+' ('+a[k]+') do que os seus dados atuais ('+b[k]+')')});
+ [['inc','receitas'],['exp','despesas'],['debts','dívidas'],['parc','parcelas'],['boxes','caixinhas'],['cards','cartões'],['acc','contas bancárias'],['rcv','valores a receber']].forEach(([k,t])=>{if(b[k]>a[k])ws.push('o backup tem menos '+t+' ('+a[k]+') do que os seus dados atuais ('+b[k]+')')});
  const lb=S.flags&&S.flags.bkpAt;if(BKDT.test(at)&&BKDT.test(lb||'')&&at<lb)ws.push('ele é mais antigo que o seu último backup ('+dmy(lb)+')');
  const ja=((S.flags&&Array.isArray(S.flags.imp))?S.flags.imp:[]).find(x=>x&&x.h===sig);if(ja)ws.push('você já importou este mesmo backup em '+dmy(ja.at));
  const resumo=bkRes(a);
