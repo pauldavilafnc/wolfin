@@ -1,6 +1,6 @@
 name: App Android
 
-# Gera o APK do Wolfin (app nativo, sem navegador). Rode manualmente: aba Actions → "App Android" → Run workflow.
+# Gera o APK do Joannes (app nativo, sem navegador). Rode manualmente: aba Actions → "App Android" → Run workflow.
 # O APK aparece em "Releases" (página inicial do repositório, coluna da direita) e também em "Artifacts" no fim da execução.
 # Sem as 4 chaves secretas abaixo, gera um APK de TESTE (assinatura provisória: serve para experimentar, mas NÃO atualiza por cima da versão anterior).
 #   Secrets (Settings → Secrets and variables → Actions): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
@@ -76,4 +76,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="app-${{ github.run_number }}"
-          gh release create "$TAG" saida/Wolfin.apk --title "Wolfin app Android #${{ github.run_number }} ($TIPO)" --notes "APK $TIPO gerado automaticamente. Instale tocando no arquivo Wolfin.apk." --latest
+          gh release create "$TAG" saida/Wolfin.apk --title "Joannes app Android #${{ github.run_number }} ($TIPO)" --notes "APK $TIPO gerado automaticamente. Instale tocando no arquivo Wolfin.apk." --latest
