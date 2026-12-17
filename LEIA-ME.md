@@ -1,3 +1,23 @@
+# v7.64 · Mais leve e mais prático (para validação — ainda NÃO publicado)
+
+**Mais leve:** ícones do app (192, 512, maskable e Apple) otimizados: de ~505 KB para ~110 KB, sem diferença visível; comentários do CSS removidos. O leitor de comprovante, as boas-vindas e o nível já carregavam só quando usados (continua assim). *Não* dividi o `index.html` em partes: o ganho não compensa o risco de quebrar algo que está funcionando.
+
+**Gasto rápido:** menu **+** → *Gasto rápido*: só o valor (o teclado já abre), categoria, descrição opcional, hoje/ontem e conta. Salva já como pago e lembra a última categoria e forma de pagamento.
+
+**Busca geral:** ícone de lupa no topo da Home, no menu + e em Mais → *Buscar*. Procura (sem diferenciar acento) em lançamentos, parcelados, valores a receber, dívidas, objetivos, notas, lembretes, tarefas e contatos Pix; abre a tela certa ao tocar.
+
+**Desfazer:** ao excluir algo (lançamento, contato, valor a receber…) aparece "Desfazer" por 9 segundos. Qualquer outra alteração nesse intervalo fecha a oferta (para nunca restaurar dados antigos por cima de dados novos).
+
+**Resumo da semana (Home):** quanto você gastou nos últimos 7 dias, comparado aos 7 anteriores, e o maior gasto, com o lobo reagindo.
+**Comparação com o mês anterior:** em Home → Mais informações → *Este mês* (Receitas/Despesas, ▲/▼). Como o mês atual ainda não acabou, o texto avisa isso.
+**Objetivos:** marcos 25/50/75/100 %, frase de incentivo e previsão de meses (se houver contribuição mensal planejada).
+
+**Já existia (não refeito):** despesas fixas mensais e parcelados.
+
+**Arquivos:** `index.html`, `sw.js` (cache v28) e `tests.zip`. Ponto de restauração: `index_v7.63-simplificacao.html` (+ `sw_v7.63-simplificacao.js`).
+
+---
+
 # v7.63 · Simplificação (para validação — ainda NÃO publicado)
 
 **Removido:** Notícias e o blog (Wolfin Insights): tela, código, `noticias.json`, `wolfin-insights.webp`, script de atualização e as permissões de rede externa (a política de segurança agora só permite o próprio site).
