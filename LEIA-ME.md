@@ -1,3 +1,27 @@
+# v7.66 · Navegação, Finanças reorganizada e desempenho (para validação — ainda NÃO publicado)
+
+**Resumo da semana** removido da Home (código e estilos também). A comparação com o mês anterior continua em Home → Mais informações → Este mês. Junto, já estava neste pacote a remoção de **Sons e feedback**.
+
+**Bug da barra que sumia (Aparência):** a tela "Mais" aberta pelas configurações ainda era identificada como `cfg`, e `cfg` esconde a barra inferior; ao voltar, o conteúdo era o do Mais, mas a barra ficava oculta. Correção estrutural: o Mais agora é sua própria tela (`mais`); `cfg` só existe com uma categoria (Aparência, Perfil…); se alguém pedir `cfg` sem categoria, vira `mais`; `render()` ainda protege. A barra só some nas telas secundárias (Mais, categorias, análise de Relatórios, Minhas contas) e volta ao sair delas. Vale para todas as categorias.
+
+**Voltar do celular = seta do app:** uma só trilha de histórico (`go`, `navBack`, `popstate`). Cada tela nova entra no histórico com sua posição de rolagem; trocar de aba (Início/Finanças/Objetivos/Relatórios) não empilha; Início volta à base; janelas e menus (formulários, menu +, confirmações) também entram no histórico, então Voltar fecha a janela e a tela por baixo fica como estava. Sem histórico interno, o Voltar sai do site normalmente. O mês/período selecionado e a rolagem são preservados. Substitui `NSTK`, `RETV`, `pmOpen/pmGo/pmClose` e `FINLAST`. No app Android (Capacitor) o botão Voltar já usa o histórico do WebView, sem código extra.
+
+**Finanças = central:** em vez da fileira de botões, três grupos — Movimentações (Despesas, Receitas, Valores a receber), Contas e cartões (Contas bancárias, Cartões e faturas, Transferências) e Compromissos financeiros (Dívidas, Compras parceladas) — com ícone, título e descrição. Cada categoria abre sua tela com seta de voltar. Compras parceladas abre Despesas já na seção Parceladas (os dados continuam em Despesas, sem duplicar). Nova tela Transferências (lista e "+ Nova transferência"). Nenhum cálculo financeiro foi alterado.
+
+**Relatórios** virou aba principal: Início | Finanças | + | Objetivos | Relatórios. Ícone de Finanças agora é uma carteira; Relatórios usa o gráfico de barras.
+
+**Mais pela foto:** a foto do canto da Home abre direto a tela Mais (sem menu intermediário), com seta de voltar.
+
+**Animações do aplicativo** (Mais → Aparência): Ligadas (padrão) / Reduzidas (só transições curtas; sem loops, brilhos, confete) / Desligadas (tudo instantâneo). Vale sobre "Animações dos ícones" (que fica travada fora de Ligadas), é aplicada na hora, fica salva (inclusive antes de o app abrir) e é compatível com backups antigos (sem a chave = Ligadas). O movimento reduzido do sistema vence. Em segundo plano os efeitos pausam; Desligadas também pula a introdução. Qualidade visual (Alta/Equilibrada/Econômica) intacta.
+
+**Tutorial:** 9 passos (Finanças, Relatórios, foto/Mais com backup, Desempenho). Textos antigos ("aba Mais", "abas no topo", "Ajustes → Backup") atualizados.
+
+**Testes:** nova suíte `navegacao_v766`; testes antigos que dependiam da estrutura velha foram atualizados de propósito (aba Mais, passos do tutorial, `NSTK`). Chromium simulado; não foi testado no Moto G06, no Brave real nem no APK.
+
+**Arquivos:** `index.html`, `sw.js` (cache v31), `apresentacao.html` (FAQ de backup), `tests.zip`. Ponto de restauração: `index_v7.65-joannes.html` (+ `sw_v7.65-joannes.js`).
+
+---
+
 # v7.65 · Transição oficial de Wolfin para Joannes (para validação — ainda NÃO publicado)
 
 **Marca:** nome **Joannes**; slogan **Seu dinheiro, suas regras.**; direitos **© 2027 Joannes. Todos os direitos reservados.**; o mascote também se chama Joannes. Trocado no app (tela de entrada, Home, tutorial, Sobre, mensagens, notificações, dicas do mascote, imagem de resumo do mês), na landing (`apresentacao.html`, inclusive a imagem `lp-aparelhos.webp`, onde o nome aparecia no notebook), no título/SEO/Open Graph, no manifesto PWA, no nome do app Android, nos nomes dos arquivos baixados (`joannes-backup-…json`, `joannes-resumo-…png`, `lembrete-joannes.ics`) e nesta documentação. O visual (lobo, mascotes, cores, Liquid Glass, temas, tipografia, ícones, telas) não mudou.
@@ -6,7 +30,7 @@
 
 **Exceções técnicas (de propósito, para não perder dados nem quebrar instalações):**
 - chave de dados `wallstreet.v1`, marcador de backup `wallstreet-backup` (backups antigos continuam abrindo, com qualquer nome de arquivo);
-- outras chaves internas (`wolfin.snd`, `wolfin.dock`, `wolfin.win`, `wolfin.fabhint`, `wolfin.haccOpen`, `wolfin.intro`, banco `wolfin-qkb`), id do mascote `wolfin` e a variável `WolfinComprovante`;
+- outras chaves internas (`wolfin.dock`, `wolfin.win`, `wolfin.fabhint`, `wolfin.haccOpen`, `wolfin.intro`, banco `wolfin-qkb`), id do mascote `wolfin` e a variável `WolfinComprovante`;
 - nomes de arquivos de imagem/script (`wolfin-home-*.webp`, `wolfin-niveis.js`, `wolfin-boasvindas.js`, `wolfin-comprovante.js`, `wolfin-nativo.js`): ninguém vê esses nomes;
 - `appId` do Android (`app.wolfin.controle`) e o endereço/repositório `pauldavilafnc/wolfin`;
 - o link de download do APK ainda aponta para `Wolfin.apk` (nome do arquivo na release atual). Depois de validar, rode "App Android" uma vez e, se quiser, eu troco o nome do arquivo para `Joannes.apk`;
