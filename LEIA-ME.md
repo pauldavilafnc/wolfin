@@ -1,3 +1,22 @@
+# v7.65 · Transição oficial de Wolfin para Joannes (para validação — ainda NÃO publicado)
+
+**Marca:** nome **Joannes**; slogan **Seu dinheiro, suas regras.**; direitos **© 2027 Joannes. Todos os direitos reservados.**; o mascote também se chama Joannes. Trocado no app (tela de entrada, Home, tutorial, Sobre, mensagens, notificações, dicas do mascote, imagem de resumo do mês), na landing (`apresentacao.html`, inclusive a imagem `lp-aparelhos.webp`, onde o nome aparecia no notebook), no título/SEO/Open Graph, no manifesto PWA, no nome do app Android, nos nomes dos arquivos baixados (`joannes-backup-…json`, `joannes-resumo-…png`, `lembrete-joannes.ics`) e nesta documentação. O visual (lobo, mascotes, cores, Liquid Glass, temas, tipografia, ícones, telas) não mudou.
+
+**Nova introdução:** `joannes-intro.mp4` (substitui `wolfin-intro.mp4`). O vídeo enviado trazia no rodapé "© 2027 WOLFIN"; troquei o texto dentro do próprio vídeo para "© 2027 JOANNES", com mesma fonte, tamanho, posição e animação. Removi a faixa de áudio (estava muda) e recodifiquei: ~460 KB (o original tinha 1,9 MB), mesma resolução 940×1672. Regras mantidas: toca 1x por sessão, toque pula, "reduzir movimento" pula, nunca bloqueia o app, funciona offline (cache v29).
+
+**Exceções técnicas (de propósito, para não perder dados nem quebrar instalações):**
+- chave de dados `wallstreet.v1`, marcador de backup `wallstreet-backup` (backups antigos continuam abrindo, com qualquer nome de arquivo);
+- outras chaves internas (`wolfin.snd`, `wolfin.dock`, `wolfin.win`, `wolfin.fabhint`, `wolfin.haccOpen`, `wolfin.intro`, banco `wolfin-qkb`), id do mascote `wolfin` e a variável `WolfinComprovante`;
+- nomes de arquivos de imagem/script (`wolfin-home-*.webp`, `wolfin-niveis.js`, `wolfin-boasvindas.js`, `wolfin-comprovante.js`, `wolfin-nativo.js`): ninguém vê esses nomes;
+- `appId` do Android (`app.wolfin.controle`) e o endereço/repositório `pauldavilafnc/wolfin`;
+- o link de download do APK ainda aponta para `Wolfin.apk` (nome do arquivo na release atual). Depois de validar, rode "App Android" uma vez e, se quiser, eu troco o nome do arquivo para `Joannes.apk`;
+- o id do manifesto (`./`), `start_url` e `scope`: assim instalações existentes recebem o novo nome sem reinstalar.
+
+**Arquivos:** `index.html`, `sw.js`, `manifest.webmanifest`, `apresentacao.html`, `lp-aparelhos.webp`, `joannes-intro.mp4`, `wolfin-*.js` (só o comentário do topo), `nativo/` e `.github/workflows/android.yml`, `tests.zip`. **Apague no GitHub:** `wolfin-intro.mp4`.
+Ponto de restauração: `index_v7.64-melhorias.html` (+ `sw_v7.64-melhorias.js`); para o resto, o repositório guarda o histórico.
+
+---
+
 # v7.64 · Mais leve e mais prático (para validação — ainda NÃO publicado)
 
 **Mais leve:** ícones do app (192, 512, maskable e Apple) otimizados: de ~505 KB para ~110 KB, sem diferença visível; comentários do CSS removidos. O leitor de comprovante, as boas-vindas e o nível já carregavam só quando usados (continua assim). *Não* dividi o `index.html` em partes: o ganho não compensa o risco de quebrar algo que está funcionando.
