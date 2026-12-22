@@ -1,3 +1,19 @@
+# v7.67 · Caixinhas, atalhos de despesas e acabamento de layout (para validação — ainda NÃO publicado)
+
+Construída sobre a v7.66 (cores do tema, Relatórios, navegação). Ponto de restauração: `index_v7.66-pre67.html` e `sw_v7.66-pre67.js`.
+
+**Caixinhas (Objetivos):** cada card mostra só o essencial — valor guardado, barra, marcos 25/50/75/100%, Falta e Concluído e os botões Guardar/Retirar/Histórico. A mensagem de incentivo, o ritmo ("faltam cerca de N meses") e a linha "Planejado… Meta… Prazo" ficam recolhidos atrás de uma setinha minimalista ("Ver detalhes"). Visual refinado (faixa de destaque no topo, barra mais grossa com gradiente do tema, "Falta" e "Concluído" em dois blocos). Ícones mantidos. Os três botões ocupam a largura do card, sem quebrar de linha em 320 px.
+
+**Despesas:** a tela continua numa página só (Fixas, Variáveis e Parceladas). No topo, três atalhos — Fixas | Variáveis | Parceladas — rolam até a seção. Existem só em Despesas.
+
+**Transferências:** valor à direita da linha e, logo abaixo, Editar e Desfazer lado a lado, do mesmo tamanho (42 px de altura), dentro do card; Desfazer em vermelho. O mesmo padrão vale para o histórico de transferências em Contas bancárias e para Corrigir/Desfazer da conferência de saldo.
+
+**Espaçamentos:** na Home o card do mascote tinha 40 px de folga em cima (para o mascote "saltar" para fora); agora o card tem a mesma distância dos outros (10 px) e o mascote fica dentro dele, sem tocar nos atalhos. Nas telas internas (Despesas, Receitas, Dívidas, Contas, Cartões, Transferências, Objetivos) cards e botões de largura total seguem o mesmo respiro de 12 px. Em telas de 320 px, o nome das despesas não quebra mais no meio da palavra.
+
+**Testes:** nova suíte `layout_v767` (59 verificações: 320/360/393/768/1280 px, claro/escuro). Chromium simulado — não é o Moto G06, o Brave real nem o APK. `sw.js` cache v33.
+
+---
+
 # v7.66 · Navegação, Finanças reorganizada e desempenho (para validação — ainda NÃO publicado)
 
 **Resumo da semana** removido da Home (código e estilos também). A comparação com o mês anterior continua em Home → Mais informações → Este mês. Junto, já estava neste pacote a remoção de **Sons e feedback**.
@@ -16,9 +32,11 @@
 
 **Tutorial:** 9 passos (Finanças, Relatórios, foto/Mais com backup, Desempenho). Textos antigos ("aba Mais", "abas no topo", "Ajustes → Backup") atualizados.
 
+**Cores do tema (ajuste 17/12 à noite):** a logo do topo (agora `logo-mark.png` sobre um quadrado colorido pelo tema), o botão +, o card Saldo previsto, o card Saldo atual no modo escuro e a dica do botão + estavam com azul fixo; agora seguem a cor escolhida (violeta, rosa, verde-água, ouro, etc.). O card "Minha situação financeira" (Relatórios) deixou de reservar espaço para o mascote e usa a largura toda.
+
 **Testes:** nova suíte `navegacao_v766`; testes antigos que dependiam da estrutura velha foram atualizados de propósito (aba Mais, passos do tutorial, `NSTK`). Chromium simulado; não foi testado no Moto G06, no Brave real nem no APK.
 
-**Arquivos:** `index.html`, `sw.js` (cache v31), `apresentacao.html` (FAQ de backup), `tests.zip`. Ponto de restauração: `index_v7.65-joannes.html` (+ `sw_v7.65-joannes.js`).
+**Arquivos:** `index.html`, `sw.js` (cache v32), `apresentacao.html` (FAQ de backup), `tests.zip`. Ponto de restauração: `index_v7.65-joannes.html` (+ `sw_v7.65-joannes.js`).
 
 ---
 
