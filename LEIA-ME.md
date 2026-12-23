@@ -1,3 +1,9 @@
+# v7.68 · Botão para baixar o app Android
+
+Botão grande "Baixar o app para Android" no alto da tela **Mais** (abre pela foto do perfil) e em **Mais → Sobre o Joannes**, no lugar do link pequeno. Aponta sempre para o APK mais novo (`releases/latest/download/Wolfin.apk`, salvo como `Joannes.apk`). Não aparece dentro do app instalado nem no iPhone. `sw.js` cache v34. Nova suíte `apk_v768`.
+
+---
+
 # v7.67 · Caixinhas, atalhos de despesas e acabamento de layout (para validação — ainda NÃO publicado)
 
 Construída sobre a v7.66 (cores do tema, Relatórios, navegação). Ponto de restauração: `index_v7.66-pre67.html` e `sw_v7.66-pre67.js`.
