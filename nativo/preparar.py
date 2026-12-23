@@ -18,9 +18,6 @@ def fazer_www():
         if os.path.isfile(p):shutil.copy(p,www)
     ix=os.path.join(www,'index.html');h=open(ix,encoding='utf-8').read()
     h=sub1(h,'<head>','<head><script src="wolfin-nativo.js"></script>','<head> do index.html')
-    # notícias: no app instalado o arquivo embutido ficaria velho; busca a versão atual publicada
-    h=sub1(h,"const NEWS_URL='noticias.json'","const NEWS_URL='https://pauldavilafnc.github.io/wolfin/noticias.json'",'NEWS_URL')
-    h=sub1(h,"connect-src 'self' https://pauldavilafnc.github.io/wolfin-blog/;","connect-src 'self' https://pauldavilafnc.github.io/wolfin-blog/ https://pauldavilafnc.github.io/wolfin/noticias.json;",'CSP connect-src')
     open(ix,'w',encoding='utf-8').write(h);print('www pronto:',len(os.listdir(www)),'arquivos')
 def android(vc,vn):
     from PIL import Image
