@@ -1,3 +1,25 @@
+# v7.69 · Verificação completa e correções (24/12/2026)
+
+Ponto de restauração: `index_v7.68.html` e `sw_v7.68.js`. Formato dos dados, backups e chaves: sem mudança.
+
+**Cálculo e informação**
+- Receita "só em <mês>" já recebida: ao editar o valor, o saldo não acompanhava (a lista mostrava o novo, o saldo usava o antigo). Agora os dois mudam juntos. Receitas gravadas assim antes desta versão se acertam ao abrir e salvar de novo.
+- Lançamento fixo já pago/recebido: a linha mostra o valor realmente pago naquele mês; ao mudar o valor, um aviso explica que o mês já pago não muda.
+- Home: "compromissos pendentes" e "Próximos compromissos" contavam só despesas e receitas. Agora incluem parcelas, faturas e dívidas com vencimento, a mesma lista que o "Saldo previsto" desconta. O contador não para mais em 5.
+- Avisos usam o dia de vencimento vigente no mês. Conta sem data de abertura não mostra mais "0000".
+
+**Aparência**
+- "R$" não se separa mais do número na quebra de linha. Saldo largo não fica mais sob o gráfico da Home.
+- Barra inferior: o espaço do gesto do Android era somado duas vezes (vazio embaixo dos nomes).
+- Mesmo botão Voltar e título em Notificações, Conquistas, Anotações, Buscar e detalhe do cartão; títulos longos usam 2 linhas.
+- Botões da fatura alinhados; busca dos Contatos Pix em largura cheia quando falta espaço; nomes de contas sem corte.
+
+**Apresentação:** telas atuais do app, nova imagem de celular + notebook com telas reais, 9 cores de tema, prévia de link (`lp-capa.jpg`, novo).
+
+`sw.js` cache v35. Nova suíte `verificacao_v769`. Chromium simulado; não testado no Moto G06, no Brave nem no APK.
+
+---
+
 # v7.68 · Botão para baixar o app Android
 
 Botão grande "Baixar o app para Android" no alto da tela **Mais** (abre pela foto do perfil) e em **Mais → Sobre o Joannes**, no lugar do link pequeno. Aponta sempre para o APK mais novo (`releases/latest/download/Wolfin.apk`, salvo como `Joannes.apk`). Não aparece dentro do app instalado nem no iPhone. `sw.js` cache v34. Nova suíte `apk_v768`.
