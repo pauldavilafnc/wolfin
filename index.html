@@ -891,7 +891,7 @@ html[data-anim=red] .bxtg svg,html[data-anim=off] .bxtg svg{transition:none}
 .hrow .big{white-space:nowrap}
 .hrow.lg .spk{height:30px;width:auto;flex:1 1 40px;max-width:120px;min-width:0;margin-left:-40px}
 .hrow.lg .hv{flex:none}.hrow.lg .hchg{margin-right:46px}.hrow.lg:not(:has(.hchg)) .spk{display:none}
-.dchip.dl{font-size:12px;letter-spacing:-.02em}.prmais{padding:10px 0 2px;text-align:center}
+#s-home .row .dchip.dl{font-size:12px;letter-spacing:-.02em}.prmais{padding:10px 0 2px;text-align:center}
 #s-acc .card>.ccv:first-child>span:first-child:not(.mny){font-size:16px;font-weight:700;line-height:1.3}
 #s-cc .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#s-cc .acts>:nth-child(3):last-child{grid-column:1/-1}
 #s-cc .acts button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px}#s-cc .acts button>.bxic{flex:none}
@@ -904,6 +904,11 @@ details.mo>summary{gap:12px}details.mo>summary:after{flex:none}
 #s-home .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:340px){.row.vrr{flex-wrap:wrap}.row.vrr .rct{flex:1 1 100%}.row.vrr .a{margin-right:auto}}
 .acl b:not(.mny){white-space:normal!important;overflow-wrap:break-word}
+
+/* v7.70 — atrasadas e encerradas */
+.atrc>.lbl:first-child{margin:0 0 4px}.atr .a{white-space:nowrap}.tag.disp{background:var(--light);color:var(--gray)}
+.encn{margin:-2px 0 10px}.encc{margin:0 0 12px}.encc.card{padding-top:6px;padding-bottom:6px}.encc .rrow small{display:block}.encc .rrow .b2{flex:none;margin-left:auto}
+label[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -944,7 +949,7 @@ v.src="joannes-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Joannes atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.69 · Verificação completa e correções · 24/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
+const KEY='wallstreet.v1',BUILD='7.70 · Contas atrasadas e encerrar despesa · 24/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -1034,6 +1039,7 @@ function migrate(o){ // v2: saldo inicial, notificações, conquistas; parcelas 
  ensureAcc(o);ensureRcv(o);
  if(o.ach===undefined)o.ach=null;if(!o.limits||typeof o.limits!=='object')o.limits={};if(!o.flags||typeof o.flags!=='object')o.flags={};
  if(o.opening===undefined)o.opening=null;if(!Array.isArray(o.recon))o.recon=[];o.recon=o.recon.filter(r=>r&&Number.isInteger(r.c)&&Number.isInteger(r.adj)&&/^\d{4}-\d{2}-\d{2}$/.test(r.d||''));if(!o.ntf||typeof o.ntf!=='object'||!o.ntf.read)o.ntf={read:{}};if(!o.ntf.since){const d=new Date();o.ntf.since=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}o.v=2;wcEnsure(o);
+ o.items.forEach(i=>{if(i.fim!==undefined&&!(typeof i.fim==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(i.fim)&&i.fixed&&i.fim>=(i.from||'')))delete i.fim;if(i.skip!==undefined){const k=Array.isArray(i.skip)?[...new Set(i.skip.filter(m=>typeof m==='string'&&/^\d{4}-\d{2}$/.test(m)))].slice(0,240):[];if(k.length)i.skip=k;else delete i.skip}});
  delete o.games;ensurePix(o);ensureOrg(o);ensureCards(o);if(o.pref&&typeof o.pref==='object'&&typeof fixPref==='function')fixPref(o);o.boxes.forEach(b=>{if(!['cofre','moto','carro','casa','viagem','celular','computador','estudos','presente','emergencia','saude','bike'].includes(b.ic))b.ic='cofre'});
  const orphan=o.parc.filter(p=>!p.iid||!o.inst.some(x=>x.id===p.iid));
  if(orphan.length){let t=o.inst.find(x=>x.n==='Celular')||o.inst[0];if(!t){t={id:uid(),n:'Parcelado',c:null,np:null,day:null,paid:false};o.inst.push(t)}orphan.forEach(p=>{p.iid=t.id})}return o}
@@ -1050,11 +1056,19 @@ function toast(m,ms){if(SAVING&&!toast.now){SAVQ.push(m);return}const t=$('#toas
 function commit(msg){const nw=achCheck();if(save()){toast(msg||'Salvo ✓')}render();if(nw.length)celebrate(nw)}
 
 /* ----- cálculos ----- */
-const rowsOf=(t,m)=>S.items.filter(i=>i.t===t&&(i.fixed?m>=i.from:i.ym===m)).sort((a,b)=>a.day-b.day);
+const rowsOf=(t,m)=>S.items.filter(i=>i.t===t&&(i.fixed?m>=i.from&&!(i.fim&&m>i.fim):i.ym===m)).sort((a,b)=>a.day-b.day);
 function dayAt(i,m){let d=i.day;if(i.dh)for(const e of i.dh)if(m<e[0]){d=e[1];break}return d}
 function due(i,m){const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,Math.min(dayAt(i,m),new Date(y,mo,0).getDate()),23,59,59)}
-const stat=(i,m)=>i.done&&i.done[m]!=null?'ok':(due(i,m)<new Date()?'late':'pend');
-const slabel=(i,s)=>s==='ok'?(i.t==='inc'?'Recebido':'Pago'):s==='late'?'Atrasado':'Pendente';
+const stat=(i,m)=>i.done&&i.done[m]!=null?'ok':i.skip&&i.skip.includes(m)?'disp':(due(i,m)<new Date()?'late':'pend');
+const slabel=(i,s)=>s==='ok'?(i.t==='inc'?'Recebido':'Pago'):s==='late'?'Atrasado':s==='disp'?'Fora da lista':'Pendente';
+/* v7.70 CONTAS ATRASADAS DE MESES ANTERIORES: despesa (fixa ou variável) de um mês que já passou e não foi paga continua aparecendo até ser paga.
+   Ficam de fora: meses tirados da lista (i.skip), meses depois do encerramento (i.fim) e vencimentos anteriores à data do saldo inicial. */
+const YMR=/^\d{4}-\d{2}$/;
+function atrasadas(){const cm=todayStr().slice(0,7),od=S.opening&&S.opening.d||'',L=[];
+ S.items.forEach(i=>{if(i.t!=='exp'||!(i.c>0))return;const put=m=>{if(stat(i,m)!=='late')return;const d=m+'-'+pad(Math.min(dayAt(i,m),dimOf(m)));if(od&&d<od)return;L.push({i,m,d,c:i.c})};
+  if(!i.fixed){if(YMR.test(i.ym||'')&&i.ym<cm)put(i.ym);return}
+  if(!YMR.test(i.from||''))return;for(let m=shift(cm,-1),n=0;m>=i.from&&n<120;m=shift(m,-1),n++)if(!(i.fim&&m>i.fim))put(m)});
+ return L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
 const paidOf=d=>sum(d.pays,p=>p.c),balOf=d=>d.o-paidOf(d);
 const savedOf=b=>sum(b.moves,p=>p.c);
@@ -1119,8 +1133,8 @@ function prevSaldo(){const td=todayStr(),cm=td.slice(0,7),[y,mo]=cm.split('-').m
  const aRec=sum(rowsOf('inc',cm).filter(i=>stat(i,cm)!=='ok'),i=>i.c),pe=sum(rowsOf('exp',cm).filter(i=>stat(i,cm)!=='ok'),i=>i.c),
   pq=sum((S.parc||[]).filter(q=>!q.paid&&Number.isFinite(q.c)&&q.c>0&&(q.due?q.due<=end:(q.ym||'')<=cm)),q=>q.c);
  let pc=0;(S.cards||[]).forEach(k=>{const yms=new Set(ccParts(k).map(p=>p.ym).concat((k.pays||[]).map(p=>p.ym)));yms.forEach(ym=>{const r=Math.max(0,ccTot(k,ym)-ccPaid(k,ym));if(r>0&&ccDue(k,ym)<=end)pc+=r})});
- const pd=sum(S.debts.filter(x=>balOf(x)>0&&x.due&&x.due<=end),balOf),aPag=pe+pq+pc+pd;
- const late=rowsOf('exp',cm).filter(i=>stat(i,cm)==='late').length+(S.parc||[]).filter(q=>!q.paid&&q.due&&q.due<td).length;
+ const pd=sum(S.debts.filter(x=>balOf(x)>0&&x.due&&x.due<=end),balOf),at=atrasadas(),aPag=pe+pq+pc+pd+sum(at,x=>x.c);
+ const late=rowsOf('exp',cm).filter(i=>stat(i,cm)==='late').length+(S.parc||[]).filter(q=>!q.paid&&q.due&&q.due<td).length+at.length;
  return{bal,aRec,aPag,prev:bal+aRec-aPag,end,cm,late}}
 
 /* ----- gráficos SVG (sem bibliotecas, funcionam offline) ----- */
@@ -1145,9 +1159,9 @@ const noData=m=>`<div class="empty">${wEm()}${m||'Ainda não há dados suficient
 /* ----- telas ----- */
 const bar=(p,c='')=>`<div class="bar ${c}" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
 function itemRow(i,m,btns=true){const s=stat(i,m),vc=s==='ok'?i.done[m]:i.c,pxo=btns&&i.t==='exp'&&i.px&&s!=='ok',pxk='pxi'+i.id+'@'+m;
- return `<div class="row">${btns?`<button type="button" class="rm" data-act="edi" data-id="${i.id}" aria-label="Editar ${esc(i.d)}, ${brl(vc)}, ${slabel(i,s)}">`:''}<div class="t"><b>${esc(i.d)}</b><span class="lbl">${i.t==='exp'?(i.fixed?'Vence dia '+pad(dayAt(i,m)):'Data '+dmy((i.dt&&i.dt.startsWith(m+'-')?i.dt:m+'-'+pad(Math.min(i.day,dimOf(m)))))):'Dia '+pad(dayAt(i,m))}${i.cat?' · '+esc(i.cat):''}${i.pay?' · '+esc(i.pay):''}${i.fixed?' · mensal':''}${s==='ok'&&i.paidOn&&i.paidOn[m]?' · '+(i.t==='inc'?'recebido':'pago')+' em '+dmy(i.paidOn[m]):''}</span></div>
+ return `<div class="row">${btns?`<button type="button" class="rm" data-act="edi" data-id="${i.id}" aria-label="Editar ${esc(i.d)}, ${brl(vc)}, ${slabel(i,s)}">`:''}<div class="t"><b>${esc(i.d)}</b><span class="lbl">${i.t==='exp'?(i.fixed?'Vence dia '+pad(dayAt(i,m)):'Data '+dmy((i.dt&&i.dt.startsWith(m+'-')?i.dt:m+'-'+pad(Math.min(i.day,dimOf(m)))))):'Dia '+pad(dayAt(i,m))}${i.cat?' · '+esc(i.cat):''}${i.pay?' · '+esc(i.pay):''}${i.fixed?' · mensal'+(i.fim?' até '+dmy(i.fim+'-01').slice(3):''):''}${s==='ok'&&i.paidOn&&i.paidOn[m]?' · '+(i.t==='inc'?'recebido':'pago')+' em '+dmy(i.paidOn[m]):''}</span></div>
  <div class="a"><span class="${i.t==='inc'?'pos':'neg'}">${brl(vc)}</span><br><span class="tag ${s}">${slabel(i,s)}</span></div>${btns?'</button>':''}
- ${btns&&i.t==='exp'&&s!=='ok'?`<button class="ib" data-act="remx" data-id="${i.id}" data-m="${m}" aria-label="Lembrar de pagar">${bxIc('alarme',26,0)}</button>`:''}${btns?`<button class="ib" data-act="tog" data-id="${i.id}" data-m="${m}" aria-label="Marcar">${bxIc(s==='ok'?'desfazer':'check',26,0)}</button>`:''}</div>${pxo?pxBar('i',i.id,m,open[pxk],i.px.n)+(open[pxk]?pxArea('i',i.id,m):''):''}`}
+ ${btns&&i.t==='exp'&&s!=='ok'&&s!=='disp'?`<button class="ib" data-act="remx" data-id="${i.id}" data-m="${m}" aria-label="Lembrar de pagar">${bxIc('alarme',26,0)}</button>`:''}${btns?`<button class="ib" data-act="tog" data-id="${i.id}" data-m="${m}" aria-label="Marcar">${bxIc(s==='ok'?'desfazer':'check',26,0)}</button>`:''}</div>${pxo?pxBar('i',i.id,m,open[pxk],i.px.n)+(open[pxk]?pxArea('i',i.id,m):''):''}`}
 
 function ring(p,c){const r=22,L=2*Math.PI*r,d=Math.max(0,Math.min(100,p))/100*L;
  return `<svg viewBox="0 0 56 56" style="width:56px;height:56px;flex:none"><circle cx="28" cy="28" r="${r}" fill="none" style="stroke:var(--light)" stroke-width="6"/><circle cx="28" cy="28" r="${r}" fill="none" style="stroke:${c||'var(--blue)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${d} ${L}" transform="rotate(-90 28 28)"/><text x="28" y="32" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--navy)">${Math.round(p)}%</text></svg>`}
@@ -1185,8 +1199,10 @@ function bkpLine(){const at=S.flags&&S.flags.bkpAt,d=bkpDue(),n=at?dd(todayStr()
  <label>Lembrete de backup<select id="brSel">${[[1,'Todos os dias'],[7,'Toda semana'],[15,'A cada 15 dias'],[30,'Todo mês'],[0,'Desligado']].map(([v,t])=>`<option value="${v}"${S.pref.br===v?' selected':''}>${t}</option>`).join('')}</select></label>`}
 document.addEventListener('change',e=>{if(e.target.id==='brSel'){S.pref.br=+e.target.value;commit('Lembrete alterado')}});
 function notifs(){const now=new Date(),td=ymdOf(now),cm=td.slice(0,7),out=[],nm=S.owner.trim().split(' ')[0]||'Paul';
- const add=(id,date,k,title,text)=>out.push({id,date,k,title,text});
+ const add=(id,date,k,title,text,q)=>out.push({id,date,k,title,text,q:q||1});
  const when=n=>n===0?'hoje':n===1?'amanhã':'em '+n+' dias';
+ {const A=atrasadas();if(A.length>4)add('latem:'+cm+':'+A.length,td,'late','Contas de meses anteriores',`${A.length} contas de meses anteriores ainda não foram marcadas como pagas, somando ${brl(sum(A,x=>x.c))}. Veja em Despesas.`,A.length);
+  else A.forEach(x=>add('late:'+x.i.id+':'+x.m,x.d,'late','Despesa atrasada',`${x.i.d} venceu em ${dmy(x.d)} (${brl(x.c)}) e ainda não foi marcada como paga.`))}
  [...rowsOf('exp',cm),...rowsOf('inc',cm)].forEach(i=>{if(stat(i,cm)==='ok')return;const ds=cm+'-'+pad(Math.min(dayAt(i,cm),dimOf(cm))),df=dd(ds,td);
   if(i.t==='exp'){if(df<0)add('late:'+i.id+':'+cm,ds,'late','Despesa atrasada',`${i.d} venceu em ${dmy(ds)} (${brl(i.c)}) e ainda não foi marcada como paga.`);
    else if(df<=3)add('soon:'+i.id+':'+cm,td,'soon','Vencimento próximo',`${i.d} vence ${when(df)}, ${dmy(ds)} — ${brl(i.c)}.`)}
@@ -1261,13 +1277,14 @@ function homeSpark(bal){const cm=ymOf(new Date()),F=flows(),ks=[];for(let i=5;i>
 /* v7.69: tudo o que ainda falta pagar/receber até o fim do mês — a MESMA lista que o "Saldo previsto" desconta (lançamentos, parcelas, faturas e dívidas com vencimento) */
 function homeDue(){const td=todayStr(),cm=td.slice(0,7),end=prevSaldo().end,L=[];
  [...rowsOf('inc',cm),...rowsOf('exp',cm)].forEach(i=>{const s=stat(i,cm);if(s!=='ok')L.push({d:cm+'-'+pad(Math.min(dayAt(i,cm),dimOf(cm))),n:i.d,c:i.c,inc:i.t==='inc',s,l:slabel(i,s)})});
+ atrasadas().forEach(x=>L.push({d:x.d,n:x.i.d,c:x.c,s:'late',l:'Atrasado desde '+mlabel(x.m)}));
  const add=(d,n,c)=>{const s=d<td?'late':'pend';L.push({d,n,c,s,l:s==='late'?'Atrasado':'Pendente'})};
  (S.parc||[]).forEach(q=>{if(q.paid||!Number.isFinite(q.c)||q.c<=0||!(q.due?q.due<=end:(q.ym||'')<=cm))return;const x=find(S.inst,q.iid),k=q.due||q.ym+'-'+pad(dimOf(q.ym));add(k,((x&&x.n)||'Parcela')+' (parcela)',q.c)});
  (S.cards||[]).forEach(k=>{new Set(ccParts(k).map(p=>p.ym).concat((k.pays||[]).map(p=>p.ym))).forEach(ym=>{const r=Math.max(0,ccTot(k,ym)-ccPaid(k,ym)),d=ccDue(k,ym);if(r>0&&d<=end)add(d,'Fatura '+k.n,r)})});
  S.debts.forEach(x=>{const b=balOf(x);if(b>0&&x.due&&x.due<=end)add(x.due,x.n+' (dívida)',b)});
  return L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 function vHome(){const d=new Date(),cm=ymOf(d);
- const rec=sum(rowsOf('inc',cm),i=>i.c),exp=sum(S.items.filter(i=>i.t==='exp'&&i.fixed&&cm>=i.from),i=>i.c);
+ const rec=sum(rowsOf('inc',cm),i=>i.c),exp=sum(rowsOf('exp',cm).filter(i=>i.fixed),i=>i.c);
  const debts=sum(S.debts,balOf),orig=sum(S.debts,x=>x.o),pd=orig-debts,bal=balance();
  const fl=flows()[cm]||{inc:0,exp:0,dp:0,bx:0};
  const due_=homeDue(),prox=due_.slice(0,5),temC=S.items.length||(S.parc||[]).length||(S.debts||[]).length||(S.cards||[]).some(k=>k.buys.length);
@@ -1309,6 +1326,12 @@ function instSt(x){const ps=parcOf(x.id),pdl=ps.filter(p=>p.paid),pn=pdl.length,
  let quit;if(x.paid)quit=true;else if(planOk)quit=true;else if(total)quit=paid>=total&&pend===0;else quit=!x.np&&ps.length>0&&pn===ps.length;
  const rest=total?(quit?0:Math.max(0,total-paid)):pend,pct=x.paid||quit?100:total?Math.min(99,Math.floor(paid/total*100)):ps.length?Math.min(99,Math.floor(pn/ps.length*100)):0;
  return{ps,pn,paid,pend,total,rest,pct,quit,over:total&&paid>total?paid-total:0}}
+/* blocos da tela Despesas: atrasadas de meses anteriores (só no mês atual) e despesas encerradas */
+function atrCard(){if(vm!==ymOf(new Date()))return '';const L=atrasadas();if(!L.length)return '';
+ const row=x=>`<div class="row atr"><button type="button" class="rm" data-act="aredi" data-id="${x.i.id}" data-m="${x.m}" aria-label="Abrir ${esc(x.i.d)} em ${mlabel(x.m)}"><div class="t"><b>${esc(x.i.d)}</b><span class="lbl">Venceu em ${dmy(x.d)}</span></div><div class="a"><span class="neg">${brl(x.c)}</span></div></button><button class="ib" data-act="tog" data-id="${x.i.id}" data-m="${x.m}" aria-label="Marcar ${esc(x.i.d)} de ${mlabel(x.m)} como paga">${bxIc('check',26,0)}</button><button class="ib" data-act="atrx" data-id="${x.i.id}" data-m="${x.m}" aria-label="Tirar ${esc(x.i.d)} de ${mlabel(x.m)} da lista">${bxIc('fechar',26,0)}</button></div>`,n=L.length;
+ return `<div class="sec" id="sec-atr">Atrasadas de meses anteriores <span class="lbl">· ${brl(sum(L,x=>x.c))}</span></div><div class="card atrc"><p class="lbl">Marque ✓ se já pagou ou ✕ para tirar da lista. Elas já contam no saldo previsto.</p>${L.slice(0,4).map(row).join('')}${n>4?`<details class="mo" data-det="atr"${detOpen('atr')?' open':''}><summary>Ver ${n-4===1?'mais 1':'mais '+(n-4)}</summary>${L.slice(4).map(row).join('')}</details><button class="b2 full" style="margin-top:8px" data-act="atrall">Tirar todas da lista</button>`:''}</div>`}
+const encL=()=>S.items.filter(i=>i.t==='exp'&&i.fixed&&i.fim&&!i.re&&i.fim<ymOf(new Date()));
+function encCard(){const L=encL();if(!L.length)return '';return `<details class="card mo encc" data-det="enc"${detOpen('enc')?' open':''}><summary>Encerradas (${L.length})</summary>${L.map(i=>`<div class="rrow rwa"><span><b>${esc(i.d)}</b><small class="lbl">Até ${mlabel(i.fim)} · ${brl(i.c)}/mês</small></span><button class="b2" data-act="reati" data-id="${i.id}">Reativar</button></div>`).join('')}</details>`}
 function vDes(){const rows=rowsOf('exp',vm),fx=rows.filter(i=>i.fixed),vr=rows.filter(i=>!i.fixed);
  const prev=sum(rows,i=>i.c),real=sum(rows.filter(i=>stat(i,vm)==='ok'),i=>i.done[vm]);
  const blk=(t,list,btn,f,msg,id)=>`<div class="sec" id="${id}">${t} <span class="lbl">· ${brl(sum(list,i=>i.c))}</span></div><div class="card">${list.length?list.map(rowAct).join(''):`<div class="empty">${msg}</div>`}<button class="b2 full" style="margin-top:8px" data-act="addi" data-id="exp" data-f="${f}">${btn}</button></div>`;
@@ -1320,7 +1343,7 @@ function vDes(){const rows=rowsOf('exp',vm),fx=rows.filter(i=>i.fixed),vr=rows.f
   ${open[x.id]?`<div class="lbl" style="margin-top:10px">Linha do tempo · ${esc(x.n)}</div><div class="tl">${ps.length?ps.map(p=>`<div class="row ${p.paid?'p':''}"><div class="t"><b>${mlabel(p.ym)}</b><span class="lbl">${dueOf(p)?'Vence '+dmy(dueOf(p)):(p.h?'Histórico anterior':'Parcela')}${p.paidOn?' · pago em '+dmy(p.paidOn):(p.paid?' · pago (data não registrada)':'')}</span></div><div class="a">${brl(p.c)}<br><span class="tag ${p.paid?'ok':'pend'}">${p.paid?'Pago':'Pendente'}</span></div>${p.paid?'':`<button class="ib" data-act="remp" data-id="${p.id}" aria-label="Lembrar de pagar">${bxIc('alarme',26,0)}</button>`}<button class="ib" data-act="${p.paid?'tgp':'payp'}" data-id="${p.id}" aria-label="${p.paid?'Voltar para pendente':'Registrar pagamento'}">${bxIc(p.paid?'desfazer':'check',26,0)}</button><button class="ib" data-act="edp" data-id="${p.id}" aria-label="Editar">${bxIc('lapis',26,0)}</button></div>${!p.paid&&x.px?pxBar('p',p.id,'',open['pxp'+p.id+'@'],x.px.n)+(open['pxp'+p.id+'@']?pxArea('p',p.id,''):''):''}`).join(''):'<div class="empty">Nenhuma parcela ainda. Toque em "+ Parcela".</div>'}</div>`:''}</div>`}).join('');
  return `<h2>Despesas</h2><div class="dsn" role="group" aria-label="Ir para o tipo de despesa"><button type="button" data-act="dsc" data-id="sec-fix"><b>Fixas</b></button><button type="button" data-act="dsc" data-id="sec-var"><b>Variáveis</b></button><button type="button" data-act="dsc" data-id="sec-parc"><b>Parceladas</b></button></div><button class="b2 full" data-act="nav" data-id="cc" style="margin-bottom:10px">Cartões de crédito ›</button><button class="b2 full" data-act="cmp" style="margin-bottom:10px" aria-label="Ler comprovante em PDF ou imagem e preencher uma despesa">Ler comprovante</button><input type="file" id="cmpf" accept="application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp" hidden><div class="card"><div class="sw"><button class="ib" data-act="mp" aria-label="Mês anterior">‹</button><b>${mlabel(vm)}</b><button class="ib" data-act="mn" aria-label="Próximo mês">›</button></div>
  <div class="grid"><div><div class="lbl">Previstas no mês</div><div class="v">${brl(prev)}</div></div><div><div class="lbl">Já pagas</div><div class="v neg">${brl(real)}</div></div></div>${(S.cards||[]).length?'<p class="lbl" style="margin-top:8px">Não inclui faturas de cartão: veja em Cartões.</p>':''}${rows.length?'<p class="lbl hint">Toque em um item para editar ou excluir.</p>':''}</div>
- ${blk('Fixas',fx,'+ Despesa fixa',1,'Nenhuma despesa fixa neste mês.','sec-fix')}
+ ${atrCard()}${blk('Fixas',fx,'+ Despesa fixa',1,'Nenhuma despesa fixa neste mês.','sec-fix')}${encCard()}
  ${blk('Variáveis',vr,'+ Despesa variável',0,'Nenhuma despesa variável neste mês.','sec-var')}
  <div class="sec" id="sec-parc">Parceladas</div>${inst||'<div class="card empty">Nenhuma despesa parcelada.</div>'}<button class="b2 full" style="margin-bottom:12px" data-act="addinst">+ Despesa parcelada</button>`}
 
@@ -1366,7 +1389,7 @@ function finSit(){const td=todayStr(),cm=td.slice(0,7),inc=rowsOf('inc',cm),exp=
  const R=sum(inc,i=>i.c),Rrec=sum(inc.filter(ok_),i=>i.done[cm]),G=sum(inc.filter(i=>stat(i,cm)==='late'),i=>i.c),
   E=sum(exp,i=>i.c)+Cc.due,Epaid=sum(exp.filter(ok_),i=>i.done[cm])+Cc.duePaid,Pm=sum(S.parc.filter(q=>q.ym===cm),q=>q.c),
   Pun=sum(S.parc.filter(q=>!q.paid),q=>q.c)+Cc.owed,Pf=sum(S.parc.filter(q=>!q.paid&&q.ym>cm),q=>q.c)+Cc.fut,D=sum(S.debts,balOf),
-  lx=exp.filter(i=>stat(i,cm)==='late'),lp=S.parc.filter(q=>!q.paid&&(q.due?q.due<td:q.ym<cm)),ld=S.debts.filter(x=>balOf(x)>0&&x.due&&x.due<td),
+  lx=exp.filter(i=>stat(i,cm)==='late').concat(atrasadas()),lp=S.parc.filter(q=>!q.paid&&(q.due?q.due<td:q.ym<cm)),ld=S.debts.filter(x=>balOf(x)>0&&x.due&&x.due<td),
   L=sum(lx,i=>i.c)+sum(lp,q=>q.c)+sum(ld,balOf)+Cc.late,Lc=lx.length+lp.length+ld.length+Cc.lateN,bal=balance(),Cm=E+Pm,M=R-Cm,O=D+Pun,
   ratio=R>0?Cm/R:0,cover=Cm>0?bal/Cm:(bal>0?99:0),mc=(O>0&&M>0)?O/M:0,
   cs=catSpend(cm),over=Object.keys(S.limits||{}).filter(k=>limSt(k,cs[k]||{paid:0,plan:0})==='over'),pc=Math.round(ratio*100);
@@ -1706,7 +1729,7 @@ function mqSay(){const now=Date.now(),V=SKV.wolfin,k0=MQH.i;
  const add=(p,m,t,e,v)=>c.push({p,r:[m,t,e,v]});
   if(bal<0)add(0,'worry',ln('neg','Seu saldo registrado está negativo. Confira suas movimentações.',{v:brl(bal)}),'serio','rel');
  else{const pv=prevSaldo();if(pv.prev<0)add(0,'worry',bal>0?'Você possui dinheiro disponível, mas seus próximos compromissos podem ultrapassar esse valor.':'Seus próximos compromissos podem ultrapassar o dinheiro disponível.','preocupado','rel');else if(pv.late>0)add(0,'worry','Você possui compromissos atrasados que precisam de atenção.','serio','ntf')}
- if(late.length)add(0,'worry',late.length===1?'Tem 1 conta atrasada. Vamos resolver?':`Tem ${late.length} contas atrasadas. Vamos resolver?`,'serio','ntf');
+ const nLate=sum(late,n=>n.q||1);if(late.length)add(0,'worry',nLate===1?'Tem 1 conta atrasada. Vamos resolver?':`Tem ${nLate} contas atrasadas. Vamos resolver?`,'serio','ntf');
  {const cs=catSpend(cm);Object.keys(S.limits||{}).forEach(k=>{const r=cs[k]||{paid:0,plan:0},st=limSt(k,r),L=S.limits[k];if(st==='over')add(0,'worry',`Os gastos com ${k} passaram do limite (${brl(r.paid)} de ${brl(L)}).`,'serio','des');else if(st==='will'||st==='near')add(1,'ok',st==='near'?`${k} está perto do limite: ${brl(r.paid)} de ${brl(L)}.`:`${k} deve passar do limite de ${brl(L)} com as contas que faltam.`,'preocupado','des')})}
  if(soon)add(1,'ok',soon.text,'lembrete','ntf');
  {const d=bkpDue();if(d)add(1,'ok',d.mode==='date'?`Faz ${d.days} dias sem backup. Que tal exportar um hoje?`:d.mode==='old'?'Faz tempo sem backup. Que tal exportar um hoje?':'Você ainda não fez backup. Exporte um em Mais → Segurança e backups!','lembrete','cfg')}
@@ -1756,12 +1779,12 @@ const navGrp=v=>v==='home'?'home':v==='fin'||FINCH.includes(v)?'fin':v==='cx'?'c
 const MCH='<svg class="mch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const MIC=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const MROW=(a,id,ic,t,sb,x)=>`<button type="button" class="mrow" data-act="${a}" data-id="${id}"><span class="mic">${ic}</span><span class="mtx"><b>${t}</b><small>${sb}</small></span>${x||''}${MCH}</button>`;
-function vFin(){const cm=ymOf(new Date()),nr=a=>a===1?'1 ':a+' ',
+function vFin(){const cm=ymOf(new Date()),nA=atrasadas().length,nr=a=>a===1?'1 ':a+' ',
  ex=rowsOf('exp',cm),ic=rowsOf('inc',cm),pe=ex.filter(i=>stat(i,cm)!=='ok').length,pi=ic.filter(i=>stat(i,cm)!=='ok').length,
  nd=S.debts.filter(d=>balOf(d)>0).length,np=S.inst.filter(x=>!instSt(x).quit).length,nrc=rcN(),nc=(S.cards||[]).length,na=accs().length,nx=(S.xf||[]).length,
  G=(t,rows)=>`<div class="sec">${t}</div><div class="card mlist">${rows.join('')}</div>`;
  return `<h2>Finanças</h2>`+
- G('Movimentações',[MROW('hub','des',MIC(IC.des.replace(/^<svg[^>]*>|<\/svg>$/g,'')),'Despesas',pe?nr(pe)+(pe===1?'pendente':'pendentes')+' em '+mlabel(cm):'Nada pendente em '+mlabel(cm)),
+ G('Movimentações',[MROW('hub','des',MIC(IC.des.replace(/^<svg[^>]*>|<\/svg>$/g,'')),'Despesas',pe?nr(pe)+(pe===1?'pendente':'pendentes')+' em '+mlabel(cm)+(nA?' · '+nA+' de meses anteriores':''):nA?nA+(nA===1?' atrasada':' atrasadas')+' de meses anteriores':'Nada pendente em '+mlabel(cm)),
   MROW('hub','rec',MIC('<path d="M12 5v13M7 13l5 5 5-5"/>'),'Receitas',pi?nr(pi)+(pi===1?'pendente':'pendentes')+' em '+mlabel(cm):'Nada pendente em '+mlabel(cm)),
   MROW('hub','rcv',MIC('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),'Valores a receber',nrc?nr(nrc)+(nrc===1?'em aberto':'em aberto'):'Quem te deve e quando paga')])+
  G('Contas e cartões',[MROW('hub','acc',MIC('<path d="M4 9.5 12 4.5l8 5"/><path d="M6 10.5v6.5M10 10.5v6.5M14 10.5v6.5M18 10.5v6.5M4 19h16"/>'),'Contas bancárias',na?nr(na)+(na===1?'conta':'contas'):'Cadastre onde está seu dinheiro'),
@@ -1788,7 +1811,7 @@ function vMais(){const un=unread(),I=d=>`<svg viewBox="0 0 24 24" fill="none" st
 const VIEWS={home:['Home','⌂',vHome,'s-home'],rec:['Receitas','↓',vRec,'s-rec'],des:['Despesas','↑',vDes,'s-des'],div:['Dívidas','!',vDiv,'s-div'],cx:['Caixinhas','▣',vCx,'s-cx'],rel:['Relat.','▤',vRel,'s-rel'],fin:['Finanças','▤',vFin,'s-fin'],xf:['Transferências','⇄',vXf,'s-xf',1],cfg:['Ajustes','⚙',vCfg,'s-cfg',1],ntf:['Avisos','🔔',vNtf,'s-ntf',1],conq:['Conquistas','★',vConq,'s-conq',1],nt:['Anotações','✎',vNt,'s-nt',1],cc:['Cartões','▭',vCc,'s-cc',1],acc:['Minhas contas','$',vAcc,'s-acc',1],rpt:['Relatório','▤',vRpt,'s-rpt',1],mais:['Mais','⊞',vMais,'s-mais',1],bus:['Buscar','⌕',vBus,'s-bus',1]};
 let LASTV=null;
 let MEMO=null;const memoR=f=>function(){if(!MEMO)return f.apply(this,arguments);const k=f.name+'|'+Array.prototype.join.call(arguments,',');if(MEMO.has(k))return MEMO.get(k);const v=f.apply(this,arguments);MEMO.set(k,v);return v};
-flows=memoR(flows);accBals=memoR(accBals);prevSaldo=memoR(prevSaldo);relFlow=memoR(relFlow);relCommit=memoR(relCommit);catSpend=memoR(catSpend);finSit=memoR(finSit);
+flows=memoR(flows);accBals=memoR(accBals);prevSaldo=memoR(prevSaldo);relFlow=memoR(relFlow);relCommit=memoR(relCommit);catSpend=memoR(catSpend);finSit=memoR(finSit);atrasadas=memoR(atrasadas);
 /* aviso único para quem já tinha parcelas pagas: elas agora descontam do saldo */
 function pqvCheck(){try{if(window.__WS_NOTOUR||!S||!LK.hidden||(SECMODE&&!DEK))return;if(!S.flags||typeof S.flags!=='object')S.flags={};if(S.flags.pqv)return;const tot=sum((S.parc||[]).filter(q=>q.paid&&Number.isFinite(q.c)&&q.c>0),q=>q.c);S.flags.pqv=todayStr();save();if(tot>0)setTimeout(()=>toast('Atualização: parcelas pagas agora são descontadas do saldo ('+brl(tot)+'). O seu saldo disponível pode ter diminuído.',9000),700)}catch(e){}}
 /* pede ao navegador para não apagar os dados do app em caso de pouco espaço (silencioso; o navegador decide) */
@@ -1861,7 +1884,8 @@ function go(v,o){o=o||{};if(v==='loja'||v==='masc'||!VIEWS[v])v='home';if(v==='c
   fin()})}
 
 /* ----- formulários (um painel por vez) ----- */
-function closeOv(){if(typeof NED!=='undefined'&&NED)ntClose();$('#ov').hidden=true;$('#ov').innerHTML='';pend=null;AVC=null;ovSync()}
+function closeOv(){if(typeof NED!=='undefined'&&NED)ntClose();$('#ov').hidden=true;$('#ov').innerHTML='';pend=null;AVC=null;ovSync();if(ARV){vm=ARV;ARV=null;if(view==='des')render()}}
+let ARV=null; /* mês que estava na tela antes de abrir uma conta atrasada (volta ao fechar) */
 let FDEL=null;
 function form(title,fields,onsave){
  const o=$('#ov');o.innerHTML=`<div class="sheet"><h3>${esc(title)}</h3><form id="f" autocomplete="off">${fields.map(f=>f.t==='cal'?calHtml(f):f.t==='ic'?icHtml(f):`<label>${esc(f.l)}${f.t==='sel'?`<select name="${f.k}">${f.o.map(([v,t])=>`<option value="${v}"${String(v)===String(f.v)?' selected':''}>${esc(t)}</option>`).join('')}</select>`:
@@ -1900,17 +1924,24 @@ form((i?'Editar ':'Nova ')+(inc?'receita':'despesa'),fl,v=>{
   let pdN='';const vPaid=!inc&&!fixed&&v.st==='1';if(vPaid){pdN=String(v.pd||'').trim();if(!pdN&&!(vOld&&!pdOld))pdN=dt;if(pdN&&!dOk(pdN))return'Data do pagamento inválida.'}
   const o=i||{id:uid(),t,done:{}};if(!inc&&i&&i.fixed&&fixed&&day!==i.day){const prev=dayAt(i,shift(ym,-1));if(i.from&&ym>i.from){o.dh=(i.dh||[]).filter(e=>e[0]<ym);o.dh.push([ym,prev])}else delete o.dh}
   Object.assign(o,{d:v.d.trim(),c:m.c,day,cat:v.cat,pay:v.pay,fixed});accSet(o,v,AF);if(dt)o.dt=dt;
-  if(o.fixed){if(!o.from)o.from=ym}else o.ym=ym;
+  if(o.fixed){if(!o.from)o.from=ym}else{o.ym=ym;delete o.fim}
   if(!inc&&!fixed){o.done=o.done||{};o.paidOn=o.paidOn||{};if(vPaid){o.done[ym]=m.c;if(pdN)o.paidOn[ym]=pdN}else{delete o.done[ym];delete o.paidOn[ym]}}
   /* v7.69: receita só do mês já recebida — corrigir o valor corrige também o que entrou no saldo (antes a lista mudava e o saldo não) */
   if(inc&&!fixed&&o.done&&o.done[ym]!=null)o.done[ym]=m.c;
   const jaP=fixed&&o.done&&o.done[ym]!=null&&o.done[ym]!==m.c?o.done[ym]:null;
   if(!inc)pxApply(o);if(!i)S.items.push(o);commit();if(jaP!=null)toast(`Novo valor salvo. Em ${mlabel(ym)} continua valendo o que já foi ${inc?'recebido':'pago'}: ${brl(jaP)}. Para corrigir, desmarque e marque de novo.`,7000)});
+ if(!inc&&i){const B=$('#f .btns'),h=(a,t,d)=>B.insertAdjacentHTML('beforebegin',`<button type="button" class="b2 full" data-act="${a}" data-id="${i.id}" data-m="${ym}" style="margin-bottom:8px">${t}</button>${d?`<p class="lbl encn">${d}</p>`:''}`);
+  if(i.skip&&i.skip.includes(ym)&&!(i.done&&i.done[ym]!=null))h('atrv','Voltar para as atrasadas');
+  if(i.fixed)i.fim?h('reati','Reativar despesa',`Encerrada: vale até ${mlabel(i.fim)}.`):h('endi','Encerrar despesa','Para contas canceladas: para de cobrar e mantém os pagamentos já feitos.')}
  if(!inc)pxwMount(i&&i.px);if(!inc){const d0=i&&i.fixed?dayAt(i,ym):Math.min(new Date().getDate(),dimOf(ym)),sel=$('#f select[name=fx]');
   $('#dtw').insertAdjacentHTML('beforebegin',`<div id="fxw"${fx0?'':' hidden'}><label>Dia do vencimento<select name="fday">${Array.from({length:31},(_,k)=>`<option value="${k+1}"${k+1===d0?' selected':''}>${pad(k+1)}</option>`).join('')}</select></label></div>`);
   $('#dtw').insertAdjacentHTML('afterend','<div class="lbl fxh" id="fxh">Fixa: dia do vencimento, repetido todos os meses. Variável: data exata da despesa.</div>');
   const stS=$('#f select[name=st]'),stL=stS&&stS.closest('label'),sync=()=>{const f=sel&&sel.value==='1';if(stL)stL.hidden=f;const w=$('#pdw');if(w)w.hidden=f||!stS||stS.value!=='1'};if(stS){stS.addEventListener('change',sync);sync()}
   if(sel)sel.addEventListener('change',()=>{const f=sel.value==='1';$('#fxw').hidden=!f;$('#dtw').hidden=f;sync()})}if(pre.note)$('#f').insertAdjacentHTML('afterbegin',`<p class="lbl cmpn" role="note">${esc(pre.note)}</p>`)}
+/* v7.70: encerrar despesa fixa = escolher o último mês em que ela existe; pagamentos já feitos continuam contando */
+function endForm(id){const i=find(S.items,id);if(!i)return;const cm=ymOf(new Date()),pg=Object.keys(i.done||{}).sort().pop()||'',a=pg>i.from?pg:i.from;let k=a<shift(cm,-11)?shift(cm,-11):a;const e=a>shift(cm,1)?a:shift(cm,1),O=[];for(;k<=e;k=shift(k,1))O.push([k,mlabel(k)]);
+ form('Encerrar '+i.d,[{k:'u',l:'Último mês com esta conta',t:'sel',v:O.some(o=>o[0]===cm)?cm:O[0][0],o:O}],v=>{if(!O.some(o=>o[0]===v.u))return'Escolha o mês.';i.fim=v.u;delete i.re;commit('Despesa encerrada em '+mlabel(v.u)+'. O histórico continua.')});
+ $('#f .btns').insertAdjacentHTML('beforebegin','<p class="lbl encn">Depois desse mês ela some das listas e do saldo previsto. O que já foi pago continua no histórico e no saldo.</p>')}
 function instForm(id){const x=id?find(S.inst,id):null;
  const fl=[{k:'n',l:'Nome',v:x?.n,p:'Ex.: Celular'},{k:'c',l:'Valor total (opcional)',t:'money',v:fin(x?.c)},{k:'day',l:'Dia de vencimento (opcional)',t:'num',v:x?.day??''},
   {k:'pay',l:'Forma de pagamento',t:'sel',v:x?(x.pay||'Outro'):'Pix',o:PAYS.map(p=>[p,p])},{k:'paid',l:'Situação',t:'sel',v:x?.paid?1:0,o:[[0,'Em aberto'],[1,'Já pago']]},{k:'np',l:'Nº de parcelas (opcional)',t:'num',v:x?.np??''}];
@@ -2085,12 +2116,20 @@ const ACT={
  secon:()=>viewSetup(true),qkon:()=>viewPinNew(()=>render()),qkchg:()=>viewPinNew(()=>render()),qkoff:()=>ask('Remover o PIN? A senha voltará a ser pedida sempre que o app bloquear.',()=>{qkDrop();render();toast('PIN removido')}),qkbio:async()=>{const q=qkGet();if(!q)return;if(q.b){qkBioOff();render();toast('Biometria desligada');return}const ok=await qkBioOn();render();toast(ok?'Biometria ativada ✓':'Não foi possível ativar a biometria')},secchg:()=>chgForm(),secnew:()=>newCodeForm(),seclock:()=>lockNow(),secoff:()=>offForm(),
  sini:()=>iniForm(),sconf:()=>reconForm(),rcedit:id=>reconForm(id),rcvoid:id=>ask('Desfazer esta conferência? O ajuste deixa de valer (fica no histórico como desfeito) e o saldo volta ao que os lançamentos indicam.',()=>{const r=reconAll().find(x=>x.id===id);if(r){r.void=true;r.voidAt=new Date().toISOString()}commit('Conferência desfeita')}),sinirm:()=>{closeOv();ask('Remover o saldo inicial? O saldo atual passará a considerar só as movimentações registradas.',()=>{S.opening=null;commit('Saldo inicial removido')})},
  addi:(t,b)=>itemForm(t,null,b.dataset.f),edi:id=>itemForm(null,id),
- deli:id=>ask('Excluir este lançamento e todo o seu histórico de pagamentos?',()=>{S.items=S.items.filter(x=>x.id!==id);commit('Excluído')}),
+ deli:id=>ask('Excluir este lançamento e todo o seu histórico de pagamentos?'+((i=>i&&i.t==='exp'&&i.fixed&&Object.keys(i.done||{}).length?' Isso muda o seu saldo. Se a conta só foi cancelada, use Encerrar despesa.':'')(find(S.items,id))),()=>{S.items=S.items.filter(x=>x.id!==id);commit('Excluído')}),
  addinst:()=>instForm(),edinst:id=>instForm(id),delinst:id=>ask('Excluir esta despesa parcelada e todas as suas parcelas?',()=>{S.inst=S.inst.filter(x=>x.id!==id);S.parc=S.parc.filter(p=>p.iid!==id);commit('Excluído')}),
  addp:id=>parcForm(null,id),edp:id=>parcForm(id),payp:id=>{const p=find(S.parc,id);if(!p)return;const ix=find(S.inst,p.iid),AF=accFld(p.acc||(ix&&ix.acc),!(p.acc||(ix&&ix.acc)));form('Registrar pagamento · '+mlabel(p.ym),[{k:'pd',l:'Data do pagamento',t:'cal',free:1,ym:todayStr().slice(0,7),v:todayStr()}].concat(AF?[AF]:[]),v=>{if(!dOk(v.pd))return'Informe a data do pagamento.';{const ae=accChk(v,AF);if(ae)return ae}p.paid=true;p.paidOn=v.pd;if(AF&&v.acc&&v.acc!==(ix&&ix.acc)){p.acc=v.acc;S.lastAcc=v.acc}commit()})},tgp:id=>{const p=find(S.parc,id);if(p){p.paid=!p.paid;if(p.paid)p.paidOn=todayStr();else delete p.paidOn;commit()}},
  delp:id=>{closeOv();ask('Excluir esta parcela?',()=>{S.parc=S.parc.filter(x=>x.id!==id);commit('Excluído')})},
  addd:()=>debtForm(),edd:id=>debtForm(id),deld:id=>ask('Excluir esta dívida e seu histórico de pagamentos?',()=>{S.debts=S.debts.filter(x=>x.id!==id);commit('Excluído')}),
  pay:id=>moveForm('pay',id),dep:id=>moveForm('dep',id),wd:id=>{const b=find(S.boxes,id);if(savedOf(b)<=0)return toast('Não há dinheiro guardado para retirar');moveForm('wd',id)},
+ aredi:(id,b)=>{const v=vm;vm=b.dataset.m;itemForm(null,id);ARV=v},
+ atrx:(id,b)=>{const i=find(S.items,id),m=b.dataset.m;if(!i)return;ask(`Tirar "${i.d}" de ${mlabel(m)} das atrasadas? Seu saldo atual não muda. Dá para voltar atrás abrindo a despesa em ${mlabel(m)}.`,()=>{i.skip=[...new Set([...(i.skip||[]),m])];commit('Tirada da lista')})},
+ atrall:()=>{const L=atrasadas();ask(`Tirar as ${L.length} contas de meses anteriores da lista? Seu saldo atual não muda. Use se elas já foram resolvidas.`,()=>{L.forEach(x=>{x.i.skip=[...new Set([...(x.i.skip||[]),x.m])]});commit('Lista limpa')})},
+ atrv:(id,b)=>{const i=find(S.items,id);if(!i)return;i.skip=(i.skip||[]).filter(m=>m!==b.dataset.m);if(!i.skip.length)delete i.skip;closeOv();commit('Voltou para as atrasadas')},
+ endi:id=>endForm(id),
+ reati:id=>{const i=find(S.items,id),cm=ymOf(new Date());if(!i)return;closeOv();if(i.fim>=shift(cm,-1)){delete i.fim;return commit('Despesa reativada')}
+  /* houve meses sem a conta: a antiga guarda o histórico e uma nova começa neste mês (os meses parados não viram atraso) */
+  const n=JSON.parse(JSON.stringify(i));Object.assign(n,{id:uid(),from:cm,done:{},paidOn:{}});delete n.fim;delete n.skip;delete n.dh;i.re=1;S.items.push(n);commit('Despesa reativada a partir de '+mlabel(cm))},
  hist:id=>{open[id]=!open[id];render()},bxd:id=>{open['d'+id]=!open['d'+id];render()},dsc:id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({block:'start',behavior:ANIMM()==='on'?'smooth':'auto'})},
  delpay:(id,b)=>ask('Remover este pagamento? O saldo da dívida será recalculado.',()=>{const d=find(S.debts,id);d.pays=d.pays.filter(p=>p.id!==b.dataset.p);commit('Removido')}),
  delmv:(id,b)=>{const bx=find(S.boxes,id),rest=bx.moves.filter(p=>p.id!==b.dataset.p);let a=0;if(rest.some(p=>(a+=p.c)<0))return toast('Remover esta movimentação deixaria o saldo negativo');ask('Remover esta movimentação?',()=>{bx.moves=rest;commit('Removido')})},
@@ -2833,7 +2872,7 @@ const pct=(a,b)=>b>0?Math.round(a/b*100):0;
 function relFlow(m){const F=flows(),f=F[m]||{inc:0,exp:0,dp:0,bx:0};let ini=openTot();Object.keys(F).forEach(k=>{if(k<m)ini+=net(F[k])});return{...f,res:net(f),ini,fin:ini+net(f)}}
 /* compromissos do mês por vencimento (mesmas regras de pago/pendente/vencido da Situação financeira) */
 function relCommit(m){const td=todayStr(),cm=td.slice(0,7),z=()=>({tot:0,paid:0,pend:0,late:0,n:0,nl:0}),ct=z(),pt=z(),cc=z();
- const inc=rowsOf('inc',m);rowsOf('exp',m).forEach(i=>{const s=stat(i,m);ct.tot+=i.c;ct.n++;if(s==='ok')ct.paid+=i.done[m];else if(s==='late'){ct.late+=i.c;ct.nl++}else ct.pend+=i.c});
+ const inc=rowsOf('inc',m);rowsOf('exp',m).forEach(i=>{const s=stat(i,m);ct.tot+=i.c;ct.n++;if(s==='ok')ct.paid+=i.done[m];else if(s==='late'){ct.late+=i.c;ct.nl++}else if(s==='disp'){ct.tot-=i.c;ct.n--}else ct.pend+=i.c});
  S.parc.filter(q=>q.ym===m).forEach(q=>{pt.tot+=q.c;pt.n++;if(q.paid)pt.paid+=q.c;else if(q.due?q.due<td:q.ym<cm){pt.late+=q.c;pt.nl++}else pt.pend+=q.c});
  (S.cards||[]).forEach(k=>{const yms=new Set(ccParts(k).map(p=>p.ym).concat((k.pays||[]).map(p=>p.ym)));yms.forEach(ym=>{const dd=ccDue(k,ym);if(dd.slice(0,7)!==m)return;const t=ccTot(k,ym),pd=Math.min(ccPaid(k,ym),t),rest=t-pd;if(!t)return;cc.tot+=t;cc.n++;cc.paid+=pd;if(rest>0){if(dd<td){cc.late+=rest;cc.nl++}else cc.pend+=rest}})});
  const R=sum(inc,i=>i.c),Cm=ct.tot+pt.tot+cc.tot;return{R,Rrec:sum(inc.filter(i=>stat(i,m)==='ok'),i=>i.done[m]),ct,pt,cc,Cm,paid:ct.paid+pt.paid+cc.paid,pend:ct.pend+pt.pend+cc.pend,late:ct.late+pt.late+cc.late,ratio:R>0?Cm/R:0}}
@@ -2857,7 +2896,7 @@ function relComp(){const c=relCommit(rpm),f=relFlow(rpm),R=c.R,cs0=catSpend(rpm)
 function relRecor(){const m=rpm,R=sum(rowsOf('inc',m),i=>i.c),fx=rowsOf('exp',m).filter(i=>i.fixed),
  pm=[...new Set(S.parc.filter(q=>q.ym===m).map(q=>q.iid))].map(id=>{const x=find(S.inst,id),all=S.parc.filter(p=>p.iid===id).sort((a,b)=>a.ym<b.ym?-1:a.ym>b.ym?1:0),q=all.find(p=>p.ym===m),i=all.indexOf(q);return{n:x?x.n:'Parcelado',k:i+1,of:all.length,c:q.c,left:all.slice(i+1).filter(p=>!p.paid).length,paid:!!q.paid,late:!q.paid&&(q.due?q.due<todayStr():q.ym<todayStr().slice(0,7))}}),
  cd=[];(S.cards||[]).forEach(k=>ccParts(k).filter(p=>p.cm===m&&p.of>1).forEach(p=>cd.push({n:p.b.d||'Compra',k:p.n,of:p.of,c:p.c,card:k.n})));
- const tot=sum(fx,i=>i.c)+sum(pm,x=>x.c)+sum(cd,x=>x.c),stt=i=>{const s=stat(i,m);return s==='ok'?rtag('ok','Paga'):s==='late'?rtag('late','Atrasada'):rtag('pend','Pendente')};
+ const tot=sum(fx,i=>i.c)+sum(pm,x=>x.c)+sum(cd,x=>x.c),stt=i=>{const s=stat(i,m);return s==='ok'?rtag('ok','Paga'):s==='late'?rtag('late','Atrasada'):s==='disp'?rtag('pend','Fora da lista'):rtag('pend','Pendente')};
  return `<div class="card"><h3>Despesas recorrentes</h3><div class="lbl">${mlabel(m)} · contas fixas, parcelas e compras parceladas</div>${tot?`${fx.length?`<div class="lbl" style="margin-top:8px"><b>Contas fixas</b></div>${fx.map(i=>`<div class="rrow"><span>${esc(i.d)} <span class="lbl">· dia ${pad(dayAt(i,m))}</span> ${stt(i)}</span><b>${brl(i.c)}</b></div>`).join('')}`:''}
  ${pm.length?`<div class="lbl" style="margin-top:8px"><b>Parcelamentos em andamento</b></div>${pm.map(x=>`<div class="rrow"><span>${esc(x.n)} <span class="lbl">· parcela ${x.k} de ${x.of}${x.left?' · restam '+x.left:''}</span> ${x.paid?rtag('ok','Paga'):x.late?rtag('late','Atrasada'):rtag('pend','Pendente')}</span><b>${brl(x.c)}</b></div>`).join('')}`:''}
  ${cd.length?`<div class="lbl" style="margin-top:8px"><b>Compras parceladas no cartão</b></div>${cd.map(x=>`<div class="rrow"><span>${esc(x.n)} <span class="lbl">· ${x.k} de ${x.of} · ${esc(x.card)}</span></span><b>${brl(x.c)}</b></div>`).join('')}`:''}
