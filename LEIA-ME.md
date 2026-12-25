@@ -1,3 +1,19 @@
+# v7.70 · Contas atrasadas e encerrar despesa (24/12/2026)
+
+Ponto de restauração: `index_v7.69.html` e `sw_v7.69.js`.
+
+**Contas atrasadas de meses anteriores.** Despesa fixa ou variável não paga continua aparecendo nos meses seguintes: Home, avisos, saldo previsto, situação financeira, Finanças e um bloco próprio em Despesas (só no mês atual). ✓ paga aquele mês; ✕ tira da lista sem mexer no saldo (dá para voltar atrás abrindo a despesa no mês dela). Com mais de 4, o resto fica recolhido, há "Tirar todas da lista" e um aviso só. Vencimentos anteriores à data do saldo inicial não entram. "Previstas no mês" continua só com o mês atual.
+
+**Encerrar despesa.** No formulário da despesa fixa: escolhe-se o último mês; depois dele ela some das listas e das previsões, e os pagamentos feitos continuam no histórico e no saldo. Fica em "Encerradas", com Reativar. Se houve meses parados, reativar cria uma despesa nova a partir do mês atual, para eles não virarem atraso.
+
+**Correção:** "Situação" aparecia no formulário de despesa fixa, onde não tinha efeito.
+
+**Dados:** campos novos e opcionais nas despesas: `fim` (último mês), `skip` (meses tirados da lista) e `re` (já reativada). Backups antigos continuam válidos.
+
+`sw.js` cache v36. Nova suíte `atrasadas_v770`. Chromium simulado; não testado no Moto G06, no Brave nem no APK.
+
+---
+
 # v7.69 · Verificação completa e correções (24/12/2026)
 
 Ponto de restauração: `index_v7.68.html` e `sw_v7.68.js`. Formato dos dados, backups e chaves: sem mudança.

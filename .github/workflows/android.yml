@@ -37,7 +37,7 @@ jobs:
           npx cap add android
           npx cap sync android
       - name: Ajustar projeto Android (ícone, versão, cores)
-        run: python3 nativo/preparar.py android ${{ github.run_number }} "7.69.${{ github.run_number }}"
+        run: python3 nativo/preparar.py android ${{ github.run_number }} "7.70.${{ github.run_number }}"
       - name: Compilar
         working-directory: nativo/android
         run: |
