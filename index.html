@@ -909,6 +909,13 @@ details.mo>summary{gap:12px}details.mo>summary:after{flex:none}
 .atrc>.lbl:first-child{margin:0 0 4px}.atr .a{white-space:nowrap}.tag.disp{background:var(--light);color:var(--gray)}
 .encn{margin:-2px 0 10px}.encc{margin:0 0 12px}.encc.card{padding-top:6px;padding-bottom:6px}.encc .rrow small{display:block}.encc .rrow .b2{flex:none;margin-left:auto}
 label[hidden]{display:none!important}
+
+/* v7.71 — nossos outros apps */
+#s-mais>.oapp:last-child{margin-bottom:64px}
+.oah{display:flex;align-items:center;gap:14px}.oah img{flex:none;width:56px;height:56px;border-radius:14px}.oah>div{min-width:0}.oah b{font-size:17px}.oah .lbl{margin:2px 0 0}
+.oab{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;margin-top:14px}.oab.one{grid-template-columns:1fr}
+.oab a{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:0;padding:8px 10px;text-align:center;text-decoration:none;font-size:15px}
+@media(max-width:340px){.oab a{font-size:14px;padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -949,7 +956,7 @@ v.src="joannes-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Joannes atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.70 · Contas atrasadas e encerrar despesa · 24/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
+const KEY='wallstreet.v1',BUILD='7.71 · Nossos outros apps · 26/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -1801,13 +1808,17 @@ function plusMenu(){const o=$('#ov'),I=d=>`<svg viewBox="0 0 24 24" fill="none" 
 const APKURL='https://github.com/pauldavilafnc/wolfin/releases/latest/download/Wolfin.apk';
 function apkOk(){try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())return false}catch(e){}return !/iPhone|iPad|iPod/i.test(navigator.userAgent||'')}
 const apkBtn=cl=>`<a class="b1 full apkbtn${cl||''}" href="${APKURL}" download="Joannes.apk" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg><span><b>Baixar o app para Android</b><small>Instale o Joannes como aplicativo (APK)</small></span></a>`;
+/* v7.71 — outros apps do criador. No Android: baixar o APK ou abrir no navegador; no iPhone: só abrir. Para incluir outro app, basta acrescentar uma linha. */
+const OUTROS=[{n:'Ravenhall',d:'Um refúgio para leitores: sua biblioteca, seu progresso e suas anotações.',ic:'app-ravenhall.webp',web:'https://pauldavilafnc.github.io/leitura/',apk:'https://github.com/pauldavilafnc/leitura/releases/latest/download/ravenhall.apk'}];
+function outrosApps(){const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+ return `<div class="sec">Nossos outros apps</div>${OUTROS.map(a=>`<div class="card oapp"><div class="oah"><img src="${a.ic}" alt="" width="56" height="56" loading="lazy"><div><b>${a.n}</b><p class="lbl">${a.d}</p></div></div><div class="oab${ios?' one':''}">${ios?'':`<a class="b1" href="${a.apk}" target="_blank" rel="noopener noreferrer" aria-label="Baixar o ${a.n} para Android">Baixar app</a>`}<a class="${ios?'b1':'b2'}" href="${a.web}" target="_blank" rel="noopener noreferrer" aria-label="Abrir o ${a.n} no navegador">Abrir no navegador</a></div></div>`).join('')}`}
 function vMais(){const un=unread(),I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,ch='<svg class="mch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
  R=(a,id,ic,t,sb,x)=>`<button type="button" class="mrow" data-act="${a}" data-id="${id}"><span class="mic">${ic}</span><span class="mtx"><b>${t}</b><small>${sb}</small></span>${x||''}${ch}</button>`,
  MS={pix:'Chaves para copiar na hora de pagar',perfil:'Nome e foto',aparencia:'Tema, cores e animações',contas:'Saldo e conferência',segbkp:'Senha, PIN e backups',sobre:'Versão e tutorial'},
  cf=id=>{const c=CFGC.find(x=>x[0]===id);return R('cat',id,c[3],id==='pix'?'Contatos Pix':c[1],MS[id])},
  nA=ACH.filter(a=>(S.ach||{})[a.id]).length;
  return subBar('Mais')+(apkOk()?`<div class="card apkc">${apkBtn()}</div>`:'')+`<div class="sec">Seu espaço</div><div class="card mlist">${R('bus','',I('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/>'),'Buscar','Lançamentos, notas, contatos…')}${R('ntf','','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/></svg>','Avisos','Vencimentos e lembretes',un?`<span class="mbd">${un>9?'9+':un}</span>`:'')}${R('nav','nt',I('<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>'),'Anotações','Notas, lembretes e tarefas')}${R('nav','conq',I('<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7"/>'),'Conquistas',nA+' de '+ACH.length+' desbloqueadas')}${cf('pix')}</div>
- <div class="sec">Ajustes</div><div class="card mlist">${['perfil','aparencia','contas','segbkp','sobre'].map(cf).join('')}</div>${SECMODE?`<div class="card mlist">${R('lock','',I('<path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3"/><path d="M16 8l4 4-4 4M20 12H9"/>'),'Sair da conta','Bloquear e pedir a senha de novo')}</div>`:''}`}
+ <div class="sec">Ajustes</div><div class="card mlist">${['perfil','aparencia','contas','segbkp','sobre'].map(cf).join('')}</div>${SECMODE?`<div class="card mlist">${R('lock','',I('<path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3"/><path d="M16 8l4 4-4 4M20 12H9"/>'),'Sair da conta','Bloquear e pedir a senha de novo')}</div>`:''}${outrosApps()}`}
 const VIEWS={home:['Home','⌂',vHome,'s-home'],rec:['Receitas','↓',vRec,'s-rec'],des:['Despesas','↑',vDes,'s-des'],div:['Dívidas','!',vDiv,'s-div'],cx:['Caixinhas','▣',vCx,'s-cx'],rel:['Relat.','▤',vRel,'s-rel'],fin:['Finanças','▤',vFin,'s-fin'],xf:['Transferências','⇄',vXf,'s-xf',1],cfg:['Ajustes','⚙',vCfg,'s-cfg',1],ntf:['Avisos','🔔',vNtf,'s-ntf',1],conq:['Conquistas','★',vConq,'s-conq',1],nt:['Anotações','✎',vNt,'s-nt',1],cc:['Cartões','▭',vCc,'s-cc',1],acc:['Minhas contas','$',vAcc,'s-acc',1],rpt:['Relatório','▤',vRpt,'s-rpt',1],mais:['Mais','⊞',vMais,'s-mais',1],bus:['Buscar','⌕',vBus,'s-bus',1]};
 let LASTV=null;
 let MEMO=null;const memoR=f=>function(){if(!MEMO)return f.apply(this,arguments);const k=f.name+'|'+Array.prototype.join.call(arguments,',');if(MEMO.has(k))return MEMO.get(k);const v=f.apply(this,arguments);MEMO.set(k,v);return v};
