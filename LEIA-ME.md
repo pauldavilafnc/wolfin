@@ -1,3 +1,11 @@
+# v7.71 · Nossos outros apps (26/12/2026)
+
+Ponto de restauração: `index_v7.70.html` e `sw_v7.70.js`.
+
+No fim da tela **Mais**, seção "Nossos outros apps" com o **Ravenhall** (app de leitura): "Baixar app" (sempre o APK mais novo do repositório `leitura`) e "Abrir no navegador". Aparece no site e no app instalado; no iPhone fica só "Abrir". Os links abrem fora do Joannes. Para incluir outro app, acrescente uma linha na lista `OUTROS`. Arquivo novo: `app-ravenhall.webp`. `sw.js` cache v37. Nova suíte `outros_apps_v771`.
+
+---
+
 # v7.70 · Contas atrasadas e encerrar despesa (24/12/2026)
 
 Ponto de restauração: `index_v7.69.html` e `sw_v7.69.js`.
