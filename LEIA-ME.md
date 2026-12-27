@@ -1,3 +1,15 @@
+# v7.72 · Aprender (ebooks) e Assistente IA (27/12/2026)
+
+Ponto de restauração: `index_v7.71.html` e `sw_v7.71.js`.
+
+**Aprender** (Mais → Aprender): 10 ebooks curtos em 3 grupos, com leitor próprio, progresso salvo (`S.eb`), sugestão pela situação financeira, fontes e botão para o Ravenhall. Os textos ficam em `joannes-ebooks.js`, carregado só ao abrir e guardado para uso offline. Taxas e regras foram conferidas em dezembro de 2026 e precisam de revisão periódica.
+
+**Assistente IA** (Mais → Assistente IA): usa a Groq no plano grátis. Cada pessoa cola a própria chave, criada em console.groq.com/keys. **Nunca coloque uma chave no repositório**: o site é público. A chave fica em `S.ia`, cifrada quando há senha, e não entra no backup. Só é enviado o resumo mostrado em "Ver o que é enviado", com nomes trocados por códigos, e só depois do aceite. A conversa não é gravada. Os modelos ficam em `IAMOD`; se a Groq aposentar um, troque ali. O CSP libera só `https://api.groq.com`.
+
+`sw.js` cache v38. Nova suíte `aprender_ia_v772` (Groq simulada).
+
+---
+
 # v7.71 · Nossos outros apps (26/12/2026)
 
 Ponto de restauração: `index_v7.70.html` e `sw_v7.70.js`.
