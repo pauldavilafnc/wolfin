@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/painel_fundo" android:padding="14dp">
+    <LinearLayout android:id="@+id/p_corpo" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical">
+        <TextView android:id="@+id/p_rot" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Saldo atual" android:textColor="#D6E2FF" android:textSize="13sp" android:maxLines="1" />
+        <TextView android:id="@+id/p_saldo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="R$ 0,00" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/p_prev" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Previsto: R$ 0,00" android:textColor="#D6E2FF" android:textSize="13sp" android:maxLines="1" android:ellipsize="end" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:layout_marginTop="8dp">
+        <TextView android:id="@+id/p_desp" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:background="@drawable/painel_botao" android:text="− Despesa" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:layout_marginEnd="8dp" />
+        <TextView android:id="@+id/p_rec" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:background="@drawable/painel_botao" android:text="+ Receita" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

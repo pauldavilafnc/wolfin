@@ -33,9 +33,21 @@ def android(vc,vn):
     base=os.environ.get('JOANNES_UPD_BASE') or 'https://github.com/pauldavilafnc/wolfin/releases'  # a variável só é usada no teste do emulador
     pj=os.path.join(A,'app','src','main','java','app','wolfin','controle');ma=os.path.join(pj,'MainActivity.java')
     j=open(os.path.join(NAT,'Atualizador.java'),encoding='utf-8').read();open(os.path.join(pj,'Atualizador.java'),'w',encoding='utf-8').write(sub1(j,'@@BASE@@',base,'@@BASE@@ no Atualizador.java'))
+    for f in('Auto','Avisos','Painel','LeitorBanco'):shutil.copy(os.path.join(NAT,f+'.java'),os.path.join(pj,f+'.java'))  # automações (v7.76)
+    for d in('layout','drawable','xml'):
+        os.makedirs(os.path.join(res,d),exist_ok=True)
+        for f in os.listdir(os.path.join(NAT,'res',d)):shutil.copy(os.path.join(NAT,'res',d,f),os.path.join(res,d,f))
+    os.makedirs(os.path.join(res,'drawable-xxxhdpi'),exist_ok=True);shutil.copy(os.path.join(RAIZ,'badge-96.png'),os.path.join(res,'drawable-xxxhdpi','ic_aviso.png'))
     shutil.copy(os.path.join(NAT,'Copia.java'),os.path.join(pj,'Copia.java'))  # backup automático
-    k=open(ma).read();k=sub1(k,'extends BridgeActivity {}','extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle b) {\n        registerPlugin(Atualizador.class);\n        registerPlugin(Copia.class);\n        super.onCreate(b);\n    }\n}','MainActivity');open(ma,'w').write(k)
+    k=open(ma).read();k=sub1(k,'extends BridgeActivity {}','extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle b) {\n        registerPlugin(Atualizador.class);\n        registerPlugin(Copia.class);\n        registerPlugin(Auto.class);\n        super.onCreate(b);\n    }\n}','MainActivity');open(ma,'w').write(k)
     if 'REQUEST_INSTALL_PACKAGES' not in m:m=sub1(m,'<application','<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application','<application no manifest')
+    for x in('POST_NOTIFICATIONS','RECEIVE_BOOT_COMPLETED'):m=sub1(m,'<application','<uses-permission android:name="android.permission.%s" />\n    <application'%x,'<application no manifest')
+    m=sub1(m,'<application','<queries><intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent></queries>\n    <application','<application no manifest')
+    m=sub1(m,'</activity>',''.join('<intent-filter><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="%s" /></intent-filter>'%t for t in('application/pdf','image/*','text/plain'))+'</activity>','</activity> no manifest')
+    m=sub1(m,'</application>','''<receiver android:name=".Avisos" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /><action android:name="android.intent.action.TIME_SET" /></intent-filter></receiver>
+    <receiver android:name=".Painel" android:label="Joannes: saldo" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/painel_info" /></receiver>
+    <service android:name=".LeitorBanco" android:label="Joannes: rascunhos do banco" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:exported="false"><intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter></service>
+    </application>''','</application> no manifest')
     if base.startswith('http://'):m=sub1(m,'<application','<application android:usesCleartextTraffic="true"','<application (teste)')
     open(mf,'w').write(m)
     if '<cache-path' not in open(os.path.join(res,'xml','file_paths.xml')).read():die('file_paths.xml sem cache-path')
