@@ -36,6 +36,8 @@ jobs:
           unzip -qo tests.zip
           sed -i 's/"webContentsDebuggingEnabled": false/"webContentsDebuggingEnabled": true/' nativo/capacitor.config.json
           python3 nativo/preparar.py www
+          # só neste APK de teste: sem desfoque nem animações, porque o Android virtual não tem placa de vídeo e congela
+          python3 -c "p='nativo/www/index.html';s=open(p,encoding='utf-8').read();i=s.rindex('</style>');open(p,'w',encoding='utf-8').write(s[:i]+'*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;animation:none!important;transition:none!important}'+s[i:])"
           (cd nativo && npm install --no-audit --no-fund && npx cap add android && npx cap sync android)
           python3 nativo/preparar.py android 101 "7.73.101"
           mkdir -p saida srv/releases/latest/download srv/releases/download/app-102
