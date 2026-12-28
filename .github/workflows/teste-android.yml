@@ -12,9 +12,13 @@ permissions:
 
 jobs:
   emulador:
-    name: Android virtual
+    name: Android virtual ${{ matrix.api }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 35]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -48,16 +52,19 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
-          profile: pixel_6
+          profile: pixel_4
+          cores: 3
+          ram-size: 4096M
+          disk-size: 4096M
           disable-animations: true
           script: python3 tests/emulador/atualizar.py saida srv 2>&1 | tee saida/log.txt; grep -q "RESULTADO. tudo certo" saida/log.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: android-virtual
+          name: android-virtual-${{ matrix.api }}
           path: |
             saida/*.png
             saida/log.txt

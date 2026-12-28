@@ -1,4 +1,4 @@
-/* Wolfin · ponte nativa (Android/Capacitor). Só faz algo DENTRO do app instalado; no site/PWA não tem efeito algum.
+/* Joannes · ponte nativa (Android/Capacitor). Só faz algo DENTRO do app instalado; no site/PWA não tem efeito algum.
    Resolve o que o WebView do Android não faz sozinho: baixar arquivos (backup, imagem do resumo, lembrete .ics),
    compartilhar arquivos e abrir links externos. Se algo falhar, o app continua funcionando como antes. */
 (function(){'use strict';
