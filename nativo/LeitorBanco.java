@@ -3,6 +3,8 @@ package app.wolfin.controle;
 import android.app.Notification;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.os.Build;
 import android.os.Bundle;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
@@ -79,8 +81,23 @@ public class LeitorBanco extends NotificationListenerService {
             Bundle e = s.getNotification().extras;
             CharSequence t = e.getCharSequence(Notification.EXTRA_TITLE), g = e.getCharSequence(Notification.EXTRA_BIG_TEXT), x = g != null ? g : e.getCharSequence(Notification.EXTRA_TEXT);
             String tt = t == null ? "" : t.toString(), xx = x == null ? "" : x.toString();
-            if (!(tt + " " + xx).contains("R$")) return;
+            /* Android 15+: textos parecidos com código ("final 1234") chegam trocados por um aviso do sistema. Guarda só que houve algo, sem texto. */
+            boolean oculto = false;
+            if (Build.VERSION.SDK_INT >= 35) {
+                int k = Resources.getSystem().getIdentifier("redacted_notification_message", "string", "android");
+                String w = k == 0 ? "" : Resources.getSystem().getString(k);
+                oculto = !w.isEmpty() && (xx.contains(w) || tt.contains(w));
+            }
+            if (!oculto && !(tt + " " + xx).contains("R$")) return;
             JSONObject o = new JSONObject();
+            if (oculto) {
+                o.put("oc", true);
+                try {
+                    o.put("n", String.valueOf(getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(s.getPackageName(), 0))));
+                } catch (Exception z) { }
+                tt = "";
+                xx = "oculto " + s.getPostTime();
+            }
             o.put("id", Long.toString(System.currentTimeMillis(), 36) + Integer.toString(Math.abs((tt + xx).hashCode() % 9999), 36));
             o.put("p", s.getPackageName());
             o.put("t", tt.substring(0, Math.min(120, tt.length())));
