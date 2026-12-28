@@ -18,7 +18,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 35]
+        include:
+          - { api: 34, gpu: swiftshader_indirect }
+          - { api: 35, gpu: swangle_indirect }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -36,6 +38,7 @@ jobs:
           unzip -qo tests.zip
           sed -i 's/"webContentsDebuggingEnabled": false/"webContentsDebuggingEnabled": true/' nativo/capacitor.config.json
           python3 nativo/preparar.py www
+          rm -f nativo/www/joannes-intro.mp4   # o vídeo da intro congela o Android virtual; sem ele o app pula a intro
           # só neste APK de teste: sem desfoque nem animações, porque o Android virtual não tem placa de vídeo e congela
           python3 -c "p='nativo/www/index.html';s=open(p,encoding='utf-8').read();i=s.rindex('</style>');open(p,'w',encoding='utf-8').write(s[:i]+'*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;animation:none!important;transition:none!important}'+s[i:])"
           (cd nativo && npm install --no-audit --no-fund && npx cap add android && npx cap sync android)
@@ -62,6 +65,7 @@ jobs:
           ram-size: 4096M
           disk-size: 4096M
           disable-animations: true
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: python3 tests/emulador/atualizar.py saida srv 2>&1 | tee saida/log.txt; grep -q "RESULTADO. tudo certo" saida/log.txt
       - uses: actions/upload-artifact@v7
         if: always()
