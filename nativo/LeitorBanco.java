@@ -31,7 +31,7 @@ public class LeitorBanco extends NotificationListenerService {
 
     static synchronized void apagar(Context c, JSONArray ids) {
         if (ids == null) {
-            p(c).edit().clear().apply();
+            p(c).edit().remove("l").apply();
             return;
         }
         try {
@@ -43,6 +43,11 @@ public class LeitorBanco extends NotificationListenerService {
     }
 
     private static synchronized void juntar(Context c, JSONObject o) throws Exception {
+        /* marca o que já passou por aqui (só um número, sem texto): o que a pessoa aprovou ou descartou não volta */
+        String m = "," + Integer.toHexString((o.getString("p") + o.getString("t") + o.getString("x") + o.getLong("q")).hashCode()) + ",", v = p(c).getString("v", ",");
+        if (v.contains(m)) return;
+        v = v + m.substring(1);
+        p(c).edit().putString("v", v.length() > 2400 ? v.substring(v.indexOf(',', v.length() - 1800)) : v).apply();
         JSONArray a = lista(c), n = new JSONArray();
         for (int i = 0; i < a.length(); i++) {
             JSONObject x = a.getJSONObject(i);
@@ -52,6 +57,14 @@ public class LeitorBanco extends NotificationListenerService {
         for (int i = Math.max(0, a.length() - MAX + 1); i < a.length(); i++) n.put(a.get(i));
         n.put(o);
         p(c).edit().putString("l", n.toString()).apply();
+    }
+
+    /* o Android pode reiniciar o leitor: ao voltar, olha o que ainda está na barra de notificações */
+    @Override
+    public void onListenerConnected() {
+        try {
+            for (StatusBarNotification s : getActiveNotifications()) onNotificationPosted(s);
+        } catch (Exception e) { }
     }
 
     @Override

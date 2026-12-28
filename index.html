@@ -2747,8 +2747,9 @@ function autoAvisos(){const a=autoC();if(!a.av||!S)return[];const now=Date.now()
  ((S.org&&S.org.rems)||[]).forEach(r=>{if(!r.done&&remTs(r)>now)out.push({id:'l'+r.id,quando:remTs(r),titulo:r.t,texto:r.d||'Lembrete das '+hm(r)+'.',acao:'lembrete'})});
  if(a.res){const cm=td.slice(0,7),n1=shift(cm,1)+'-01',f=flows()[cm]||{inc:0,exp:0};if(f.inc||f.exp)out.push({id:'m'+cm,quando:at(n1)+6e4,titulo:'Resumo de '+mlabel(cm).split(' ')[0].toLowerCase()+' pronto',texto:a.val&&!HIDE?`Entrou ${brl0(f.inc)} e saiu ${brl0(f.exp)}. Toque para ver.`:'Toque para ver como foi o seu mês.',acao:'resumo'})}
  return out.sort((x,y)=>x.quando-y.quando).slice(0,80)}
-function autoSync(){clearTimeout(AST);AST=setTimeout(()=>{const P=autoP();if(!P||!S)return;if(FIRST){P.limpar().catch(()=>{});return}if(SECMODE&&!DEK)return;
-  try{P.agendar({avisos:autoAvisos()}).catch(()=>{});autoPainel()}catch(e){console.error(e)}},700)}
+function autoSync(){clearTimeout(AST);AST=setTimeout(autoJa,700)}
+function autoJa(){clearTimeout(AST);AST=0;const P=autoP();if(!P||!S)return;if(FIRST){P.limpar().catch(()=>{});return}if(SECMODE&&!DEK)return;
+  try{P.agendar({avisos:autoAvisos()}).catch(()=>{});autoPainel()}catch(e){console.error(e)}}
 function autoPainel(novo){const P=autoP();if(!P)return Promise.resolve();return P.painel({adicionar:!!novo,saldo:brl0(balance()),previsto:brl0(prevSaldo().prev),ocultar:!!HIDE||!autoC().wv}).catch(()=>{})}
 {const s0=save;save=function(){const r=s0.apply(this,arguments);autoSync();limCheck();return r}}
 /* --- 6) alerta de limite: na hora em que a categoria passa de 80% ou estoura --- */
@@ -2827,7 +2828,7 @@ Object.assign(ACT,{autosw:async k=>{if(!(k in AUTOD))return;const on=autoC()[k]?
  bcoon:()=>bcoApps(),bcoapps:()=>bcoApps(),bcoperm:()=>bcoPerm(),bcoset:()=>{closeOv();autoP().bancoPermitir().catch(()=>toast('Não foi possível abrir o ajuste.'))},bcodet:()=>autoP().detalhesApp().catch(()=>{})});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='auH'){S.auto={...autoC(),h:+e.target.value};commit('Horário salvo ✓')}});
 function autoVolta(){if(document.hidden||!autoLivre())return;if(!LIMP)LIMP=limSnap();if(!NATV())return;autoEntrada();bcoLoad();autoSync();if(view==='cfg'&&CFGCAT==='auto')autoLoad()}
-setTimeout(autoVolta,1500);document.addEventListener('visibilitychange',()=>setTimeout(autoVolta,400));addEventListener('joannesentrada',()=>setTimeout(autoVolta,200));new MutationObserver(()=>setTimeout(autoVolta,500)).observe($('#lock'),{attributes:true,attributeFilter:['hidden']});
+setTimeout(autoVolta,1500);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AST)autoJa()}else setTimeout(autoVolta,400)});addEventListener('joannesentrada',()=>setTimeout(autoVolta,200));new MutationObserver(()=>setTimeout(autoVolta,500)).observe($('#lock'),{attributes:true,attributeFilter:['hidden']});
 /* ===== v7.75 — BACKUP AUTOMÁTICO (só no APK; parte nativa em nativo/Copia.java). S.bka={f:dias,pw:senha opcional,at,fat,err,ferr}; nunca entra no backup.
    Roda quando o app está aberto e desbloqueado: os dados só mudam com o app aberto, então nada se perde entre uma abertura e outra além do intervalo escolhido. ===== */
 let CPE=null,CPB=false,CPT=0;const CPF=[[1,'Todo dia'],[7,'Toda semana'],[30,'Todo mês']],cpP=()=>{const C=window.Capacitor;return NATV()&&C.Plugins&&C.Plugins.Copia||null};
