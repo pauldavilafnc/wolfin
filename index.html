@@ -918,7 +918,7 @@ label[hidden]{display:none!important}
 @media(max-width:340px){.oab a{font-size:14px;padding:8px 6px}}
 
 /* v7.72 — Aprender (ebooks) e Assistente IA */
-body.semcalc #cfab,body.semcalc #fabhint{display:none!important}
+body.semcalc #cfab,body.semcalc #fabhint,body.semcalc #iafab{display:none!important}
 .aptg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 4px}.apt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;min-height:128px;padding:14px;text-align:left;border-radius:22px;color:var(--navy);background:var(--gbg);border:1px solid var(--edge);box-shadow:var(--shadow),var(--hi)}.apt b{font-size:16px;margin-top:6px}.apt small{font-size:13px;color:var(--gray);line-height:1.3}
 .ebi{margin:0 2px 12px}.ebn{margin:4px 4px 20px;text-align:center}
 .ebk{position:relative;flex:none;display:grid;place-items:center;width:52px;height:72px;border-radius:5px 9px 9px 5px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.28) 0 5px,rgba(255,255,255,.16) 5px 6px,transparent 6px),linear-gradient(150deg,var(--b),var(--a));box-shadow:0 4px 12px rgba(0,0,0,.28)}.ebk svg{width:26px;height:26px}
@@ -943,6 +943,17 @@ body.semcalc #cfab,body.semcalc #fabhint{display:none!important}
 /* v7.73 — atualização dentro do APK */
 .upd.nat{background:var(--card2,var(--bg));padding:10px 12px 10px 16px}.upd.nat b{font-size:15px;line-height:1.25}
 .updp{display:block;height:6px;margin-top:8px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--gray) 30%,transparent)}.updp u{display:block;height:100%;border-radius:9px;background:var(--blue2);transition:width .25s}
+/* v7.74 — botão flutuante e janela da IA */
+#iafab{position:fixed;z-index:10;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--btn1),var(--btn2));border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 22px rgba(10,30,90,.42),inset 0 1.5px 0 rgba(255,255,255,.4);touch-action:none;cursor:pointer;transition:left .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1)}
+#iafab[hidden],#iapan[hidden],#iapbg[hidden]{display:none}#iafab.drag{transition:none;cursor:grabbing}#iafab svg{width:28px;height:28px;pointer-events:none}#iafab i{display:none;position:absolute;top:0;right:0;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff}#iafab.dot i{display:block}
+#iafab:focus-visible{outline:2px solid #fff;outline-offset:-5px;box-shadow:0 0 0 3px var(--blue)}
+#iapbg{position:fixed;inset:0;z-index:13;background:rgba(8,16,36,.5)}
+#iapan{position:fixed;z-index:13;left:0;right:0;bottom:0;height:min(84vh,760px);height:min(84dvh,760px);display:flex;flex-direction:column;background:var(--solid);color:var(--navy);border:1px solid var(--edge);border-bottom:0;border-radius:26px 26px 0 0;box-shadow:0 -12px 44px rgba(10,30,80,.35);outline:0;animation:qwin .2s ease both}
+.iaph{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 8px 20px;border-bottom:1px solid var(--line)}.iaph b{font-size:18px}.iaph .ib{width:44px;height:44px;display:grid;place-items:center}
+#iapb{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}#iapb .iaf{bottom:0}
+.iafs{margin:4px 4px 16px}
+@media(min-width:700px){#iapan{left:auto;right:24px;bottom:24px;width:420px;height:min(76vh,680px);border-bottom:1px solid var(--edge);border-radius:26px}}
+@media(prefers-reduced-motion:reduce){#iafab{transition:none}#iapan{animation:none}}
 </style>
 </head>
 <body>
@@ -966,6 +977,8 @@ v.src="joannes-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var
 <nav id="nav" aria-label="Navegação principal"></nav>
 <button id="cfab" class="r" aria-label="Ferramentas rápidas" aria-haspopup="dialog" aria-expanded="false" title="Ferramentas rápidas"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="12.2" height="12.2" rx="4" fill="rgba(255,255,255,.17)" stroke="rgba(255,255,255,.45)" stroke-width=".8"/><rect x="17.4" y="2.4" width="12.2" height="12.2" rx="4" fill="rgba(255,255,255,.17)" stroke="rgba(255,255,255,.45)" stroke-width=".8"/><rect x="2.4" y="17.4" width="27.2" height="12.2" rx="4" fill="rgba(255,255,255,.17)" stroke="rgba(255,255,255,.45)" stroke-width=".8"/><path d="M5.8 8.5h5.4M8.5 5.8v5.4"/><path d="M20.6 6.4h5.4M20.6 10.6h3.4"/><path d="M6.6 23.6l2.6 2.6 4.6-5"/><path d="M18.6 23.4h7.4"/></svg></button>
 <div id="cpan" hidden role="dialog" aria-label="Calculadora"><div id="chd"><span>Calculadora</span><span class="qb"><button id="cm" data-nodrag="1" aria-label="Minimizar calculadora" aria-expanded="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><button id="cx" data-nodrag="1" aria-label="Fechar calculadora"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></span></div><div id="cd"><div id="ce"></div><div id="cr">0</div></div><div id="ck"></div></div>
+<button type="button" id="iafab" aria-label="Assistente IA" aria-haspopup="dialog" aria-expanded="false" title="Assistente IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500c5 0 8.800 3.300 8.800 7.500S17 18.500 12 18.500c-.900 0-1.800-.100-2.600-.300L5 20.500l.800-3.700C4.200 15.400 3.200 13.300 3.200 11c0-4.200 3.800-7.500 8.800-7.500z"/><path d="M12 6.800l1.200 3 3 1.200-3 1.200-1.200 3-1.200-3-3-1.200 3-1.200z" fill="currentColor" stroke="none"/></svg><i aria-hidden="true"></i></button>
+<div id="iapbg" hidden></div><div id="iapan" hidden role="dialog" aria-modal="true" aria-labelledby="iapt" tabindex="-1"><div class="iaph"><b id="iapt">Assistente IA</b><button type="button" class="ib" id="iapx" aria-label="Fechar assistente"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><div id="iapb"></div></div>
 <div id="tbg" hidden></div>
 <div id="tpan" hidden role="dialog" aria-label="Ferramentas rápidas"><div class="tph"><span class="tpt">FERRAMENTAS RÁPIDAS</span><button type="button" id="tpx" aria-label="Fechar ferramentas rápidas"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
 <button type="button" class="tmi" data-tool="calc"><span class="tmc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="3.5"/><path d="M8 7.5h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.6"/></svg></span><span class="tmn"><b>Calculadora</b><small>Contas rápidas</small></span></button>
@@ -983,7 +996,7 @@ v.src="joannes-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Joannes atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.73 · Atualização dentro do app · 27/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
+const KEY='wallstreet.v1',BUILD='7.74 · Botão flutuante da IA · 28/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -1931,18 +1944,19 @@ const iaBack=(t,map)=>String(t).replace(/(Conta|D[ií]vida|Cart[aã]o|Meta)[-‑
 function iaFmt(t){t=String(t).replace(/\u202f|\u00a0/g,' ');if(HIDE)t=t.replace(/R\$ ?[\d.,]*\d/g,'R$ •••••');let h='',ul=0;t.split('\n').forEach(l=>{l=l.trim();if(!l)return;const b=x=>esc(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');const m=/^(?:[-•*]|\d+[.)]) +(.*)/.exec(l);if(m){if(!ul){h+='<ul>';ul=1}h+='<li>'+b(m[1])+'</li>'}else{if(ul){h+='</ul>';ul=0}h+='<p>'+b(l.replace(/^#+ */,''))+'</p>'}});return h+(ul?'</ul>':'')}
 const IASEE=()=>`<details class="card mo iad" data-det="iad"${detOpen('iad')?' open':''}><summary>Ver o que é enviado</summary><p class="lbl">Só este resumo e a sua pergunta. Os nomes das contas, dívidas, cartões e metas viram códigos. Senha, Pix, contatos, notas e nomes de bancos não são enviados.</p><pre>${esc(iaFmtTxt(iaData().t))}</pre></details>`;
 const iaFmtTxt=t=>HIDE?t.replace(/R\$ [\d.,]*\d/g,'R$ •••••'):t;
-function vIa(){if(!S.ia)return subBar('Assistente IA')+`
+function vIa(){return subBar('Assistente IA')+iaBody()}
+function iaBody(){if(!S.ia)return `
  <div class="card iah"><b>Pergunte sobre o seu dinheiro</b><p>O assistente olha um resumo das suas finanças, responde dúvidas e monta relatórios em português simples.</p></div>
  <div class="card"><h3>Como ligar, de graça</h3><ol class="iap"><li>Toque em <b>Criar minha chave</b> e entre com o Google ou e-mail. Não pede cartão.</li><li>No site da Groq, toque em <b>Create API Key</b>, dê um nome e copie o código. Ele começa com <b>gsk_</b>.</li><li>Volte aqui e cole abaixo.</li></ol>
  <a class="b2 full iak" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Criar minha chave</a>
  <form id="iaf" autocomplete="off"><label>Sua chave<input name="k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="gsk_…"></label>
  <label class="iac"><input type="checkbox" name="ok"><span>Tenho 18 anos ou mais e aceito enviar um resumo das minhas finanças à Groq, empresa dos Estados Unidos, para receber as respostas.</span></label><div class="err" role="alert" id="iae"></div><button class="b1 full" type="submit">Ligar assistente</button></form>
  ${`<p class="lbl ian">A chave é como uma senha: não mostre para ninguém. Ela fica neste aparelho e não entra no backup.</p>`}</div>
- ${IASEE()}<div class="card"><b>Não quer criar chave?</b><p class="lbl">Copie o seu resumo e cole em qualquer aplicativo de IA que você já use. Nesse caso, valem as regras de privacidade dele.</p><button class="b2 full" data-act="iacopy">Copiar meu resumo</button></div>`;
- return subBar('Assistente IA')+`<div class="iam" aria-live="polite">${IAM.length?IAM.map(m=>m.r==='u'?`<div class="iau">${esc(m.t)}</div>`:`<div class="iaa${m.e?' er':''}">${iaFmt(m.t)}${m.e?`<button class="b2" data-act="iaretry">Tentar de novo</button>`:''}</div>`).join(''):`<div class="card iah"><b>Oi${S.owner?', '+esc(S.owner.trim().split(' ')[0]):''}! O que você quer saber?</b><p>Toque em uma pergunta ou escreva a sua.</p></div>`}${IAB?'<div class="iaa iaw"><span>Pensando</span><i></i><i></i><i></i></div>':''}</div>
+ ${IASEE()}<div class="card"><b>Não quer criar chave?</b><p class="lbl">Copie o seu resumo e cole em qualquer aplicativo de IA que você já use. Nesse caso, valem as regras de privacidade dele.</p><button class="b2 full" data-act="iacopy">Copiar meu resumo</button></div><label class="iac iafs"><input type="checkbox" data-iafs${iafOn()?' checked':''}><span>Mostrar o botão flutuante da IA em todas as telas</span></label>`;
+ return `<div class="iam" aria-live="polite">${IAM.length?IAM.map(m=>m.r==='u'?`<div class="iau">${esc(m.t)}</div>`:`<div class="iaa${m.e?' er':''}">${iaFmt(m.t)}${m.e?`<button class="b2" data-act="iaretry">Tentar de novo</button>`:''}</div>`).join(''):`<div class="card iah"><b>Oi${S.owner?', '+esc(S.owner.trim().split(' ')[0]):''}! O que você quer saber?</b><p>Toque em uma pergunta ou escreva a sua.</p></div>`}${IAB?'<div class="iaa iaw"><span>Pensando</span><i></i><i></i><i></i></div>':''}</div>
  <div class="iaq" role="group" aria-label="Perguntas prontas">${IAQ.map((q,i)=>`<button type="button" data-act="iaq" data-id="${i}"${IAB?' disabled':''}>${q[0]}</button>`).join('')}</div>
  <form id="iaform" class="iaf"><input name="q" type="text" maxlength="500" enterkeyhint="send" autocomplete="off" aria-label="Sua pergunta" placeholder="Escreva sua pergunta" value="${esc(IAD)}"><button class="b1" type="submit" aria-label="Enviar pergunta"${IAB?' disabled':''}>${MIC('<path d="M5 12h13M12 6l6 6-6 6"/>')}</button></form>
- <p class="lbl ian">A IA pode errar. Confira os números no app antes de decidir. A conversa some quando você fecha o Joannes.</p>${IASEE()}
+ <p class="lbl ian">A IA pode errar. Confira os números no app antes de decidir. A conversa some quando você fecha o Joannes.</p>${IASEE()}<label class="iac iafs"><input type="checkbox" data-iafs${iafOn()?' checked':''}><span>Mostrar o botão flutuante da IA em todas as telas</span></label>
  <button class="b2 full" data-act="iaoff">Desligar assistente e apagar a chave</button>`}
 function iaErr(st,ra){return st===401||st===403?'A Groq não aceitou a sua chave. Desligue o assistente e cole a chave de novo.':st===429?'O limite grátis foi atingido. '+(ra&&ra<3600?'Tente de novo em '+(ra<90?ra+' segundos.':Math.ceil(ra/60)+' minutos.'):'Tente de novo mais tarde ou amanhã.'):st===0?'Não consegui falar com a Groq. Confira a internet e tente de novo.':'A Groq está com problema agora (código '+st+'). Tente de novo daqui a pouco.'}
 async function iaAsk(q){q=String(q||'').trim();if(!q||IAB||!S.ia)return;const D=iaData(),my=++IAN,rev=x=>{Object.entries(D.map).sort((a,b)=>b[1].length-a[1].length).forEach(([c,n])=>{if(n.length>2)x=x.split(n).join(c)});return x};
@@ -1953,12 +1967,21 @@ async function iaAsk(q){q=String(q||'').trim();if(!q||IAB||!S.ia)return;const D=
    st=r.status;ra=+r.headers.get('retry-after')||0;if(r.ok){const j=await r.json();out=String(((((j||{}).choices||[])[0]||{}).message||{}).content||'').trim();if(out)break;st=500}else if(st===401||st===403)break}
   catch(e){st=0;break}finally{clearTimeout(tm)}}
  if(my!==IAN)return;IAB=0;IAM.push(out?{r:'a',t:iaBack(out,D.map)}:{r:'a',e:1,t:iaErr(st,ra)});iaShow()}
-function iaShow(){if(view!=='ia')return;render();const a=document.querySelectorAll('#s-ia .iam>*');const e=a[a.length-(IAB?2:1)];if(e)setTimeout(()=>{if(view!=='ia')return;e.scrollIntoView({block:'start',behavior:'auto'});window.scrollBy(0,-84)},30)}
+/* v7.74 — botão flutuante da IA: abre a mesma conversa por cima de qualquer tela. A posição e o liga/desliga ficam só neste aparelho */
+let IAO=false,IAU=false;const IAFK='joannes.iafab',iaf0=()=>{try{const r=JSON.parse(localStorage.getItem(IAFK));if(r&&(r.s==='l'||r.s==='r')&&Number.isFinite(r.f))return{s:r.s,f:Math.min(1,Math.max(0,r.f)),off:r.off?1:0}}catch(e){}return{s:'r',f:1,off:0}},iafSv=d=>{try{localStorage.setItem(IAFK,JSON.stringify(d))}catch(e){}},iafOn=()=>!iaf0().off;
+function iaDot(){const b=$('#iafab');b.classList.toggle('dot',IAU);b.setAttribute('aria-label',IAU?'Assistente IA: resposta nova':'Assistente IA')}
+function iaPaint(){if(IAO)$('#iapb').innerHTML=iaBody()}
+function iaInert(v){['main','nav','#cfab','#iafab'].forEach(q=>{const e=$(q);if(!e)return;e.inert=v;if(v)e.setAttribute('aria-hidden','true');else e.removeAttribute('aria-hidden')})}
+function iaFit(){const v=window.visualViewport,p=$('#iapan');if(!IAO||!v)return;const k=Math.max(0,innerHeight-v.height-v.offsetTop);p.style.bottom=k>60?k+'px':'';p.style.height=k>60?Math.round(v.height-10)+'px':''}
+function iaOpen(){if(IAO||!$('#lock').hidden)return;IAO=true;IAU=false;iaDot();$('#iapan').hidden=false;$('#iapbg').hidden=false;$('#iafab').setAttribute('aria-expanded','true');iaPaint();iaInert(true);iaFit();ovSync();const b=$('#iapb'),l=b.querySelectorAll('.iam>*');b.scrollTop=0;if(IAM.length&&l.length)iaScr(l[l.length-1]);$('#iapan').focus({preventScroll:true})}
+function iaClose(){if(!IAO)return;IAO=false;$('#iapan').hidden=true;$('#iapbg').hidden=true;$('#iapb').innerHTML='';$('#iafab').setAttribute('aria-expanded','false');iaInert(false);ovSync();if(view==='ia')render();if($('#lock').hidden)$('#iafab').focus({preventScroll:true})}
+function iaScr(e){const b=$('#iapb');b.scrollTop+=e.getBoundingClientRect().top-b.getBoundingClientRect().top-12}
+function iaShow(){if(IAO){iaPaint();const l=document.querySelectorAll('#iapb .iam>*'),e=l[l.length-(IAB?2:1)];if(e)iaScr(e);return}if(view!=='ia'){if(!IAB){IAU=true;iaDot()}return}render();const a=document.querySelectorAll('#s-ia .iam>*');const e=a[a.length-(IAB?2:1)];if(e)setTimeout(()=>{if(view!=='ia')return;e.scrollIntoView({block:'start',behavior:'auto'});window.scrollBy(0,-84)},30)}
 document.addEventListener('input',e=>{if(e.target&&e.target.form&&e.target.form.id==='iaform')IAD=e.target.value});
 document.addEventListener('submit',e=>{const f=e.target;if(!f||(f.id!=='iaf'&&f.id!=='iaform'))return;e.preventDefault();
  if(f.id==='iaform')return iaAsk(f.q.value);
- const k=f.k.value.trim(),er=$('#iae');if(!/^gsk_[\w-]{20,190}$/.test(k)){er.textContent='Essa chave não parece certa. Ela começa com gsk_ e é bem comprida.';return}if(!f.ok.checked){er.textContent='Marque a caixinha para continuar.';return}
- S.ia={k,at:todayStr()};IAM=[];commit('Assistente ligado ✓');window.scrollTo(0,0)});
+ const k=f.k.value.trim(),er=f.querySelector('.err');if(!/^gsk_[\w-]{20,190}$/.test(k)){er.textContent='Essa chave não parece certa. Ela começa com gsk_ e é bem comprida.';return}if(!f.ok.checked){er.textContent='Marque a caixinha para continuar.';return}
+ S.ia={k,at:todayStr()};IAM=[];commit('Assistente ligado ✓');if(IAO){iaPaint();$('#iapb').scrollTop=0}else window.scrollTo(0,0)});
 function vMais(){const un=unread(),I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,ch='<svg class="mch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
  R=(a,id,ic,t,sb,x)=>`<button type="button" class="mrow" data-act="${a}" data-id="${id}"><span class="mic">${ic}</span><span class="mtx"><b>${t}</b><small>${sb}</small></span>${x||''}${ch}</button>`,
  MS={pix:'Chaves para copiar na hora de pagar',perfil:'Nome e foto',aparencia:'Tema, cores e animações',contas:'Saldo e conferência',segbkp:'Senha, PIN e backups',sobre:'Versão e tutorial'},
@@ -2015,14 +2038,14 @@ function hback(){hlock();try{history.back()}catch(e){HLOCK=0}}
 function hgo(n,then){hlock();HPEND=then||null;try{history.go(n)}catch(e){HLOCK=0;HPEND=null;if(then)then()}}
 function paint(y){render();window.scrollTo(0,y||0);a11yView()}
 function applyScr(to,y){let v=VIEWS[to.v]?to.v:'home';CFGCAT=to.cat||null;RPT=to.rpt||null;ACCO=to.acc||null;CCO=to.cc||null;CCM=null;{const e=to.eb||null;if(e!==EBO){EBO=e;EBC=e?ebAt(e):0}}if(to.rct)RCT=to.rct;if(v==='cfg'&&!CFGCAT)v='mais';if(v==='home'&&view!=='home')G=null;view=v;paint(y)}
-function ovIsOpen(){const o=document.getElementById('ov');return !!o&&!o.hidden&&o.childElementCount>0}
+function ovIsOpen(){const o=document.getElementById('ov');return IAO||(!!o&&!o.hidden&&o.childElementCount>0)}
 function ovSync(){const op=ovIsOpen();
  if(op&&!OVH){OVH=1;hop(()=>{if(!ovIsOpen()){OVH=0;return}hsaveY();try{history.pushState(Object.assign({jn:1,ov:1,d:HD},snap()),'')}catch(e){}})}
  else if(!op&&OVH){OVH=0;hop(()=>{if(history.state&&history.state.ov){HOVC=1;hback()}})}}
 addEventListener('popstate',()=>{const lk=HLOCK,f=HPEND;if(lk){clearTimeout(HLT);HLOCK=0;HPEND=null}
  const st=history.state;
  if(st&&st.ov){if(!ovIsOpen()){HOVC=1;hback()}return}
- const oc=HOVC;HOVC=0;let uc=0;if(!lk&&ovIsOpen()){OVH=0;uc=1;closeOv()}
+ const oc=HOVC;HOVC=0;let uc=0;if(!lk&&ovIsOpen()){OVH=0;uc=1;if($('#ov').hidden)iaClose();else closeOv()}
  let to;if(st&&st.jn){HD=st.d||0;to=st}else{HD=0;to={v:'home'}}
  if(f){try{f()}catch(e){console.error(e)}hflush();return}
  if(oc||uc){hflush();return}   /* só fechou uma janela: a tela por baixo continua exatamente como estava */
@@ -2500,7 +2523,7 @@ Object.assign(ACT,{ebopen:id=>go('apr',{eb:id}),ebret:()=>{EBL=0;render()},
  ebcap:id=>{const b=ebGet(EBO),k=+id;if(!b||!(k>=0&&k<b.c.length))return;if(k>EBC&&ebRead(b.id)<k){S.eb=S.eb||{};S.eb[b.id]=k;save()}EBC=k;render();window.scrollTo(0,0)},
  ebend:()=>{const b=ebGet(EBO);if(!b)return;const nv=ebRead(b.id)<b.c.length;S.eb=S.eb||{};S.eb[b.id]=b.c.length;save();if(nv){toast('Livro concluído! 🎉',2500);render();const e=document.querySelector('.ebz');if(e)e.scrollIntoView({block:'center',behavior:'auto'})}else navBack()},
  iaq:id=>iaAsk((IAQ[+id]||[])[1]),iaretry:()=>{const u=IAM.map(m=>m.r).lastIndexOf('u');if(u<0||IAB)return;const q=IAM[u].t;IAM=IAM.slice(0,u);iaAsk(q)},
- iaoff:()=>ask('Desligar o assistente e apagar a chave deste aparelho? Seus dados financeiros não mudam.',()=>{delete S.ia;IAM=[];IAN++;IAB=0;commit('Assistente desligado')}),
+ iaoff:()=>ask('Desligar o assistente e apagar a chave deste aparelho? Seus dados financeiros não mudam.',()=>{delete S.ia;IAM=[];IAN++;IAB=0;commit('Assistente desligado');iaPaint()}),
  iacopy:async()=>{const D=iaData(),t='Você é um assistente financeiro. Responda em português simples, sem inventar números. Estes são os meus dados:\n\n'+D.t+'\n\nComo está a minha situação e qual deve ser o meu próximo passo?';try{await navigator.clipboard.writeText(t);toast('Resumo copiado ✓')}catch(e){toast('Não foi possível copiar neste navegador.',3000)}}});
 ACT.busgo=id=>{const [k,x]=String(id).split('|');
  if(k==='it'){const i=find(S.items,x);if(!i)return;RCT='';vm=i.fixed?ymOf(new Date()):(i.ym||vm);go(i.t==='inc'?'rec':'des')}
@@ -2605,7 +2628,7 @@ window.addEventListener('storage',async e=>{if(e.storageArea!==localStorage||STA
   if(B-T<FH+20)T=Math.max(a.t+8,B-FH-20);return{L,R,T,B}}
  window.__qtBounds=bounds;
  const yOf=(b,f)=>b.T+f*Math.max(0,b.B-b.T-FH);
- function place(){const b=bounds(),x=dk.s==='r'?b.R-FW:b.L,y=yOf(b,dk.f);fab.classList.toggle('r',dk.s==='r');fab.classList.toggle('l',dk.s==='l');fab.style.left=x+'px';fab.style.top=y+'px'}
+ function place(){const b=bounds(),x=dk.s==='r'?b.R-FW:b.L,y=yOf(b,dk.f);fab.classList.toggle('r',dk.s==='r');fab.classList.toggle('l',dk.s==='l');fab.style.left=x+'px';fab.style.top=y+'px';if(window.__iaPlace)__iaPlace()}
  /* arrastar: segue o dedo (vertical e horizontal); ao soltar volta suavemente para a borda mais próxima */
  let pid=null,sx=0,sy=0,ox=0,oy=0,mv=false;
  fab.addEventListener('pointerdown',e=>{if(e.button>0)return;pid=e.pointerId;try{fab.setPointerCapture(pid)}catch(x){}sx=e.clientX;sy=e.clientY;const r=fab.getBoundingClientRect();ox=r.left;oy=r.top;mv=false});
@@ -2683,11 +2706,28 @@ window.addEventListener('storage',async e=>{if(e.storageArea!==localStorage||STA
  /* atualiza janelas abertas quando o app redesenha (ex.: nota alterada pela Home) sem atrapalhar quem está digitando */
  window.__qtRefresh=()=>{if(!fab.classList.contains('drag'))place();if(!WIN.notes.hidden&&!QED&&!WIN.notes.contains(document.activeElement))nRender();if(!WIN.tasks.hidden&&!WIN.tasks.contains(document.activeElement))kRender()};
  /* trancar/sair: fecha tudo e limpa o conteúdo da tela (nada de outra conta fica visível) */
- const lk=$('#lock');new MutationObserver(()=>{if(!lk.hidden){closeMenu(true);if(!WIN.notes.hidden||QED){QED=null;QCF=false;clearTimeout(QT)}['notes','tasks'].forEach(n=>{WIN[n].hidden=true;WIN[n].classList.remove('min')});$('#nbd').innerHTML='';$('#kbd').innerHTML='';if(!WIN.calc.hidden)window.__calcToggle(false)}else place()}).observe(lk,{attributes:true,attributeFilter:['hidden']});
+ const lk=$('#lock');new MutationObserver(()=>{if(!lk.hidden){closeMenu(true);if(!WIN.notes.hidden||QED){QED=null;QCF=false;clearTimeout(QT)}['notes','tasks'].forEach(n=>{WIN[n].hidden=true;WIN[n].classList.remove('min')});iaClose();$('#nbd').innerHTML='';$('#kbd').innerHTML='';if(!WIN.calc.hidden)window.__calcToggle(false)}else place()}).observe(lk,{attributes:true,attributeFilter:['hidden']});
  place();requestAnimationFrame(()=>place());try{const nv=document.querySelector('nav');if(nv&&window.ResizeObserver)new ResizeObserver(()=>{if(!fab.classList.contains('drag'))place()}).observe(nv)}catch(e){}addEventListener('load',()=>place());
  window.__qtNR=()=>{if(!WIN.notes.hidden)nRender()};
  window.__qt={open:openW,close:closeW,menu:()=>menuOpen,dock:()=>({...dk})};
 })();
+(function(){/* v7.74 — botão flutuante da IA: arrastar, encostar na borda e nunca cobrir o botão de ferramentas nem o menu */
+ const b=$('#iafab'),W=52,M=10;let d=iaf0(),pid=null,sx,sy,ox,oy,mv=false;
+ function place(){if(b.classList.contains('drag'))return;b.hidden=!!d.off;const a=window.__qtBounds(),H=Math.max(0,a.B-a.T-W),f=$('#cfab'),ft=parseFloat(f.style.top)||0,fh=56;let y=a.T+d.f*H;
+  if(f.classList.contains(d.s)&&y<ft+fh+M&&y+W+M>ft){const up=ft-W-M,dn=ft+fh+M;y=up>=a.T&&(y+W/2<=ft+fh/2||dn+W>a.B)?up:dn+W<=a.B?dn:Math.max(a.T,up)}
+  b.style.left=(d.s==='r'?a.R-W-M:a.L+M)+'px';b.style.top=y+'px'}
+ window.__iaPlace=place;
+ b.addEventListener('pointerdown',e=>{if(e.button>0)return;pid=e.pointerId;try{b.setPointerCapture(pid)}catch(x){}const r=b.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;mv=false});
+ b.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const x=e.clientX-sx,y=e.clientY-sy;if(!mv&&Math.hypot(x,y)<7)return;mv=true;b.classList.add('drag');const a=window.__qtBounds();b.style.left=Math.min(Math.max(0,ox+x),innerWidth-W)+'px';b.style.top=Math.min(Math.max(a.T,oy+y),Math.max(a.T,a.B-W))+'px'});
+ const end=e=>{if(e.pointerId!==pid)return;pid=null;if(!mv)return;const r=b.getBoundingClientRect(),a=window.__qtBounds();d.s=r.left+W/2<innerWidth/2?'l':'r';d.f=Math.min(1,Math.max(0,(r.top-a.T)/Math.max(1,a.B-a.T-W)));iafSv(d);b.classList.remove('drag');place();setTimeout(()=>{mv=false},0)};
+ b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+ b.addEventListener('click',e=>{if(mv){e.preventDefault();return}iaOpen()});
+ b.addEventListener('keydown',e=>{const k=e.key;if(!/^Arrow/.test(k))return;e.preventDefault();if(k==='ArrowLeft')d.s='l';else if(k==='ArrowRight')d.s='r';else d.f=Math.min(1,Math.max(0,d.f+(k==='ArrowDown'?.06:-.06)));iafSv(d);place()});
+ $('#iapx').addEventListener('click',iaClose);$('#iapbg').addEventListener('click',iaClose);
+ $('#iapan').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();iaClose()}});
+ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-iafs]'))return;d.off=t.checked?0:1;iafSv(d);place();toast(t.checked?'Botão da IA visível':'Botão da IA escondido. Ele volta em Mais → Assistente IA.',3000)});
+ if(window.visualViewport){visualViewport.addEventListener('resize',iaFit);visualViewport.addEventListener('scroll',iaFit)}
+ place()})();
 /* ===== v7.7: aviso de backup (30 dias), notas fixadas, busca única e resumo do mês ===== */
 const PINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M12 14v7"/></svg>';
 const nsort=(a,b)=>(b.p?1:0)-(a.p?1:0)||b.u-a.u;
@@ -3091,7 +3131,7 @@ function relNew(){return relResumo()+relComp()}
 Object.assign(ACT,{rptgo:id=>{RELY=window.scrollY||0;RPT=id;go('rpt')},rpp:()=>{rpm=shift(rpm,-1);render()},rpn:()=>{rpm=shift(rpm,1);render()}});
 document.addEventListener('change',e=>{const t=e.target;if(t&&(t.id==='rcA'||t.id==='rcB')){if(t.id==='rcA')rcA=t.value;else rcB=t.value;render()}});
 /* ===== ACESSIBILIDADE: foco e teclado das janelas, anúncio de tela para leitores de tela, atalhos de teclado ===== */
-const A11Y_VT={home:'Início',rec:'Receitas',des:'Despesas',div:'Dívidas',cx:'Objetivos',mais:'Mais',fin:'Finanças',xf:'Transferências',rel:'Relatórios',cfg:'Ajustes',ntf:'Avisos',conq:'Conquistas',bus:'Buscar',nt:'Anotações',cc:'Cartões',acc:'Minhas contas'},A11Y_BG=['main','nav','#cfab'],A11Y_FOC='button:not([disabled]),[href],input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
+const A11Y_VT={home:'Início',rec:'Receitas',des:'Despesas',div:'Dívidas',cx:'Objetivos',mais:'Mais',fin:'Finanças',xf:'Transferências',rel:'Relatórios',cfg:'Ajustes',ntf:'Avisos',conq:'Conquistas',bus:'Buscar',nt:'Anotações',cc:'Cartões',acc:'Minhas contas'},A11Y_BG=['main','nav','#cfab','#iafab','#iapan'],A11Y_FOC='button:not([disabled]),[href],input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
 let OVF=null,OVOP=false;
 function a11yHeading(){const h=document.querySelector('#'+VIEWS[view][3]+' h1,#'+VIEWS[view][3]+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});return true}return false}
 function a11yFocusKey(){const a=document.activeElement,sec=$('#'+VIEWS[view][3]);if(!a||a===document.body||!sec||!sec.contains(a)||a.matches('input:not([type=checkbox]):not([type=radio]),textarea'))return null;return{id:a.id||'',act:(a.dataset&&a.dataset.act)||'',did:(a.dataset&&a.dataset.id)||''}}
@@ -3102,7 +3142,7 @@ function ovOpen(){const o=$('#ov'),sh=o.querySelector('.sheet')||o;
  o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');const h=sh.querySelector('h3,h2');
  if(h){h.id='ovt';o.setAttribute('aria-labelledby','ovt');o.removeAttribute('aria-label')}else{o.removeAttribute('aria-labelledby');o.setAttribute('aria-label','Janela')}
  sh.tabIndex=-1;if(!o.contains(document.activeElement))sh.focus({preventScroll:true})}
-function ovClose(){if(!OVOP)return;OVOP=false;A11Y_BG.forEach(s=>{const e=$(s);if(e){e.inert=false;e.removeAttribute('aria-hidden')}});const f=OVF;OVF=null;
+function ovClose(){if(!OVOP)return;OVOP=false;A11Y_BG.forEach(s=>{const e=$(s);if(e){e.inert=false;e.removeAttribute('aria-hidden')}});if(IAO)iaInert(true);const f=OVF;OVF=null;
  setTimeout(()=>{if(OVOP||!$('#lock').hidden||document.getElementById('tour'))return;if(f&&document.contains(f)&&!f.closest('[hidden]')&&!f.disabled&&!f.inert){f.focus({preventScroll:true});return}if(!a11yHeading()){const b=$('#nav button.on');if(b)b.focus({preventScroll:true})}},0)}
 new MutationObserver(()=>{const o=$('#ov');if(!o.hidden&&o.firstElementChild)ovOpen();else ovClose()}).observe($('#ov'),{attributes:true,attributeFilter:['hidden'],childList:true});
 /* calculadora flutuante: foco entra ao abrir e volta ao botão ao fechar */
