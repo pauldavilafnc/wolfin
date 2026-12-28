@@ -7,7 +7,7 @@ try{var POSTER='data:image/gif;base64,R0lGODlhAQABAIAAAAMLIgAAACH5BAAAAAAALAAAAA
  var pst=function(v){if(v&&v.tagName==='VIDEO'&&!v.getAttribute('poster'))v.setAttribute('poster',POSTER)};
  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){pst(n);if(n.querySelectorAll)n.querySelectorAll('video').forEach(pst)}})})}).observe(document,{childList:true,subtree:true});
  var cv=document.createElement.bind(document);document.createElement=function(t){var e=cv.apply(document,arguments);if(String(t).toLowerCase()==='video')pst(e);return e}}catch(e){}
-function nativo(C){
+function nativo(C){window.__OCR_RAW=1; /* v7.76: no APK o modelo do leitor de imagens vai sem .gz */
 var FS,SH,BR;function pl(n){return (C.Plugins&&C.Plugins[n])||(C.registerPlugin&&C.registerPlugin(n))} /* v7.73: no app real só existe Plugins; registerPlugin é do pacote JS, que não usamos */
 FS=pl('Filesystem');SH=pl('Share');BR=pl('Browser');if(!FS||!SH||!BR)return;
 function nome(n){return String(n||'wolfin').replace(/[^\w.\- ]+/g,'_').slice(0,80)||'wolfin'}

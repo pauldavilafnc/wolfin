@@ -1,4 +1,4 @@
-/* Wolfin — leitor de comprovantes em PDF (v7.49).
+/* Joannes — leitor de comprovantes em PDF (v7.49).
    Carregado só quando o usuário toca em "Ler comprovante". Roda 100% no aparelho: nada é enviado para a internet
    e o arquivo não é guardado. Sem bibliotecas: usa o DecompressionStream do próprio navegador.
    Lê PDFs com texto (comprovantes de Pix e dos apps de banco). PDFs que são só imagem escaneada não têm texto para ler. */
@@ -253,7 +253,7 @@ async function lerImagem(file,opt){
   const cv=await prepImg(file);if(!cv)return {ok:false,erro:'img-invalida'};
   let wk=null;
   const job=(async()=>{
-    wk=await window.Tesseract.createWorker('por',1,{workerPath:OCR_DIR+'worker.min.js',corePath:OCR_DIR,langPath:OCR_DIR,gzip:true,workerBlobURL:false,cacheMethod:'none',logger:m=>{if(prog&&m&&typeof m.progress==='number'&&m.status==='recognizing text')prog(Math.round(m.progress*100))}});
+    wk=await window.Tesseract.createWorker('por',1,{workerPath:OCR_DIR+'worker.min.js',corePath:OCR_DIR,langPath:OCR_DIR,gzip:!window.__OCR_RAW,workerBlobURL:false,cacheMethod:'none',logger:m=>{if(prog&&m&&typeof m.progress==='number'&&m.status==='recognizing text')prog(Math.round(m.progress*100))}});
     const r=await wk.recognize(cv);return r&&r.data&&r.data.text||''})();
   try{
     const text=await Promise.race([job,new Promise(r=>setTimeout(()=>r(null),90000))]);

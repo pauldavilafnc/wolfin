@@ -16,6 +16,11 @@ def fazer_www():
         if n in ign or n.startswith('.'):continue
         p=os.path.join(RAIZ,n)
         if os.path.isfile(p):shutil.copy(p,www)
+    # leitor de imagens (OCR): só o que o app usa. O modelo vai sem .gz porque o empacotador do Android mexe em arquivos .gz
+    import gzip
+    od=os.path.join(www,'ocr');os.makedirs(od)
+    for n in('tesseract.min.js','worker.min.js','tesseract-core-simd-lstm.wasm.js','tesseract-core-lstm.wasm.js'):shutil.copy(os.path.join(RAIZ,'ocr',n),od)
+    with gzip.open(os.path.join(RAIZ,'ocr','por.traineddata.gz')) as e,open(os.path.join(od,'por.traineddata'),'wb') as s_:shutil.copyfileobj(e,s_)
     ix=os.path.join(www,'index.html');h=open(ix,encoding='utf-8').read()
     h=sub1(h,'<head>','<head><script src="wolfin-nativo.js"></script>','<head> do index.html')
     open(ix,'w',encoding='utf-8').write(h);print('www pronto:',len(os.listdir(www)),'arquivos')
