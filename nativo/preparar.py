@@ -33,7 +33,8 @@ def android(vc,vn):
     base=os.environ.get('JOANNES_UPD_BASE') or 'https://github.com/pauldavilafnc/wolfin/releases'  # a variável só é usada no teste do emulador
     pj=os.path.join(A,'app','src','main','java','app','wolfin','controle');ma=os.path.join(pj,'MainActivity.java')
     j=open(os.path.join(NAT,'Atualizador.java'),encoding='utf-8').read();open(os.path.join(pj,'Atualizador.java'),'w',encoding='utf-8').write(sub1(j,'@@BASE@@',base,'@@BASE@@ no Atualizador.java'))
-    k=open(ma).read();k=sub1(k,'extends BridgeActivity {}','extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle b) {\n        registerPlugin(Atualizador.class);\n        super.onCreate(b);\n    }\n}','MainActivity');open(ma,'w').write(k)
+    shutil.copy(os.path.join(NAT,'Copia.java'),os.path.join(pj,'Copia.java'))  # backup automático
+    k=open(ma).read();k=sub1(k,'extends BridgeActivity {}','extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle b) {\n        registerPlugin(Atualizador.class);\n        registerPlugin(Copia.class);\n        super.onCreate(b);\n    }\n}','MainActivity');open(ma,'w').write(k)
     if 'REQUEST_INSTALL_PACKAGES' not in m:m=sub1(m,'<application','<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application','<application no manifest')
     if base.startswith('http://'):m=sub1(m,'<application','<application android:usesCleartextTraffic="true"','<application (teste)')
     open(mf,'w').write(m)

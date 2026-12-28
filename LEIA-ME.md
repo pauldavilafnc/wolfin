@@ -1,3 +1,15 @@
+# v7.75 · Backup automático e um botão flutuante só (28/12/2026)
+
+Ponto de restauração: `index_v7.74.html` e `sw_v7.74.js`.
+
+O botão separado da IA saiu. O botão de Ferramentas rápidas reúne Assistente IA, Calculadora, Notas e Lista de tarefas, com a estrela no ícone. A janela da conversa é a mesma da v7.74, e a bolinha de resposta nova aparece neste botão. Mais → Aparência → Botão flutuante mostra ou oculta (`joannes.fab`, só no aparelho). `sw.js` cache v41.
+
+**Backup automático (só no APK):** Mais → Segurança e backups. Todo dia, toda semana ou todo mês, ao abrir o app, salva em Downloads/Joannes (guarda as 8 mais recentes; não apaga ao desinstalar) e, se a pessoa escolher uma vez, atualiza um arquivo no Google Drive ou em outro lugar. Senha opcional. Nada é salvo se o app estiver vazio, para não trocar uma cópia boa por uma vazia. Parte nativa: `nativo/Copia.java`. Configuração em `S.bka`, fora dos backups.
+
+**Correção:** o backup criptografado incluía a chave da IA (`S.ia`); não inclui mais.
+
+---
+
 # v7.74 · Botão flutuante da IA (28/12/2026)
 
 Ponto de restauração: `index_v7.73.html` e `sw_v7.73.js`.
