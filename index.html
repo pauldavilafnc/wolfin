@@ -952,6 +952,8 @@ body.semcalc #cfab,body.semcalc #fabhint,body.semfab #cfab,body.semfab #fabhint{
 #iapb{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}#iapb .iaf{bottom:0}
 @media(min-width:700px){#iapan{left:auto;right:24px;bottom:24px;width:420px;height:min(76vh,680px);border-bottom:1px solid var(--edge);border-radius:26px}}
 @media(prefers-reduced-motion:reduce){#iapan{animation:none}}
+/* v7.75 — backup automático */
+.cpl{display:flex;flex-direction:column;gap:12px;margin:0 0 12px}.cpl>div{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:14px;border:1px solid var(--line);border-radius:18px}.cpl span{font-size:14px;line-height:1.4;color:var(--gray)}.cpl span b{color:var(--navy)}.cpl button{margin-top:6px;min-height:46px}.cpl .cpn,.cpn{color:var(--amber)!important}#f label[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -994,7 +996,7 @@ v.src="joannes-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Joannes atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.75 · IA no botão de ferramentas · 28/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
+const KEY='wallstreet.v1',BUILD='7.75 · Backup automático e botão único · 28/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -1086,6 +1088,7 @@ function migrate(o){ // v2: saldo inicial, notificações, conquistas; parcelas 
  if(o.opening===undefined)o.opening=null;if(!Array.isArray(o.recon))o.recon=[];o.recon=o.recon.filter(r=>r&&Number.isInteger(r.c)&&Number.isInteger(r.adj)&&/^\d{4}-\d{2}-\d{2}$/.test(r.d||''));if(!o.ntf||typeof o.ntf!=='object'||!o.ntf.read)o.ntf={read:{}};if(!o.ntf.since){const d=new Date();o.ntf.since=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}o.v=2;wcEnsure(o);
  o.items.forEach(i=>{if(i.fim!==undefined&&!(typeof i.fim==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(i.fim)&&i.fixed&&i.fim>=(i.from||'')))delete i.fim;if(i.skip!==undefined){const k=Array.isArray(i.skip)?[...new Set(i.skip.filter(m=>typeof m==='string'&&/^\d{4}-\d{2}$/.test(m)))].slice(0,240):[];if(k.length)i.skip=k;else delete i.skip}});
  if(o.eb!==undefined){const e={};if(o.eb&&typeof o.eb==='object'&&!Array.isArray(o.eb))Object.keys(o.eb).slice(0,60).forEach(k=>{if(/^[a-z0-9]{2,12}$/.test(k)&&Number.isInteger(o.eb[k])&&o.eb[k]>0&&o.eb[k]<100)e[k]=o.eb[k]});o.eb=e}
+ if(o.bka!==undefined){const a=o.bka;o.bka=a&&typeof a==='object'&&[1,7,30].includes(a.f)?{f:a.f,pw:typeof a.pw==='string'?a.pw.slice(0,200):'',at:/^\d{4}-\d\d-\d\d$/.test(a.at||'')?a.at:'',fat:/^\d{4}-\d\d-\d\d$/.test(a.fat||'')?a.fat:'',err:a.err?1:0,ferr:a.ferr?1:0}:undefined;if(!o.bka)delete o.bka}
  if(o.ia!==undefined&&!(o.ia&&typeof o.ia==='object'&&typeof o.ia.k==='string'&&/^[\w.-]{20,200}$/.test(o.ia.k)))delete o.ia;
  delete o.games;ensurePix(o);ensureOrg(o);ensureCards(o);if(o.pref&&typeof o.pref==='object'&&typeof fixPref==='function')fixPref(o);o.boxes.forEach(b=>{if(!['cofre','moto','carro','casa','viagem','celular','computador','estudos','presente','emergencia','saude','bike'].includes(b.ic))b.ic='cofre'});
  const orphan=o.parc.filter(p=>!p.iid||!o.inst.some(x=>x.id===p.iid));
@@ -1529,7 +1532,7 @@ function cfgBody(id){const p=S.pref;
  if(id==='contas')return saldosCard();
  if(id==='pix')return pxPage();
  if(id==='segbkp')return `${secCard().replace('<div class="card">','<div class="card" id="cs-sec">')}
- <div class="card" id="cs-bkp"><h3>Backup</h3><div class="acts"><button class="b1" data-act="exp" style="flex:1">Exportar backup</button><button class="b2" data-act="imp" style="flex:1">Importar backup</button></div>${hasCrypto?'<button class="b2 full" style="margin-top:8px" data-act="expenc">Exportar backup criptografado</button>':''}${ntg('bk','<p class="lbl">Os dados ficam só neste navegador. Exporte um backup de vez em quando. O backup comum é um arquivo aberto; o <b>criptografado</b> só abre com a senha que você escolher (não é a senha de login — guarde-a: sem ela ninguém recupera o arquivo).</p>')}${bkpLine()}<button type="button" class="b2 bkth" data-act="bkt">Como fazer backup?</button></div>`;
+ ${cpCard()}<div class="card" id="cs-bkp"><h3>Backup manual</h3><div class="acts"><button class="b1" data-act="exp" style="flex:1">Exportar backup</button><button class="b2" data-act="imp" style="flex:1">Importar backup</button></div>${hasCrypto?'<button class="b2 full" style="margin-top:8px" data-act="expenc">Exportar backup criptografado</button>':''}${ntg('bk','<p class="lbl">Os dados ficam só neste navegador. Exporte um backup de vez em quando. O backup comum é um arquivo aberto; o <b>criptografado</b> só abre com a senha que você escolher (não é a senha de login — guarde-a: sem ela ninguém recupera o arquivo).</p>')}${bkpLine()}<button type="button" class="b2 bkth" data-act="bkt">Como fazer backup?</button></div>`;
  
  if(id==='conquistas')return conqCard();
  if(id==='sobre')return `<div class="card abt">
@@ -2715,11 +2718,45 @@ window.addEventListener('storage',async e=>{if(e.storageArea!==localStorage||STA
  ACT.fabs=v=>{try{if(v==='1')localStorage.removeItem(FABK);else localStorage.setItem(FABK,'0')}catch(e){}fabVis();render();toast(fabOn()?'Botão flutuante visível':'Botão flutuante oculto')};
  if(window.visualViewport){visualViewport.addEventListener('resize',iaFit);visualViewport.addEventListener('scroll',iaFit)}
  fabVis()})();
+/* ===== v7.75 — BACKUP AUTOMÁTICO (só no APK; parte nativa em nativo/Copia.java). S.bka={f:dias,pw:senha opcional,at,fat,err,ferr}; nunca entra no backup.
+   Roda quando o app está aberto e desbloqueado: os dados só mudam com o app aberto, então nada se perde entre uma abertura e outra além do intervalo escolhido. ===== */
+let CPE=null,CPB=false,CPT=0;const CPF=[[1,'Todo dia'],[7,'Toda semana'],[30,'Todo mês']],cpP=()=>{const C=window.Capacitor;return NATV()&&C.Plugins&&C.Plugins.Copia||null};
+const cpVazio=()=>!(S.items.length||S.debts.length||S.boxes.length||(S.acc||[]).length||(S.cards||[]).length||(S.parc||[]).length||(S.rcv||[]).length||(S.pix||[]).length||(S.org&&S.org.notes||[]).length);
+async function cpLoad(){const P=cpP();if(!P)return;try{CPE=await P.estado()}catch(e){CPE=null}if(view==='cfg'&&CFGCAT==='segbkp')render()}
+async function cpText(){const D=S.bka&&S.bka.pw,t=await bkpExportText();if(!D)return t;const {ia,bka,...X}=S,salt=rnd(16),it=600000,sl=await seal(await kdf(np(D),salt,it),enc.encode(JSON.stringify(X)));return JSON.stringify({app:'wallstreet-backup',enc:true,v:1,at:todayStr(),it,s:b64(salt),iv:sl.iv,ct:sl.ct},null,1)}
+async function cpRun(manual){const P=cpP(),a=S&&S.bka;if(!P||!a||CPB||!$('#lock').hidden||(SECMODE&&!DEK)||FIRST)return;if(cpVazio()){if(manual)toast('Ainda não há nada para salvar.');return}
+ const td=todayStr(),due=x=>manual||!x||dd(td,x)>=a.f||x>td;if(!manual&&!due(a.at)&&!due(a.fat)&&!a.err&&!a.ferr)return;if(!manual&&CPT&&Date.now()-CPT<9e5&&(a.err||a.ferr))return;CPB=true;try{if(manual||!CPE)CPE=await P.estado();const dl=due(a.at)||a.err,df=CPE.fora&&(due(a.fat)||a.ferr);if(!dl&&!df)return;CPT=Date.now();const t=await cpText(),n=new Date(),z=x=>String(x).padStart(2,'0');if(S.bka!==a)return;
+  if(dl&&CPE.pasta)try{await P.salvar({nome:td+'-'+z(n.getHours())+z(n.getMinutes())+z(n.getSeconds()),texto:t,manter:8});a.at=td;a.err=0}catch(e){a.err=1}
+  if(df)try{await P.gravarFora({texto:t});a.fat=td;a.ferr=0}catch(e){a.ferr=1}
+  if((dl&&CPE.pasta&&!a.err)||(df&&!a.ferr))flagBkp();save();if(manual)toast(a.err||a.ferr?'Uma das cópias falhou. Veja em Segurança e backups.':'Cópia salva ✓',3000);if(view==='home'||view==='cfg')if($('#ov').hidden&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))render()}
+ catch(e){if(manual)toast('Não foi possível salvar a cópia agora.',3000)}finally{CPB=false}}
+function cpCard(){const top='<div class="card" id="cs-auto"><h3>Backup automático</h3>';if(!NATV())return top+'<p class="lbl" style="margin:0">Disponível no app para Android: ele salva uma cópia sozinho no celular e, se você quiser, no Google Drive. O navegador não permite isso.</p></div>';
+ if(!CPE){if(cpP())setTimeout(cpLoad,0);return top+'<p class="lbl" style="margin:0">Carregando…</p></div>'}
+ const a=S.bka,q=(x,er,n)=>er?`<b class="cpn">Falhou. O app tenta de novo ao abrir.</b>`:x?`Última cópia: <b>${x===todayStr()?'hoje':dmy(x)}</b>`:n;
+ if(!a)return top+'<p class="lbl" style="margin:0 0 10px">O app salva uma cópia sozinho, sem você precisar lembrar.</p><button class="b1 full" data-act="cpon">Ligar backup automático</button></div>';
+ return top+`<div class="cpl"><div><b>No celular</b><span>${CPE.pasta?'Pasta Downloads → Joannes. Fica mesmo se o app for apagado.':'Precisa do Android 10 ou mais novo.'}</span>${CPE.pasta?`<span>${q(a.at,a.err,'Ainda sem cópia.')}</span>`:''}</div>
+ <div><b>Fora do celular</b>${CPE.fora?`<span>${esc(CPE.nome||'Arquivo escolhido')} · ${esc(CPE.lugar)}</span>${CPE.local?'<span class="cpn">Este arquivo está no próprio celular. Se ele quebrar, a cópia se perde.</span>':''}<span>${q(a.fat,a.ferr,'Ainda sem cópia.')}</span><button class="b2" data-act="cpfora">Trocar lugar</button><button class="b2" data-act="cpsem">Parar esta cópia</button>`:'<span>Protege se o celular quebrar, for perdido ou roubado. Escolha o Google Drive uma vez e o app atualiza o arquivo sozinho.</span><button class="b1" data-act="cpfora">Salvar também no Drive</button>'}</div></div>
+ <p class="lbl" style="margin:0 0 10px">${(CPF.find(x=>x[0]===a.f)||[])[1]} · ${a.pw?'arquivos com senha':'arquivos sem senha'}. A cópia é feita ao abrir o app.</p>
+ <div class="acts"><button class="b2" style="flex:1" data-act="cpnow">Salvar agora</button><button class="b2" style="flex:1" data-act="cpon">Ajustar</button></div><button class="b2 full neg" style="margin-top:8px" data-act="cpoff">Desligar</button></div>`}
+function cpForm(){const a=S.bka;form('Backup automático',[{k:'f',l:'Salvar uma cópia',t:'sel',v:a?a.f:7,o:CPF},{k:'s',l:'Proteger o arquivo com senha?',t:'sel',v:a&&a.pw?'k':SECMODE?'1':'0',o:[...(a&&a.pw?[['k','Sim, manter a senha atual']]:[]),['1',a&&a.pw?'Sim, criar outra senha':'Sim (mais seguro)'],['0','Não (abre sem senha)']]},{k:'p',l:'Senha do arquivo (mínimo 10 caracteres)',t:'pw',ac:'new-password'},{k:'c',l:'Repita a senha do arquivo',t:'pw',ac:'new-password'}],v=>{let pw='';
+  if(v.s==='k')pw=a.pw;else if(v.s==='1'){if(np(v.p).length<10)return'A senha precisa ter pelo menos 10 caracteres.';if(pwFraca(v.p))return pwFraca(v.p);if(v.p!==v.c)return'As senhas não conferem.';pw=v.p}
+  S.bka={f:+v.f,pw,at:'',fat:'',err:0,ferr:0};save();setTimeout(()=>{render();cpRun(true)},80)});
+ const f=$('#f'),e=()=>{const on=f.s.value==='1';['p','c'].forEach(k=>{f[k].closest('label').hidden=!on})};f.s.addEventListener('change',e);e();
+ f.querySelector('.err').insertAdjacentHTML('beforebegin','<p class="lbl" style="margin:0 0 10px">Com senha: guarde-a bem, porque sem ela ninguém abre a cópia. Sem senha: qualquer pessoa ou app com acesso aos seus arquivos consegue ler.</p>')}
+Object.assign(ACT,{cpon:()=>cpForm(),cpnow:()=>cpRun(true),
+ cpoff:()=>ask('Desligar o backup automático? As cópias já salvas continuam onde estão.',()=>{delete S.bka;commit('Backup automático desligado')}),
+ cpsem:()=>ask('Parar de atualizar este arquivo? Ele não será apagado.',async()=>{try{CPE=await cpP().soltar()}catch(e){}if(S.bka){S.bka.fat='';S.bka.ferr=0}commit('Cópia fora do celular desligada')}),
+ cpfora:()=>{$('#ov').innerHTML='<div class="sheet"><h3>Escolher o Google Drive</h3><ol class="iap"><li>Na tela que abrir, toque no menu <b>☰</b>, no canto de cima.</li><li>Escolha o <b>Drive</b> e a sua conta.</li><li>Toque em <b>Salvar</b>.</li></ol><p class="lbl" style="margin:0 0 12px">Só na primeira vez. O app só enxerga este arquivo, nada mais do seu Drive.</p><div class="btns"><button class="b2" data-act="close">Cancelar</button><button class="b1" data-act="cpesc">Continuar</button></div></div>';$('#ov').hidden=false},
+ cpesc:async()=>{closeOv();try{CPE=await cpP().escolher();if(S.bka){S.bka.fat='';S.bka.ferr=0;save()}render();cpRun(true)}catch(e){const m=String(e&&e.message||'');if(!/CANCELADO/.test(m))toast(/SEMPERMISSAO/.test(m)?'Esse lugar não permite atualizar o arquivo depois. Escolha outro.':'Não foi possível abrir os arquivos.',4500)}},
+ cpir:()=>{cfgTo('segbkp','cs-auto')}});
+if(NATV()){setInterval(()=>{if(!document.hidden)cpRun()},20000);setTimeout(()=>cpRun(),4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>cpRun(),1500)})}
 /* ===== v7.7: aviso de backup (30 dias), notas fixadas, busca única e resumo do mês ===== */
 const PINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M12 14v7"/></svg>';
 const nsort=(a,b)=>(b.p?1:0)-(a.p?1:0)||b.u-a.u;
 /* 1) aviso discreto na Home: 30+ dias sem backup (respeita o lembrete desligado; "Depois" adia por 7 dias) */
-function bkpBanner(){try{if(!S||!S.pref||!(S.pref.br>0))return'';const td=todayStr(),f=S.flags||{},at=f.bkpAt;let txt;
+function bkpBanner(){try{if(!S||!S.pref)return'';const td=todayStr(),f=S.flags||{},at=f.bkpAt;let txt;
+ if(NATV()&&S.bka&&(S.bka.err||S.bka.ferr))return `<div class="bkb" role="region" aria-label="Backup automático"><p><b>O backup automático falhou.</b> O app tenta de novo ao abrir.</p><div class="bkr"><button type="button" class="b1" data-act="cpir">Ver</button></div></div>`;
+ if(!(S.pref.br>0))return'';if(NATV()&&!S.bka&&!cpVazio()&&!(f.bkpSnz&&dd(td,f.bkpSnz)<7))return `<div class="bkb" role="region" aria-label="Backup automático"><p><b>Ligue o backup automático.</b> O app salva uma cópia sozinho, para você não perder nada.</p><div class="bkr"><button type="button" class="b1" data-act="cpon">Ligar</button><button type="button" class="b2" data-act="bkpsnz">Depois</button></div></div>`;
  if(at){const d=dd(td,at);if(d<30)return'';txt=`Faz ${d} dias desde o último backup (${dmy(at)}).`}
  else if(f.bkp){txt='Faz tempo desde o último backup.'}
  else{const d=dd(td,(S.ntf&&S.ntf.since)||td);if(d<30)return'';txt=`Você ainda não exportou nenhum backup (o app tem ${d} dias de uso).`}
@@ -3265,7 +3302,7 @@ async function saveText(fn,txt){try{const dl=window.claude&&await window.claude.
  const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return true}catch(e){if(e&&e.code==='declined')return false;throw e}}
 function expEncForm(){form('Exportar backup criptografado',[{k:'p',l:'Senha do backup (mínimo 10 caracteres)',t:'pw',ac:'new-password'},{k:'c',l:'Repita a senha do backup',t:'pw',ac:'new-password'}],async v=>{
  if(secBusy)return'Aguarde…';if(np(v.p).length<10)return'A senha precisa ter pelo menos 10 caracteres.';if(pwFraca(v.p))return pwFraca(v.p);if(v.p!==v.c)return'As senhas não conferem.';
- secBusy=true;try{const salt=rnd(16),it=600000,sl=await seal(await kdf(np(v.p),salt,it),enc.encode(JSON.stringify(S)));
+ secBusy=true;try{const salt=rnd(16),it=600000,sl=await seal(await kdf(np(v.p),salt,it),enc.encode(JSON.stringify(S,(k,v)=>k==='ia'||k==='bka'?undefined:v)));
   const out=JSON.stringify({app:'wallstreet-backup',enc:true,v:1,at:todayStr(),it,s:b64(salt),iv:sl.iv,ct:sl.ct},null,1);
   if(await saveText('joannes-backup-criptografado-'+todayStr()+'.json',out))setTimeout(()=>{toast('Backup criptografado exportado');flagBkp()},60)}catch(e){return'Não foi possível exportar.'}finally{secBusy=false}})}
 /* ===== BACKUP: validação completa, confirmação com resumo, proteção contra duplicadas e importação atômica ===== */
@@ -3275,7 +3312,7 @@ async function bkpHash(str,alg){if(alg==='sha256'){const h=new Uint8Array(await 
  let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return 'fnv:'+(h>>>0).toString(16)+'-'+str.length}
 const bkAlg=()=>(typeof crypto!=='undefined'&&crypto.subtle)?'sha256':'fnv';
 const bkpSig=o=>bkpHash(JSON.stringify([o.owner,o.opening||null,o.recon||[],o.limits||{},o.items,o.inst,o.parc,o.debts,o.boxes,o.cards||[],o.acc||[],o.xf||[],o.pix||[],o.rcv||[],o.org||null,o.pref?[o.pref.theme,o.pref.pal,o.pref.mc,JSON.stringify(o.pref.av||null)]:null]),bkAlg());
-async function bkpExportText(){const {ia,...D}=S;/* a chave da IA nunca vai para o backup */let sum='';try{sum=await bkpHash(JSON.stringify(D),bkAlg())}catch(e){}return JSON.stringify({...D,__backup:{app:'wallstreet-backup',fmt:2,build:BUILD,at:new Date().toISOString(),sum}},null,1)}
+async function bkpExportText(){const {ia,bka,...D}=S;/* a chave da IA e a configuração do backup automático (com a senha dele) nunca vão para o backup */let sum='';try{sum=await bkpHash(JSON.stringify(D),bkAlg())}catch(e){}return JSON.stringify({...D,__backup:{app:'wallstreet-backup',fmt:2,build:BUILD,at:new Date().toISOString(),sum}},null,1)}
 function bkpScan(x,d){if(d>14)return'aninhamento excessivo';if(x&&typeof x==='object')for(const k of Object.keys(x)){if(k==='__proto__'||k==='constructor'||k==='prototype')return k;const r=bkpScan(x[k],d+1);if(r)return r}return''}
 function bkpCheck(o){const E=[],W=[];
  if(!o||typeof o!=='object'||Array.isArray(o))return{E:['o conteúdo não é um backup do Joannes (formato inesperado)'],W};
@@ -3321,7 +3358,7 @@ async function bkpPrepare(o,meta,welcome){const fail=m=>({err:'Backup inválido:
  if(mt!=null){if(!mt||typeof mt!=='object'||Array.isArray(mt))return fail('o selo de integridade está danificado');
   if(typeof mt.sum==='string'){const {__backup,...rest}=o,al=mt.sum.split(':')[0];if(al==='fnv'||(al==='sha256'&&typeof crypto!=='undefined'&&crypto.subtle)){if(await bkpHash(JSON.stringify(rest),al)!==mt.sum)return fail('o arquivo foi alterado ou está corrompido (a verificação de integridade falhou)')}}}
  let n;try{n=JSON.parse(JSON.stringify(o))}catch(e){return fail('não foi possível ler o conteúdo')}
- delete n.__backup;delete n.ia;if(!valid(n)||typeof n.owner!=='string')return fail('os dados não passaram na verificação de estrutura');
+ delete n.__backup;delete n.ia;delete n.bka;if(!valid(n)||typeof n.owner!=='string')return fail('os dados não passaram na verificação de estrutura');
  migrate(n);if(!n.pref||typeof n.pref!=='object')n.pref=S.pref;fixPref(n);
  const sig=await bkpSig(n);if(!welcome&&sig===await bkpSig(S))return{same:true};
  const a=bkCnt(n),b=bkCnt(S),at=(meta&&meta.at)||(mt&&typeof mt.at==='string'?mt.at.slice(0,10):''),ws=W.slice();
@@ -3334,7 +3371,7 @@ async function bkpPrepare(o,meta,welcome){const fail=m=>({err:'Backup inválido:
 /* aplica de uma vez; se gravar falhar, volta tudo como estava */
 async function bkpApply(r){if(IMPBUSY)return;IMPBUSY=1;const prev=S,prevOpen=open;
  try{const n=r.n;n.flags=(n.flags&&typeof n.flags==='object')?n.flags:{};n.flags.bkpAt=todayStr();n.flags.imp=[{h:r.sig,at:todayStr()},...((prev.flags&&Array.isArray(prev.flags.imp))?prev.flags.imp:[])].slice(0,6);
-  if(prev.ia)n.ia=prev.ia;S=n;open={};const nw=achCheck();let okS=false;try{okS=SECMODE?(DEK?await persist():false):save()}catch(e){okS=false}
+  if(prev.ia)n.ia=prev.ia;if(prev.bka)n.bka=prev.bka;S=n;open={};const nw=achCheck();let okS=false;try{okS=SECMODE?(DEK?await persist():false):save()}catch(e){okS=false}
   if(!okS){S=prev;open=prevOpen;render();toast('A importação foi cancelada: não foi possível gravar. Seus dados atuais foram mantidos.',6000);return}
   render();toast('Backup importado ✓ — '+r.resumo,5000);if(nw.length)celebrate(nw)}
  catch(e){S=prev;open=prevOpen;try{render()}catch(x){}toast('A importação foi cancelada por um erro. Seus dados atuais foram mantidos.',6000)}
