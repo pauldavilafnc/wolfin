@@ -6,6 +6,8 @@ Ponto de restauração: `index_v7.72.html` e `sw_v7.72.js`.
 
 **Atualização dentro do APK:** ao entrar, o app lê o `versao.json` da última Release. Se houver versão nova, mostra um aviso pequeno, baixa com andamento, confere o selo SHA-256 e abre o instalador do Android. A pessoa sempre confirma na tela do Android, que é uma exigência do sistema. A parte nativa é `nativo/Atualizador.java`; o endereço fica fixo nela. Para lançar uma versão, nada muda: rode "App Android" e o `versao.json` sai junto. A partir do primeiro APK 7.73; os anteriores precisam ser atualizados à mão uma vez. **Play Store:** a permissão `REQUEST_INSTALL_PACKAGES` e este recurso teriam de sair de uma versão feita para lá.
 
+**Correção no APK:** salvar arquivos (backup, imagem do resumo, lembrete .ics) não fazia nada dentro do app, porque a ponte nativa usava `Capacitor.registerPlugin`, que só existe com o pacote JS. Agora usa `Capacitor.Plugins`.
+
 Testes: `atualizacao_apk_v773` (simulado) e o fluxo "Teste Android" no GitHub (Android virtual, instalação de verdade). `sw.js` cache v39.
 
 ---

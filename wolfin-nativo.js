@@ -8,7 +8,8 @@ try{var POSTER='data:image/gif;base64,R0lGODlhAQABAIAAAAMLIgAAACH5BAAAAAAALAAAAA
  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){pst(n);if(n.querySelectorAll)n.querySelectorAll('video').forEach(pst)}})})}).observe(document,{childList:true,subtree:true});
  var cv=document.createElement.bind(document);document.createElement=function(t){var e=cv.apply(document,arguments);if(String(t).toLowerCase()==='video')pst(e);return e}}catch(e){}
 function nativo(C){
-var FS,SH,BR;try{FS=C.registerPlugin('Filesystem');SH=C.registerPlugin('Share');BR=C.registerPlugin('Browser')}catch(e){return}
+var FS,SH,BR;function pl(n){return (C.Plugins&&C.Plugins[n])||(C.registerPlugin&&C.registerPlugin(n))} /* v7.73: no app real só existe Plugins; registerPlugin é do pacote JS, que não usamos */
+FS=pl('Filesystem');SH=pl('Share');BR=pl('Browser');if(!FS||!SH||!BR)return;
 function nome(n){return String(n||'wolfin').replace(/[^\w.\- ]+/g,'_').slice(0,80)||'wolfin'}
 function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){var s=String(r.result);ok(s.slice(s.indexOf(',')+1))};r.onerror=function(){no(r.error)};r.readAsDataURL(blob)})}
 async function gravar(blob,fn){var d=await b64(blob);var r=await FS.writeFile({path:'wolfin/'+nome(fn),data:d,directory:'CACHE',recursive:true});return r.uri}
