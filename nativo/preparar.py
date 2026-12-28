@@ -29,6 +29,15 @@ def android(vc,vn):
     mf=os.path.join(A,'app','src','main','AndroidManifest.xml');m=open(mf).read()
     if 'screenOrientation' not in m:m=sub1(m,'<activity','<activity android:screenOrientation="portrait"','<activity no manifest')
     open(mf,'w').write(m)
+    # atualização por dentro do app: plugin nativo + permissão para abrir o instalador do Android
+    base=os.environ.get('JOANNES_UPD_BASE') or 'https://github.com/pauldavilafnc/wolfin/releases'  # a variável só é usada no teste do emulador
+    pj=os.path.join(A,'app','src','main','java','app','wolfin','controle');ma=os.path.join(pj,'MainActivity.java')
+    j=open(os.path.join(NAT,'Atualizador.java'),encoding='utf-8').read();open(os.path.join(pj,'Atualizador.java'),'w',encoding='utf-8').write(sub1(j,'@@BASE@@',base,'@@BASE@@ no Atualizador.java'))
+    k=open(ma).read();k=sub1(k,'extends BridgeActivity {}','extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle b) {\n        registerPlugin(Atualizador.class);\n        super.onCreate(b);\n    }\n}','MainActivity');open(ma,'w').write(k)
+    if 'REQUEST_INSTALL_PACKAGES' not in m:m=sub1(m,'<application','<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application','<application no manifest')
+    if base.startswith('http://'):m=sub1(m,'<application','<application android:usesCleartextTraffic="true"','<application (teste)')
+    open(mf,'w').write(m)
+    if '<cache-path' not in open(os.path.join(res,'xml','file_paths.xml')).read():die('file_paths.xml sem cache-path')
     # ícone: a logo oficial (icone-app.png), igual à enviada pelo Paul. Adaptativo (Android 8+) e PNG para Androids antigos
     lg=Image.open(os.path.join(RAIZ,'icone-app.png')).convert('RGBA')
     bb=lg.split()[3].point(lambda v:255 if v>200 else 0).getbbox();l,t,r_,b_=bb;cx,cy=(l+r_)/2,(t+b_)/2;lado=max(r_-l,b_-t)

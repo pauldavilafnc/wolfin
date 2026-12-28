@@ -37,7 +37,7 @@ jobs:
           npx cap add android
           npx cap sync android
       - name: Ajustar projeto Android (ícone, versão, cores)
-        run: python3 nativo/preparar.py android ${{ github.run_number }} "7.72.${{ github.run_number }}"
+        run: python3 nativo/preparar.py android ${{ github.run_number }} "7.73.${{ github.run_number }}"
       - name: Compilar
         working-directory: nativo/android
         run: |
@@ -66,6 +66,8 @@ jobs:
             echo "TIPO=teste" >> "$GITHUB_ENV"
           fi
           "$BT/apksigner" verify --print-certs saida/Wolfin.apk | head -3
+          # versao.json: é por ele que o app instalado descobre que existe versão nova (só na versão oficial, assinada)
+          if [ -n "$KS_B64" ]; then python3 nativo/versao.py ${{ github.run_number }} saida/Wolfin.apk saida/versao.json; cat saida/versao.json; fi
           ls -l saida
       - uses: actions/upload-artifact@v7
         with:
@@ -76,4 +78,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="app-${{ github.run_number }}"
-          gh release create "$TAG" saida/Wolfin.apk --title "Joannes app Android #${{ github.run_number }} ($TIPO)" --notes "APK $TIPO gerado automaticamente. Instale tocando no arquivo Wolfin.apk." --latest
+          gh release create "$TAG" saida/* --title "Joannes app Android #${{ github.run_number }} ($TIPO)" --notes "APK $TIPO gerado automaticamente. Instale tocando no arquivo Wolfin.apk." --latest
