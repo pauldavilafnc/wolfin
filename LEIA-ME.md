@@ -1,3 +1,15 @@
+# v7.73 · Atualização dentro do app e ícone igual ao do APK (27/12/2026)
+
+Ponto de restauração: `index_v7.72.html` e `sw_v7.72.js`.
+
+**Ícone:** o atalho do site (`icon-maskable-512.png`) e o do iPhone (`apple-touch-icon.png`) usam agora a mesma composição do APK (fundo #0340BA + logo oficial). Endereços com `?v=773`.
+
+**Atualização dentro do APK:** ao entrar, o app lê o `versao.json` da última Release. Se houver versão nova, mostra um aviso pequeno, baixa com andamento, confere o selo SHA-256 e abre o instalador do Android. A pessoa sempre confirma na tela do Android, que é uma exigência do sistema. A parte nativa é `nativo/Atualizador.java`; o endereço fica fixo nela. Para lançar uma versão, nada muda: rode "App Android" e o `versao.json` sai junto. A partir do primeiro APK 7.73; os anteriores precisam ser atualizados à mão uma vez. **Play Store:** a permissão `REQUEST_INSTALL_PACKAGES` e este recurso teriam de sair de uma versão feita para lá.
+
+Testes: `atualizacao_apk_v773` (simulado) e o fluxo "Teste Android" no GitHub (Android virtual, instalação de verdade). `sw.js` cache v39.
+
+---
+
 # v7.72 · Aprender (ebooks) e Assistente IA (27/12/2026)
 
 Ponto de restauração: `index_v7.71.html` e `sw_v7.71.js`.

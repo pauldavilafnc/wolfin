@@ -1,0 +1,63 @@
+name: Teste Android (atualização dentro do app)
+
+# Monta dois APKs de TESTE (chave provisória) e usa um Android virtual para instalar um, atualizar para o outro pelo próprio app
+# e conferir que os dados continuam. Não publica nada e não usa a chave oficial.
+on:
+  pull_request:
+    paths: ["nativo/**", ".github/workflows/teste-android.yml", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emulador:
+    name: Android virtual
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Montar os dois APKs de teste
+        env:
+          JOANNES_UPD_BASE: http://10.0.2.2:8000/releases
+        run: |
+          set -e
+          pip install pillow websocket-client
+          unzip -qo tests.zip
+          sed -i 's/"webContentsDebuggingEnabled": false/"webContentsDebuggingEnabled": true/' nativo/capacitor.config.json
+          python3 nativo/preparar.py www
+          (cd nativo && npm install --no-audit --no-fund && npx cap add android && npx cap sync android)
+          python3 nativo/preparar.py android 101 "7.73.101"
+          mkdir -p saida srv/releases/latest/download srv/releases/download/app-102
+          for v in 101 102; do
+            sed -i -E "s/versionCode [0-9]+/versionCode $v/" nativo/android/app/build.gradle
+            for i in 1 2 3; do (cd nativo/android && ./gradlew --no-daemon assembleDebug) && break; sleep 45; done
+            cp nativo/android/app/build/outputs/apk/debug/app-debug.apk saida/v$v.apk
+          done
+          cp saida/v102.apk srv/releases/download/app-102/Wolfin.apk
+          python3 nativo/versao.py 102 saida/v102.apk srv/releases/latest/download/versao.json
+      - name: Ligar a aceleração do Android virtual
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: python3 tests/emulador/atualizar.py saida srv 2>&1 | tee saida/log.txt; grep -q "RESULTADO. tudo certo" saida/log.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-virtual
+          path: |
+            saida/*.png
+            saida/log.txt

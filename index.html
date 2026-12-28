@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <script>try{var l=JSON.parse(localStorage.getItem("wallstreet.look")),r=document.documentElement,nw=!l&&!localStorage.getItem("wallstreet.v1");r.dataset.theme=l?(l.t==="dark"?"dark":"light"):(nw?"dark":"light");r.dataset.anim=l&&(l.a==="red"||l.a==="off")?l.a:"on";r.dataset.pal=l&&l.p?(l.p==="perola"||l.p==="midnight"||l.p==="prata"?"branco":l.p==="grafite"?"preto":l.p):"blue"}catch(e){document.documentElement.dataset.pal="blue"}</script><meta name="theme-color" content="#030B22">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=741"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=741"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=741">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=741">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=773"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=773"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=773">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=773">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Joannes"><meta name="application-name" content="Joannes"><meta name="referrer" content="no-referrer">
 <script>/* política de conteúdo (CSP): sem rede para fora do próprio site, sem plugins, sem <base>; só em http/https (e nunca no modo de testes) */if(!window.__WS_NOTOUR&&!window.__WS_NOCSP&&/^https?:$/.test(location.protocol)){var cm=document.createElement("meta");cm.httpEquiv="Content-Security-Policy";cm.content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://api.groq.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'";document.head.appendChild(cm)}</script>
 <meta name="description" content="Joannes – Controle Financeiro. Seu dinheiro, suas regras. Receitas, despesas, dívidas, cartões e metas em um só lugar, com seus dados guardados só no seu aparelho.">
@@ -940,6 +940,9 @@ body.semcalc #cfab,body.semcalc #fabhint{display:none!important}
 .iaw{display:flex;align-items:center;gap:5px}.iaw i{width:6px;height:6px;border-radius:50%;background:var(--blue2);animation:iaw 1s infinite alternate}.iaw i:nth-child(3){animation-delay:.2s}.iaw i:nth-child(4){animation-delay:.4s}@keyframes iaw{from{opacity:.25}to{opacity:1}}
 .iaq{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.iaq button{min-height:44px;padding:8px 14px;border-radius:16px;font-size:14px;font-weight:600;color:var(--navy);background:var(--gbg);border:1px solid var(--edge)}.iaq button:disabled{opacity:.55}
 .iaf{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;padding:8px;border-radius:22px;background:var(--card2,var(--bg));border:1px solid var(--edge);box-shadow:var(--shadow)}.iaf input{flex:1;min-width:0;margin:0;min-height:48px}.iaf button{flex:none;width:52px;min-height:48px;padding:0;display:grid;place-items:center}.iaf svg{width:24px;height:24px}
+/* v7.73 — atualização dentro do APK */
+.upd.nat{background:var(--card2,var(--bg));padding:10px 12px 10px 16px}.upd.nat b{font-size:15px;line-height:1.25}
+.updp{display:block;height:6px;margin-top:8px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--gray) 30%,transparent)}.updp u{display:block;height:100%;border-radius:9px;background:var(--blue2);transition:width .25s}
 </style>
 </head>
 <body>
@@ -980,7 +983,7 @@ v.src="joannes-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Joannes atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.72 · Aprender (ebooks) e Assistente IA · 27/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
+const KEY='wallstreet.v1',BUILD='7.73 · Atualização dentro do app · 27/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
 const PALS=[['blue','Azul','#2563EB'],['branco','Branco','#EEF3F9'],['violet','Violeta','#7C3AED'],['teal','Turquesa','#0D9488'],['pink','Rosa','#DB2777'],['orange','Laranja','#EA580C'],['ouro','Ouro','#B88614'],['esmeralda','Esmeralda','#15803D'],['preto','Preto','#2A2D33']];
@@ -1601,7 +1604,7 @@ function ntReqPerm(manual){const p=permState();
  let done=0;const fin=r=>{if(done)return;done=1;clearTimeout(NTRQ);if(r==='granted')ntMsg('Avisos ativados');else if(r==='denied')ntMsg('Permissão negada. Para ativar depois, libere Notificações nas configurações do site.');else if(manual)ntMsg('Você fechou o pedido. Toque em Ativar avisos para tentar de novo.');else if(view==='nt')render()};
  try{const r=Notification.requestPermission(fin);if(r&&r.then)r.then(fin,()=>fin('default'))}catch(e){fin('default');return}
  if(manual)NTRQ=setTimeout(()=>{if(!done){done=1;ntMsg('O navegador não abriu o pedido. Verifique se as notificações do site estão permitidas nas configurações do navegador.')}},3500)}
-function ntFire(r){toast('Lembrete: '+r.t);if(permState()!=='granted')return;const t='Joannes · '+r.t,o={body:r.d||('Hoje às '+hm(r)),tag:'rem-'+r.id,icon:'icon-192.png?v=741',badge:'badge-96.png?v=741'},plain=()=>{try{new Notification(t,o)}catch(e){}};
+function ntFire(r){toast('Lembrete: '+r.t);if(permState()!=='granted')return;const t='Joannes · '+r.t,o={body:r.d||('Hoje às '+hm(r)),tag:'rem-'+r.id,icon:'icon-192.png?v=773',badge:'badge-96.png?v=773'},plain=()=>{try{new Notification(t,o)}catch(e){}};
  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification?g.showNotification(t,o):plain()).catch(plain);else plain()}catch(e){plain()}}
 function ntCheck(){if(!S||(SECMODE&&!DEK)||!S.org)return;const now=Date.now();let ch=0;S.org.rems.forEach(r=>{if(!r.done&&!r.fired&&remTs(r)<=now){r.fired=1;ch++;if(now-remTs(r)<=432e5)ntFire(r)}});if(ch){save();if(view==='nt'||view==='home'||view==='ntf')render()}}
 function ntLoop(){clearTimeout(NTT);NTT=setTimeout(()=>{if(!document.hidden)ntCheck();ntLoop()},30000)}
@@ -1704,7 +1707,32 @@ function scRun(){if(SCDONE||!SCQ||(SECMODE&&!DEK)||!$('#lock').hidden)return;SCD
  if(SCQ==='despesa'){go('des');itemForm('exp',null,0)}else if(SCQ==='receita'){go('rec');itemForm('inc')}else if(SCQ==='notas'){NTV='notes';go('nt')}}
 /* ===== aviso de nova versão (compara o BUILD do site publicado com o deste aparelho) ===== */
 let UPDV=null,UPDT=0;
-async function chkUpd(manual){if(!swHosted()){if(manual)toast('A verificação funciona no site publicado.');return}UPDT=Date.now();
+/* v7.73 — dentro do APK: avisa, baixa e abre o instalador sem sair do app. A parte nativa é nativo/Atualizador.java */
+const NATV=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};
+const natP=()=>{const C=window.Capacitor;return (C.Plugins&&C.Plugins.Atualizador)||(C.registerPlugin&&C.registerPlugin('Atualizador'))},NATF='joannes.upd';
+let NUI=null,NUB=false,NUW=0;
+async function natChk(manual){UPDT=Date.now();let r;try{r=await natP().verificar()}catch(e){if(manual)toast('Não foi possível verificar agora. Confira a internet.',3000);return}
+ if(!r.novo){UPDV=null;updHide();try{localStorage.removeItem(NATF)}catch(e){}if(manual)toast('Você já está na versão mais recente.');return}
+ NUI=r;UPDV='apk-'+r.codigo;if(manual)try{sessionStorage.removeItem('wallstreet.upddis')}catch(e){}natWait()}
+function natWait(){clearTimeout(NUW);if(!UPDV||!NUI)return;if(!$('#lock').hidden||(SECMODE&&!DEK)||document.getElementById('tour')||!$('#ov').hidden){NUW=setTimeout(natWait,700);return}
+ if(document.getElementById('upd'))return;try{if(sessionStorage.getItem('wallstreet.upddis')===UPDV)return}catch(e){}
+ natMsg('Versão '+(NUI.versao||'nova')+' disponível',(NUI.tamanho?(NUI.tamanho/1048576).toFixed(1).replace('.',',')+' MB · ':'')+'mantém seus dados','Atualizar');natBack()}
+function natMsg(t,d,b,p){let e=document.getElementById('upd');if(!e){e=document.createElement('div');e.id='upd';e.className='upd nat';e.setAttribute('role','status');document.body.appendChild(e)}
+ e.setAttribute('aria-live',p?'off':'polite');
+ e.innerHTML=`<span><b>${esc(t)}</b><small>${esc(d)}</small>${p===undefined?'':`<i class="updp" role="progressbar" aria-label="Baixando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><u style="width:${p}%"></u></i>`}</span>${b?`<button type="button" class="b1" data-act="updnow">${b}</button><button type="button" class="ib" data-act="upddis" aria-label="Dispensar aviso">✕</button>`:''}`}
+/* volta da tela de permissão: o Android pode reiniciar o app nessa hora, por isso o pedido fica anotado */
+async function natBack(){let f='';try{f=localStorage.getItem(NATF)}catch(e){}if(!f||!NUI||f!==String(NUI.codigo)||NUB)return;try{if((await natP().estado()).permitido){localStorage.removeItem(NATF);natGo()}}catch(e){}}
+async function natGo(){if(NUB||!NUI)return;NUB=true;const P=natP();try{
+  if(!(await P.estado()).permitido){let f='';try{f=localStorage.getItem(NATF);localStorage.setItem(NATF,String(NUI.codigo))}catch(e){}
+   if(f===String(NUI.codigo))await P.permitir();else natMsg('Falta uma permissão','Toque em Continuar, ative "Permitir desta fonte" e volte.','Continuar');return}
+  try{localStorage.removeItem(NATF)}catch(e){}
+  natMsg('Baixando atualização','Pode continuar usando o app.','',0);await P.baixar();let x,n=0;
+  for(;;){await new Promise(r=>setTimeout(r,300));x=await P.estado();if(x.fase!=='baixando')break;const p=x.total?Math.min(99,Math.round(x.lido/x.total*100)):0;natMsg('Baixando atualização',p+'% · pode continuar usando o app','',p);if(++n>4000)throw 0}
+  if(x.fase!=='pronto')throw 0;
+  try{flushNt()}catch(e){}try{save()}catch(e){}try{await persistQ}catch(e){}
+  natMsg('Atualização pronta','Confirme em "Atualizar" na tela do Android.','Instalar');await P.instalar()}
+ catch(e){natMsg('Não deu para atualizar','Confira a internet e tente de novo.','Tentar')}finally{NUB=false}}
+async function chkUpd(manual){if(NATV())return natChk(manual);if(!swHosted()){if(manual)toast('A verificação funciona no site publicado.');return}UPDT=Date.now();
  try{const r=await fetch(location.pathname,{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text(),m=t.match(/BUILD='([^']{3,90})'/);if(m&&m[1]!==BUILD){UPDV=m[1];updShow()}else{UPDV=null;updHide();if(manual)toast('Você já está na versão mais recente.')}}catch(e){if(manual)toast('Não foi possível verificar agora.')}}
 function updHide(){const e=document.getElementById('upd');if(e)e.remove()}
 function updShow(){if(!UPDV||!$('#lock').hidden||document.getElementById('upd'))return;try{if(sessionStorage.getItem('wallstreet.upddis')===UPDV)return}catch(e){}
@@ -1720,9 +1748,9 @@ const ST2ACT={ccnew:()=>ccForm(),ccopen:id=>{hsaveY();CCO=id;CCM=null;hpush();pa
  rgcal:()=>{const x=rfVals();if(x)calOpen(x)},rics:()=>{const x=rfVals();if(x)calFile(x)},
  rcal:id=>{const r=find(S.org.rems,id);if(!r)return;$('#ov').innerHTML=`<div class="sheet"><h3>Adicionar à agenda</h3><p class="lbl">${esc(r.t)} · ${dmy(r.at.slice(0,10))} às ${hm(r)}</p><div class="btns"><button class="b1" data-act="rcalg" data-id="${r.id}">Google Agenda</button><button class="b2" data-act="rcali" data-id="${r.id}">Arquivo .ics</button></div><p class="lbl">O arquivo .ics funciona em qualquer agenda do celular e avisa no horário mesmo com o app fechado. O Google Agenda abre numa nova aba com o título, a data e o horário.</p><button class="b2 full" data-act="close">Fechar</button></div>`;$('#ov').hidden=false},
  rcalg:id=>{const r=find(S.org.rems,id);if(r)calOpen(remX(r))},rcali:id=>{const r=find(S.org.rems,id);if(r)calFile(remX(r))},
- updnow:async()=>{toast('Atualizando...');try{flushNt()}catch(e){}try{save()}catch(e){}try{await persistQ}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();const esc=g?new URL(g.scope).pathname:location.pathname.replace(/[^/]*$/,'');if(g)await g.unregister();const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('wallstreet::'+esc+'::')||/^wallstreet-v\d+$/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()},
+ updnow:async()=>{if(NATV())return natGo();toast('Atualizando...');try{flushNt()}catch(e){}try{save()}catch(e){}try{await persistQ}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();const esc=g?new URL(g.scope).pathname:location.pathname.replace(/[^/]*$/,'');if(g)await g.unregister();const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('wallstreet::'+esc+'::')||/^wallstreet-v\d+$/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()},
  upddis:()=>{try{sessionStorage.setItem('wallstreet.upddis',UPDV||'')}catch(e){}updHide()},updchk:()=>chkUpd(true)};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-UPDT>18e5)chkUpd()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(NATV())natBack();if(Date.now()-UPDT>18e5)chkUpd()});if(NATV())setTimeout(()=>{if(!UPDT)chkUpd()},1200);
 setTimeout(()=>{if(!UPDT)chkUpd()},6000);function scWait(n){if(SCDONE||!SCQ||n<=0)return;if(!$('#lock').hidden||(SECMODE&&!DEK)){setTimeout(()=>scWait(n-1),500);return}scRun()}setTimeout(()=>scWait(12),600);
 
 /* ===== avatar com foto própria (canto superior esquerdo da Home). A foto é reduzida para 256x256 (JPEG) e fica só neste aparelho, em S.pref.ph, dentro dos dados e dos backups. ===== */
