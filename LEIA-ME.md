@@ -1,3 +1,11 @@
+# v7.75 · Um botão flutuante só (28/12/2026)
+
+Ponto de restauração: `index_v7.74.html` e `sw_v7.74.js`.
+
+O botão separado da IA saiu. O botão de Ferramentas rápidas reúne Assistente IA, Calculadora, Notas e Lista de tarefas, com a estrela no ícone. A janela da conversa é a mesma da v7.74, e a bolinha de resposta nova aparece neste botão. Mais → Aparência → Botão flutuante mostra ou oculta (`joannes.fab`, só no aparelho). `sw.js` cache v41.
+
+---
+
 # v7.74 · Botão flutuante da IA (28/12/2026)
 
 Ponto de restauração: `index_v7.73.html` e `sw_v7.73.js`.
