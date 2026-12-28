@@ -1,3 +1,21 @@
+# v7.76 · Automações (28/12/2026)
+
+Ponto de restauração: `index_v7.75.html` e `sw_v7.75.js`.
+
+Mais → Automações. Escolhas em `S.auto` (padrão em `AUTOD`). Parte nativa em `nativo/Auto.java` (plugin), `Avisos.java`, `Painel.java`, `LeitorBanco.java` e `nativo/res/`.
+
+- **Avisos com o app fechado:** véspera, dia e dia seguinte de cada conta, e lembretes. O app calcula 45 dias e entrega ao Android; um único alarme por vez, refeito quando os dados mudam e depois de reiniciar o celular. O Android pode atrasar alguns minutos.
+- **Compartilhar → Joannes:** PDF, imagem ou texto abrem "Ler comprovante".
+- **Categoria automática** (`autoCat`): histórico da pessoa primeiro, depois palavras comuns (`ACK`).
+- **Resumo do mês** (`resData`): no Início do dia 1 ao 10 e aviso no dia 1º.
+- **Alerta de limite** (`limCheck`): ao passar de 80% ou estourar.
+- **Atalho da tela inicial:** o saldo só é guardado fora do app se houver atalho na tela.
+- **Notificações do banco:** desligado por padrão. Descarta antes de ler tudo que não é de um banco escolhido ou não tem "R$". `bcoParse` interpreta; nada entra sem aprovação.
+
+**Play Store:** a leitura de notificações e a instalação de atualizações exigiriam justificativa ou remoção. `sw.js` cache v42. Testes: `automacoes_v776` (simulado) e `tests/emulador/automacoes.py` (Android virtual).
+
+---
+
 # v7.75 · Backup automático e um botão flutuante só (28/12/2026)
 
 Ponto de restauração: `index_v7.74.html` e `sw_v7.74.js`.
