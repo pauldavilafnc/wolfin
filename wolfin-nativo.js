@@ -16,10 +16,14 @@ async function gravar(blob,fn){var d=await b64(blob);var r=await FS.writeFile({p
 async function compartilhar(blob,fn,titulo){var uri=await gravar(blob,fn);await SH.share({title:titulo||nome(fn),files:[uri],dialogTitle:titulo||'Salvar ou enviar'})}
 function toast(m){try{if(typeof window.toast==='function')window.toast(m)}catch(e){}}
 /* 1) "baixar" (link com download + blob:) → abre a folha de compartilhar do Android (Salvar em arquivos, Drive, WhatsApp...) */
+/* a política de segurança (CSP) não deixa a página ler blob: com fetch; por isso guardamos o próprio arquivo quando o endereço é criado */
+var BL={},mk0=URL.createObjectURL,rv0=URL.revokeObjectURL;
+URL.createObjectURL=function(o){var u=mk0.call(URL,o);if(o instanceof Blob)BL[u]=o;return u};
+URL.revokeObjectURL=function(u){delete BL[u];return rv0.call(URL,u)};
 var click0=HTMLAnchorElement.prototype.click;
 HTMLAnchorElement.prototype.click=function(){var a=this;
  if(a.hasAttribute('download')&&/^blob:/.test(a.href||'')){
-  fetch(a.href).then(function(r){return r.blob()}).then(function(b){return compartilhar(b,a.getAttribute('download'))}).catch(function(e){if(!(e&&/cancel/i.test(String(e.message||e))))toast('Não foi possível salvar o arquivo.')});return}
+  var bl=BL[a.href];(bl?Promise.resolve(bl):fetch(a.href).then(function(r){return r.blob()})).then(function(b){return compartilhar(b,a.getAttribute('download'))}).catch(function(e){if(!(e&&/cancel/i.test(String(e.message||e))))toast('Não foi possível salvar o arquivo.')});return}
  return click0.apply(this,arguments)};
 /* 2) navegator.share com arquivos (o WebView não tem) */
 try{navigator.canShare=function(d){return !!d&&(!!d.files||!!d.text||!!d.url||!!d.title)};
