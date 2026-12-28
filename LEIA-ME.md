@@ -2,7 +2,7 @@
 
 Ponto de restauração: `index_v7.73.html` e `sw_v7.73.js`.
 
-Botão redondo em todas as telas, que abre a mesma conversa do Assistente IA por cima de onde a pessoa está. Dá para arrastar para qualquer borda, a posição fica salva em `joannes.iafab` (só no aparelho), ele nunca cobre o botão de ferramentas nem o menu, e pode ser escondido em Mais → Assistente IA. Se a resposta chegar com a janela fechada, aparece uma bolinha vermelha. O botão Voltar do celular fecha a janela. Some na tela do assistente, na leitura dos ebooks e com o app bloqueado. `sw.js` cache v40. Nova suíte `ia_flutuante_v774`.
+Botão redondo em todas as telas, que abre a mesma conversa do Assistente IA por cima de onde a pessoa está. Dá para arrastar para qualquer borda, a posição fica salva em `joannes.iafab` (só no aparelho), ele nunca cobre o botão de ferramentas nem o menu, e pode ser ocultado em Mais → Aparência. Se a resposta chegar com a janela fechada, aparece uma bolinha vermelha. O botão Voltar do celular fecha a janela. Some na tela do assistente, na leitura dos ebooks e com o app bloqueado. `sw.js` cache v40. Nova suíte `ia_flutuante_v774`.
 
 ---
 
