@@ -5,14 +5,14 @@
    Este arquivo só cria, lê e apaga caches com essa identificação (e o nome antigo wallstreet-vN usado
    por versões anteriores deste app). Caches de outros projetos do mesmo domínio nunca são tocados.
    Não guarda dados financeiros (eles ficam no localStorage). */
-const VERSAO = '42';
+const VERSAO = '43';
 const ESCOPO = new URL(self.registration.scope).pathname;            // ex.: /wallstreet/
 const PREFIXO = 'wallstreet::' + ESCOPO + '::';
 const CACHE = PREFIXO + 'v' + VERSAO;
 const LEGADO = /^wallstreet-v\d+$/;                                    // nome das versões antigas deste app
 const meuCache = k => k.startsWith(PREFIXO) || LEGADO.test(k);
 const ESSENCIAIS = ['index.html'];                                     // sem isso a instalação falha (e a versão atual continua valendo)
-const OPCIONAIS = ['./', 'manifest.webmanifest', 'icon-192.png', 'logo-mark.png','app-ravenhall.webp', 'joannes-ebooks.js', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'favicon-48.png', 'badge-96.png', 'wolfin-boasvindas.js', 'wolfin-comprovante.js', 'wolfin-niveis.js', 'joannes-intro.mp4', 'wolfin-home-neutro.webp', 'wolfin-home-duvida.webp', 'wolfin-home-serio.webp', 'wolfin-home-preocupado.webp', 'wolfin-home-feliz.webp', 'wolfin-home-orgulhoso.webp', 'wolfin-home-apontando.webp', 'wolfin-home-lembrete.webp', 'wolfin-home-pensativo.webp', 'wolfin-home-empolgado.webp'];   // o MP4 (≈0,4 MB) já fica guardado: a intro em vídeo toca offline desde a 1ª abertura
+const OPCIONAIS = ['./', 'manifest.webmanifest', 'icon-192.png', 'logo-mark.png','app-ravenhall.webp', 'joannes-ebooks.js', 'joannes-leitor.js', 'capas/fundo.webp', 'capas/aperto.webp', 'capas/bico.webp', 'capas/sobrou.webp', 'capas/cerebro.webp', 'capas/habito.webp', 'capas/eco.webp', 'capas/inv1.webp', 'capas/acoes.webp', 'capas/cripto.webp', 'fontes/lora.woff2', 'fontes/gelasio.woff2', 'fontes/crimson.woff2', 'fontes/crimson-negrito.woff2', 'fontes/bitter.woff2', 'fontes/dmsans.woff2', 'fontes/source.woff2', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'favicon-48.png', 'badge-96.png', 'wolfin-boasvindas.js', 'wolfin-comprovante.js', 'wolfin-niveis.js', 'joannes-intro.mp4', 'wolfin-home-neutro.webp', 'wolfin-home-duvida.webp', 'wolfin-home-serio.webp', 'wolfin-home-preocupado.webp', 'wolfin-home-feliz.webp', 'wolfin-home-orgulhoso.webp', 'wolfin-home-apontando.webp', 'wolfin-home-lembrete.webp', 'wolfin-home-pensativo.webp', 'wolfin-home-empolgado.webp'];   // o MP4 (≈0,4 MB) já fica guardado: a intro em vídeo toca offline desde a 1ª abertura
 const ESPERA_REDE = 6000;                                              // rede lenta: depois disso usa a cópia guardada (e atualiza em segundo plano)
 const meu = u => u.origin === location.origin && u.pathname.startsWith(ESCOPO);   // só arquivos deste app
 

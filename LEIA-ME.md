@@ -1,3 +1,26 @@
+# v7.77 · Leitor de páginas e capas novas (29/12/2026)
+
+Ponto de restauração: `index_v7.76.html` e `sw_v7.76.js`.
+
+**Leitor (`joannes-leitor.js`, carregado só ao abrir um livro):** o motor de páginas veio do Ravenhall (mesmo dono) e fica em `ferramentas/leitor/` (`motor.ts`, `frases.ts`, `tipos.ts`, `voz.ts`); barra, painéis e ligação com o app são daqui (`leitor.ts`, `leitor.css`). Para refazer o arquivo: `sh ferramentas/leitor/montar.sh` (precisa de esbuild).
+- Virar a página: folhear, deslizar, sem efeito ou rolagem. 5 papéis, 6 fontes, tamanho, espaço, brilho, textura.
+- Índice, busca sem acento, marcador, destaques em 4 cores, voltar à página, ouvir, tela cheia, tela acesa.
+- Com a IA ligada, selecionar um trecho mostra "Perguntar à IA". Só preenche a pergunta; quem envia é a pessoa.
+- Tudo fica em `S.el` (`p` preferências, `l` lugar por livro, `m` marcas, `d` dica vista): entra no backup e na criptografia. `S.eb` (capítulos lidos) não mudou.
+- No APK, voz, tela cheia e tela acesa usam `nativo/Leitor.java`, porque o WebView do Android não lê em voz alta sozinho.
+
+**Formato:** dentro do app o texto continua em `joannes-ebooks.js` (abre na hora e pesa pouco). O botão "Baixar em EPUB" gera o arquivo no aparelho (EPUB 3 com índice antigo junto e capa em JPG), a partir do mesmo texto: não há duas versões para manter.
+
+**Capas:** `capas/<id>.webp`, desenhadas por `ferramentas/capas.py` (playwright e Pillow). Coleção numerada: listra dupla do agasalho, selo com a máscara do lobo e uma cena por livro.
+
+**Voltar do celular no APK:** antes saía do app em qualquer tela (o Capacitor só trata o botão com um plugin que não usamos). Agora `MainActivity` chama `jnVoltar()` (`wolfin-nativo.js`): fecha janela, volta uma tela e, no Início, guarda o app.
+
+**Atalho "Despesa" da tela inicial:** às vezes o gasto rápido abria e sumia, quando a navegação demorava mais de 0,7 s ao voltar do segundo plano. O limite passou para 4 s (`hlock`).
+
+**Fontes:** `fontes/`, todas com licença OFL (`fontes/LICENCAS.txt`). `sw.js` cache v43. Testes: `leitor_v777`, `aprender_ia_v772` (atualizada: a leitura agora é no leitor) e `tests/emulador/automacoes.py`, parte 10.
+
+---
+
 # v7.76 · Automações (28/12/2026)
 
 Ponto de restauração: `index_v7.75.html` e `sw_v7.75.js`.
