@@ -921,16 +921,13 @@ label[hidden]{display:none!important}
 body.semcalc #cfab,body.semcalc #fabhint,body.semfab #cfab,body.semfab #fabhint{display:none!important}
 .aptg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 4px}.apt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;min-height:128px;padding:14px;text-align:left;border-radius:22px;color:var(--navy);background:var(--gbg);border:1px solid var(--edge);box-shadow:var(--shadow),var(--hi)}.apt b{font-size:16px;margin-top:6px}.apt small{font-size:13px;color:var(--gray);line-height:1.3}
 .ebi{margin:0 2px 12px}.ebn{margin:4px 4px 20px;text-align:center}
-.ebk{position:relative;flex:none;display:grid;place-items:center;width:52px;height:72px;border-radius:5px 9px 9px 5px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.28) 0 5px,rgba(255,255,255,.16) 5px 6px,transparent 6px),linear-gradient(150deg,var(--b),var(--a));box-shadow:0 4px 12px rgba(0,0,0,.28)}.ebk svg{width:26px;height:26px}
-.ebk.big{width:112px;height:158px;border-radius:7px 14px 14px 7px;padding:14px 10px 10px 16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;background:linear-gradient(90deg,rgba(0,0,0,.3) 0 8px,rgba(255,255,255,.18) 8px 9px,transparent 9px),linear-gradient(180deg,transparent 30%,rgba(0,0,0,.45)),linear-gradient(150deg,var(--b),var(--a))}.ebk.big svg{width:32px;height:32px}.ebk.big b{font-size:14px;line-height:1.2;font-weight:800;color:#fff;text-align:left}.ebk.big small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85}
-.ebs{display:flex;align-items:center;gap:16px;width:100%;text-align:left;color:var(--navy)}.ebt{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.ebt b{font-size:16px;line-height:1.25}.ebs .ebt>b{font-size:19px}.ebt small{font-size:13px;color:var(--gray);line-height:1.35}.ebt em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink,var(--blue))}
-.ebgo{align-self:flex-start;margin-top:8px;min-height:40px;padding:9px 18px;font-size:14px;border-radius:14px}
-.ebr{display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:10px 2px;text-align:left;background:none;color:var(--navy);border-radius:0;border-top:1px solid var(--line)}.ebr:first-child{border-top:0}
-.ebp{display:flex;gap:4px;margin:0 0 10px}.ebp button{flex:1;min-width:0;height:44px;padding:0;background:none;display:grid;align-items:center}.ebp i{display:block;height:6px;border-radius:9px;background:color-mix(in srgb,var(--gray) 35%,transparent)}.ebp .ok i{background:color-mix(in srgb,var(--blue2) 55%,transparent)}.ebp .on i{background:var(--blue2);height:9px}
-.ebh{display:flex;align-items:center;gap:16px;margin:0 2px 14px}.ebh p{margin:0;font-size:16px;line-height:1.4}
-.ebb{padding:22px 20px}.ebb>small{font-size:13px;font-weight:700;color:var(--gray)}.ebb h3{font-size:23px;line-height:1.2;margin:4px 0 14px}.ebb p,.ebb li{font-size:17px;line-height:1.6;margin:0 0 12px;max-width:62ch}.ebb h4{font-size:18px;margin:22px 0 8px}.ebb ul,.ebb ol{margin:0 0 14px;padding-left:22px}.ebb li{margin:0 0 8px}
-.ebb .ebd{padding:14px 16px;border-radius:16px;font-weight:700;background:color-mix(in srgb,var(--blue2) 14%,transparent)}.ebb .ebx{padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--gray) 8%,transparent)}.ebx b{display:block;font-size:13px;color:var(--gray)}
-.ebv{display:flex;gap:10px;margin:0 0 14px}.ebv button{flex:1;min-height:50px}.ebz b{display:block;margin:0 0 10px}.ebf a{display:block;padding:12px 0;min-height:44px;color:var(--ink,var(--blue));font-size:14.5px}
+.ebk{position:relative;flex:none;display:block;aspect-ratio:2/3;width:100%;border-radius:4px 12px 12px 4px;overflow:hidden;background:linear-gradient(150deg,var(--b),var(--a));box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}.ebk img{display:block;width:100%;height:100%;object-fit:cover}.ebk::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,rgba(0,0,0,.24) 2px 3px,rgba(255,255,255,.1) 5px,transparent 9px)}.ebk.big{width:clamp(92px,32vw,124px)}.ebk.max{width:min(58vw,232px);margin:0 auto}
+.ebs{display:flex;align-items:center;gap:16px;width:100%;text-align:left;color:var(--navy)}.ebt{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}.ebt b{font-size:19px;line-height:1.22}.ebt small{font-size:13.5px;color:var(--gray);line-height:1.35}
+.ebgo{align-self:flex-start;margin-top:8px;min-height:44px;padding:11px 18px;font-size:14.5px;border-radius:14px}@media(max-width:340px){.ebt b{font-size:17px}}
+.ebg{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:20px 16px;margin:0 2px 26px}.ebr{display:block;min-width:0;padding:0;text-align:left;background:none;color:var(--navy);border-radius:12px}.ebr em{display:block;font-style:normal;font-size:13.5px;font-weight:600;margin:9px 2px 0;color:var(--gray)}.ebr em.ok{color:var(--green)}.ebr em.on{color:var(--ink,var(--blue))}.ebr>i{display:block;height:4px;border-radius:9px;margin:7px 2px 0;background:color-mix(in srgb,var(--gray) 30%,transparent);overflow:hidden}.ebr>i>i{display:block;height:100%;background:var(--blue2)}
+.ebh{text-align:center;margin:0 0 20px}.ebh h3{font-size:25px;line-height:1.18;margin:20px 0 8px}.ebh p{margin:0 auto 6px;font-size:16.5px;line-height:1.45;max-width:36ch}.ebh small{font-size:14px;color:var(--gray)}.ebv{display:grid;gap:10px;margin:0 0 18px}.ebv button{min-height:52px}
+.ebi2 button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:10px 2px;text-align:left;font-size:16px;font-weight:500;background:none;color:var(--navy);border-radius:0;border-top:1px solid var(--line)}.ebi2 button:first-of-type{border-top:0}.ebi2 button span{flex:1;min-width:0}.ebi2 button b{flex:none;width:22px;color:var(--gray);font-size:15px}.ebi2 .ok b{color:var(--green)}
+.ebz b{display:block;margin:0 0 10px}.ebf a{display:block;padding:12px 0;min-height:44px;color:var(--ink,var(--blue));font-size:14.5px}
 .rav strong{color:var(--navy)}
 .iah b{font-size:18px}.iah p{margin:6px 0 0;line-height:1.45}.iap{margin:0 0 14px;padding-left:22px}.iap li{margin:0 0 9px;line-height:1.45}.iak{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;margin:0 0 14px}
 .iac{display:flex!important;align-items:flex-start;gap:12px;margin:12px 0;font-size:14px;line-height:1.4}.iac input{flex:none;width:24px;height:24px;min-height:0;margin:0;padding:0;appearance:auto;accent-color:var(--blue2)}.ian{margin:10px 4px 14px}
@@ -1004,7 +1001,7 @@ v.src="joannes-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Joannes atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.76 · Automações · 28/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
+const KEY='wallstreet.v1',BUILD='7.77 · Leitor novo e capas · 29/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const AUTOD={av:0,h:9,val:1,cat:1,res:1,lim:1,wv:1,bk:0};
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
@@ -1096,6 +1093,11 @@ function migrate(o){ // v2: saldo inicial, notificações, conquistas; parcelas 
  if(o.ach===undefined)o.ach=null;if(!o.limits||typeof o.limits!=='object')o.limits={};if(!o.flags||typeof o.flags!=='object')o.flags={};
  if(o.opening===undefined)o.opening=null;if(!Array.isArray(o.recon))o.recon=[];o.recon=o.recon.filter(r=>r&&Number.isInteger(r.c)&&Number.isInteger(r.adj)&&/^\d{4}-\d{2}-\d{2}$/.test(r.d||''));if(!o.ntf||typeof o.ntf!=='object'||!o.ntf.read)o.ntf={read:{}};if(!o.ntf.since){const d=new Date();o.ntf.since=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}o.v=2;wcEnsure(o);
  o.items.forEach(i=>{if(i.fim!==undefined&&!(typeof i.fim==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(i.fim)&&i.fixed&&i.fim>=(i.from||'')))delete i.fim;if(i.skip!==undefined){const k=Array.isArray(i.skip)?[...new Set(i.skip.filter(m=>typeof m==='string'&&/^\d{4}-\d{2}$/.test(m)))].slice(0,240):[];if(k.length)i.skip=k;else delete i.skip}});
+ if(o.el!==undefined){const L=o.el&&typeof o.el==='object'&&!Array.isArray(o.el)?o.el:{},id=/^[a-z0-9]{2,12}$/,num=v=>Number.isInteger(v)&&v>=0&&v<1e6,e={p:{},l:{},m:[]};
+  if(L.p&&typeof L.p==='object')Object.keys(L.p).slice(0,20).forEach(k=>{const v=L.p[k];if(/^[a-zA-Z]{2,12}$/.test(k)&&(typeof v==='boolean'||Number.isFinite(v)||(typeof v==='string'&&v.length<=160)))e.p[k]=v});
+  if(L.l&&typeof L.l==='object')Object.keys(L.l).slice(0,60).forEach(k=>{const v=L.l[k];if(id.test(k)&&Array.isArray(v)&&num(v[0])&&num(v[1]))e.l[k]=[v[0],v[1]]});
+  if(Array.isArray(L.m))e.m=L.m.filter(m=>m&&typeof m==='object'&&typeof m.id==='string'&&/^[a-z0-9]{4,24}$/.test(m.id)&&id.test(m.livroId)&&(m.tipo==='marcador'||m.tipo==='destaque')&&num(m.s)&&num(m.c)&&num(m.f)&&num(m.pagina)).slice(-400).map(m=>({id:m.id,livroId:m.livroId,tipo:m.tipo,s:m.s,c:m.c,f:m.f,texto:String(m.texto||'').slice(0,400),cor:['amarelo','verde','azul','rosa'].includes(m.cor)?m.cor:'amarelo',pagina:m.pagina,criadoEm:Number.isFinite(m.criadoEm)?m.criadoEm:0}));
+  if(L.d)e.d=1;o.el=e}
  if(o.eb!==undefined){const e={};if(o.eb&&typeof o.eb==='object'&&!Array.isArray(o.eb))Object.keys(o.eb).slice(0,60).forEach(k=>{if(/^[a-z0-9]{2,12}$/.test(k)&&Number.isInteger(o.eb[k])&&o.eb[k]>0&&o.eb[k]<100)e[k]=o.eb[k]});o.eb=e}
  if(o.bka!==undefined){const a=o.bka;o.bka=a&&typeof a==='object'&&[1,7,30].includes(a.f)?{f:a.f,pw:typeof a.pw==='string'?a.pw.slice(0,200):'',at:/^\d{4}-\d\d-\d\d$/.test(a.at||'')?a.at:'',fat:/^\d{4}-\d\d-\d\d$/.test(a.fat||'')?a.fat:'',err:a.err?1:0,ferr:a.ferr?1:0}:undefined;if(!o.bka)delete o.bka}
  if(o.auto!==undefined){const a=o.auto,r={};if(a&&typeof a==='object'&&!Array.isArray(a))Object.keys(AUTOD).forEach(k=>{if(Number.isInteger(a[k])&&a[k]>=0&&a[k]<=23)r[k]=k==='h'?a[k]:a[k]?1:0});o.auto=r}
@@ -1891,15 +1893,29 @@ const apkBtn=cl=>`<a class="b1 full apkbtn${cl||''}" href="${APKURL}" download="
 const OUTROS=[{n:'Ravenhall',d:'Um refúgio para leitores: sua biblioteca, seu progresso e suas anotações.',ic:'app-ravenhall.webp',web:'https://pauldavilafnc.github.io/leitura/',apk:'https://github.com/pauldavilafnc/leitura/releases/latest/download/ravenhall.apk'}];
 function outrosApps(){const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent||'');
  return `<div class="sec">Nossos outros apps</div>${OUTROS.map(a=>`<div class="card oapp"><div class="oah"><img src="${a.ic}" alt="" width="56" height="56" loading="lazy"><div><b>${a.n}</b><p class="lbl">${a.d}</p></div></div><div class="oab${ios?' one':''}">${ios?'':`<a class="b1" href="${a.apk}" target="_blank" rel="noopener noreferrer" aria-label="Baixar o ${a.n} para Android">Baixar app</a>`}<a class="${ios?'b1':'b2'}" href="${a.web}" target="_blank" rel="noopener noreferrer" aria-label="Abrir o ${a.n} no navegador">Abrir no navegador</a></div></div>`).join('')}`}
-/* ===== v7.72 — APRENDER: ebooks curtos. O texto fica em joannes-ebooks.js (carrega só ao abrir; também offline). S.eb = capítulos lidos por livro ===== */
-let EBO=null,EBC=0,EBL=0;
-const EBI={subir:'<path d="M4 20h4v-5h4v-5h4V5h4"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',onda:'<path d="M3 15c3-8 6-8 9 0s6 4 9-6"/>',cofre:'<rect x="4" y="5" width="16" height="13" rx="3"/><circle cx="12" cy="11.500" r="3"/><path d="M7 18v2M17 18v2"/>',mente:'<path d="M9 20v-3a7 7 0 1110-6c0 2 1 3 1 4h-2v2a2 2 0 01-2 2h-1v1"/>',ciclo:'<path d="M5 12a7 7 0 0112-5l2 2M19 12a7 7 0 01-12 5l-2-2M19 5v4h-4M5 19v-4h4"/>',mundo:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',broto:'<path d="M12 20v-9M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/>',barras:'<path d="M5 20v-6M12 20V9M19 20V4"/>',moeda:'<circle cx="12" cy="12" r="8"/><path d="M10 8h3a2 2 0 010 4h-3zM10 12h3.500a2 2 0 010 4H10zM10 8v8"/>'};
+/* ===== v7.72 — APRENDER: ebooks curtos. O texto fica em joannes-ebooks.js (carrega só ao abrir; também offline). S.eb = capítulos lidos por livro.
+   v7.77 — leitor de páginas (joannes-leitor.js, motor do Ravenhall) e capas em capas/<id>.webp. EBO = 'livro' (página do livro) ou 'livro/ler' (leitor aberto).
+   S.el = {p: preferências de leitura, l: {livro:[capítulo,letra]}, m: marcas, d: dica vista}; vai no backup e na criptografia como o resto. */
+let EBO=null,EBL=0,JLR=null,JLL=0,EBJ=null,EBD='';
 const EBG=[['vida','Qual é a sua situação hoje?'],['mente','Seu cérebro e o dinheiro'],['invest','Economia e investimentos do zero']];
 const ebs=()=>window.JEBOOKS||null,ebGet=id=>(ebs()||[]).find(b=>b.id===id),ebRead=id=>(S.eb||{})[id]||0;
-function ebAt(id){const b=ebGet(id),n=ebRead(id);return b&&n<b.c.length?n:0}
-function ebLoad(){if(ebs()||EBL===1)return;EBL=1;const e=document.createElement('script');e.src='joannes-ebooks.js';e.async=true;e.onload=()=>{EBL=0;if(EBO)EBC=ebAt(EBO);if(view==='apr')render()};e.onerror=()=>{EBL=2;e.remove();if(view==='apr')render()};document.head.appendChild(e)}
+const ebLer=()=>!!EBO&&EBO.endsWith('/ler'),ebId=()=>(EBO||'').split('/')[0],elS=()=>S.el||(S.el={p:{},l:{},m:[]});
+const ebOn=b=>ebRead(b.id)<b.c.length&&(ebRead(b.id)>0||!!(((S.el||{}).l||{})[b.id]||[0])[0]);
+const jsLoad=(src,ok,er)=>{const e=document.createElement('script');e.src=src;e.async=true;e.onload=ok;e.onerror=()=>{e.remove();er()};document.head.appendChild(e)};
+function ebLoad(){if(ebs()||EBL===1)return;EBL=1;jsLoad('joannes-ebooks.js',()=>{EBL=0;if(view==='apr')render()},()=>{EBL=2;if(view==='apr')render()})}
+function jlLoad(){if(window.JLeitor||JLL)return;JLL=1;jsLoad('joannes-leitor.js',()=>{JLL=0;ebSync()},()=>{JLL=0;if(view==='apr'&&ebLer()){toast('Não foi possível abrir o leitor. Confira a internet.',4000);navBack()}})}
+/* abre ou fecha o leitor conforme a tela atual; chamado ao fim de cada render */
+function ebSync(){const b=view==='apr'&&ebLer()&&ebGet(ebId());
+ if(!b||!$('#lock').hidden){if(JLR){const r=JLR;JLR=null;r.fechar();if(view==='apr')render()}if(view==='apr'&&EBO&&ebs())jlLoad();return}
+ if(!window.JLeitor)return jlLoad();if(JLR)return;
+ const n=b.c.length,sv=(elS().l||{})[b.id],r=ebRead(b.id),l=EBJ!=null?{s:EBJ+1,c:0}:sv?{s:sv[0],c:sv[1]}:r>0&&r<n?{s:r+1,c:0}:{s:0,c:0};EBJ=null;
+ const leu=k=>{if(k>ebRead(b.id)){S.eb=S.eb||{};S.eb[b.id]=k;return true}};
+ JLR=JLeitor.abrir({livro:b,fontes:window.JEBF||{},html:ebHtml,lugar:l,parado:ANIMM()==='off',dados:elS,salvar:()=>save(),capitulo:k=>{if(leu(k))save()},
+  terminar:()=>{leu(n);const o=JLR;JLR=null;if(o)o.fechar(false);delete elS().l[b.id];save();toast('Livro concluído! 🎉',2500);if(EBD===b.id)navBack();else go('apr',{eb:b.id,rep:1})},
+  sair:()=>navBack(),folha:(t,h)=>{$('#ov').innerHTML=`<div class="sheet jlf"><h3>${esc(t)}</h3>${h}<button class="b2 full" data-act="close" style="margin-top:12px">Fechar</button></div>`;$('#ov').hidden=false},fecharFolha:()=>closeOv(),aviso:(t,ms)=>toast(t,ms||2000),
+  ia:S.ia?t=>{IAD='Explique em palavras simples: “'+t.slice(0,420)+'”';iaOpen()}:null})}
 const ebMin=b=>Math.max(1,Math.round(b.c.reduce((a,c)=>a+c[1].split(/\s+/).length,0)/160));
-const ebCap=(b,x)=>`<span class="ebk ${x||''}" style="--a:${b.cor[0]};--b:${b.cor[1]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${EBI[b.ic]||''}</svg>${x==='big'?`<b>${esc(b.t)}</b><small>Joannes</small>`:''}</span>`;
+const ebCap=(b,x)=>`<span class="ebk ${x||''}" style="--a:${b.cor[0]};--b:${b.cor[1]}"><img src="capas/${b.id}.webp" alt="${x==='big'?'':esc(b.t)}" width="600" height="900" decoding="async"></span>`;
 function aprTiles(){const t=(v,ic,a,d)=>`<button type="button" class="apt" data-act="nav" data-id="${v}"><span class="mic">${MIC(ic)}</span><b>${a}</b><small>${d}</small></button>`;
  return `<div class="aptg">${t('apr','<path d="M12 6c-2-1.500-5-2-8-1.500V18c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13.500"/>','Aprender','Ebooks curtos sobre dinheiro')}${t('ia','<path d="M12 4l1.800 4.700L18.500 10.500l-4.700 1.800L12 17l-1.800-4.700L5.500 10.500l4.700-1.800zM18.500 16l.700 1.800 1.800.700-1.800.700-.700 1.800-.700-1.800-1.800-.700 1.800-.700z"/>','Assistente IA','Pergunte sobre suas finanças')}<button type="button" class="apt wide" data-act="cat" data-id="auto"><span class="mic">${MIC('<path d="M13 3L5 13.500h6L10 21l8-10.500h-6z"/>')}</span><span><b>Automações</b><small>Avisos, comprovantes, categorias e banco</small></span></button></div>`}
 function ravCta(t){const a=OUTROS[0],ios=/iPhone|iPad|iPod/i.test(navigator.userAgent||'');
@@ -1907,19 +1923,19 @@ function ravCta(t){const a=OUTROS[0],ios=/iPhone|iPad|iPod/i.test(navigator.user
 function ebHtml(t){const f=x=>esc(x),L=t.split('\n');let h='',ls='';const cl=()=>{if(ls){h+='</'+ls+'>';ls=''}},op=k=>{if(ls!==k){cl();h+='<'+k+'>';ls=k}};
  L.forEach(l=>{l=l.trim();if(!l)return;let m;if(l.startsWith('- ')){op('ul');h+='<li>'+f(l.slice(2))+'</li>'}else if(m=/^\d+\. (.*)/.exec(l)){op('ol');h+='<li>'+f(m[1])+'</li>'}else{cl();h+=l.startsWith('# ')?'<h4>'+f(l.slice(2))+'</h4>':l.startsWith('! ')?'<p class="ebd">'+f(l.slice(2))+'</p>':l.startsWith('> ')?'<p class="ebx"><b>Exemplo</b>'+f(l.slice(2))+'</p>':'<p>'+f(l)+'</p>'}});cl();return h}
 function vApr(){const B=ebs();if(!B){ebLoad();return subBar('Aprender')+`<div class="card empty">${EBL===2?'Não foi possível abrir os ebooks. Confira a internet.<br><button class="b1" style="margin-top:12px" data-act="ebret">Tentar de novo</button>':'Abrindo a biblioteca…'}</div>`}
- const b=EBO&&ebGet(EBO);if(b)return ebReader(b);
- const lv=(()=>{try{return finSit().level}catch(e){return''}})(),sg=ebGet({crt:'fundo',atn:'aperto',est:'sobrou',ok:'inv1'}[lv]||'cerebro'),nx=B.find(x=>ebRead(x.id)>0&&ebRead(x.id)<x.c.length),dst=nx||(ebRead(sg.id)<sg.c.length?sg:B.find(x=>!ebRead(x.id))),done=B.filter(x=>ebRead(x.id)>=x.c.length).length;
- const row=x=>{const r=Math.min(ebRead(x.id),x.c.length),n=x.c.length;return `<button type="button" class="ebr" data-act="ebopen" data-id="${x.id}">${ebCap(x)}<span class="ebt"><b>${esc(x.t)}</b><small>${esc(x.s)}</small><em>${r>=n?'✓ Lido':r?`Capítulo ${r+1} de ${n}`:`${n} capítulos · ${ebMin(x)} min`}</em></span>${MCH}</button>`};
+ const b=EBO&&ebGet(ebId());if(b)return ebPag(b);
+ const lv=(()=>{try{return finSit().level}catch(e){return''}})(),sg=ebGet({crt:'fundo',atn:'aperto',est:'sobrou',ok:'inv1'}[lv]||'cerebro'),nx=B.find(ebOn),dst=nx||(ebRead(sg.id)<sg.c.length?sg:B.find(x=>!ebRead(x.id))),done=B.filter(x=>ebRead(x.id)>=x.c.length).length;
+ const row=x=>{const n=x.c.length,r=Math.min(ebRead(x.id),n);return `<button type="button" class="ebr" data-act="ebopen" data-id="${x.id}">${ebCap(x)}${r>=n?'<em class="ok">✓ Lido</em>':ebOn(x)?`<em class="on">Capítulo ${r+1} de ${n}</em><i><i style="width:${Math.round(r/n*100)}%"></i></i>`:`<em>${n} capítulos · ${ebMin(x)} min</em>`}</button>`};
  return subBar('Aprender')+`<p class="lbl ebi">Ebooks curtos, em português simples. ${done?`Você já leu ${done} de ${B.length}.`:'Leia um capítulo por dia.'}</p>
- ${dst?`<button type="button" class="card ebs" data-act="ebopen" data-id="${dst.id}">${ebCap(dst,'big')}<span class="ebt"><small>${nx?'Continue lendo':'Sugestão para você'}</small><b>${esc(dst.t)}</b><small>${esc(dst.s)}</small><span class="b1 ebgo">${nx?'Continuar':'Começar'}</span></span></button>`:''}
- ${EBG.map(([g,t])=>`<div class="sec">${t}</div><div class="card mlist">${B.filter(x=>x.g===g).map(row).join('')}</div>`).join('')}
+ ${dst?`<button type="button" class="card ebs" data-act="${nx?'ebler':'ebopen'}" data-id="${dst.id}">${ebCap(dst,'big')}<span class="ebt"><small>${nx?'Continue lendo':'Sugestão para você'}</small><b>${esc(dst.t)}</b><small>${nx?`Capítulo ${ebRead(dst.id)+1} de ${dst.c.length}`:esc(dst.s)}</small><span class="b1 ebgo">${nx?'Continuar':'Ver o livro'}</span></span></button>`:''}
+ ${EBG.map(([g,t])=>`<div class="sec">${t}</div><div class="ebg">${B.filter(x=>x.g===g).map(row).join('')}</div>`).join('')}
  ${ravCta('Gosta de ler?')}<p class="lbl ebn">Conteúdo educativo, conferido em dezembro de 2026. Não é recomendação de investimento.</p>`}
-function ebReader(b){const n=b.c.length,i=Math.min(EBC,n-1),c=b.c[i],last=i===n-1,F=window.JEBF||{};
- return subBar(b.t)+`<div class="ebp" role="group" aria-label="Capítulos">${b.c.map((x,k)=>`<button type="button" data-act="ebcap" data-id="${k}" class="${k===i?'on':k<ebRead(b.id)?'ok':''}" aria-label="Capítulo ${k+1}: ${esc(x[0])}"${k===i?' aria-current="true"':''}><i></i></button>`).join('')}</div>
- ${i===0?`<div class="ebh">${ebCap(b,'big')}<p>${esc(b.s)}</p></div>`:''}
- <article class="card ebb"><small>Capítulo ${i+1} de ${n}</small><h3>${esc(c[0])}</h3>${ebHtml(c[1])}</article>
- <div class="ebv">${i?`<button class="b2" data-act="ebcap" data-id="${i-1}">Voltar</button>`:''}${last?`<button class="b1" data-act="ebend">${ebRead(b.id)>=n?'Ver outros ebooks':'Terminei de ler'}</button>`:`<button class="b1" data-act="ebcap" data-id="${i+1}">Próximo capítulo</button>`}</div>
- ${last?`${b.go?`<div class="card ebz"><b>Coloque em prática agora</b><button class="b2 full" data-act="nav" data-id="${b.go[0]}">${esc(b.go[1])}</button></div>`:''}${ravCta('Quer ler mais?')}<details class="card mo ebf"><summary>De onde vieram as informações</summary>${b.f.map(k=>F[k]?`<a href="${F[k][1]}" target="_blank" rel="noopener noreferrer">${esc(F[k][0])}</a>`:'').join('')}<p class="lbl">Conferido em dezembro de 2026. Taxas e regras mudam. Conteúdo educativo, não é recomendação de investimento.</p></details>`:''}`}
+function ebPag(b){const n=b.c.length,r=ebRead(b.id),F=window.JEBF||{};
+ return subBar('Aprender')+`<div class="ebh">${ebCap(b,'max')}<h3>${esc(b.t)}</h3><p>${esc(b.s)}</p><small>${r>=n?'✓ Lido · ':''}${n} capítulos · ${ebMin(b)} min de leitura</small></div>
+ <div class="ebv"><button class="b1" data-act="ebler" data-id="${b.id}">${r>=n&&!((S.el||{}).l||{})[b.id]?'Ler de novo':ebOn(b)||((S.el||{}).l||{})[b.id]?'Continuar lendo':'Começar a ler'}</button><button class="b2" data-act="ebepub" data-id="${b.id}">Baixar em EPUB</button></div>
+ ${b.go?`<div class="card ebz"><b>Coloque em prática</b><button class="b2 full" data-act="nav" data-id="${b.go[0]}">${esc(b.go[1])}</button></div>`:''}
+ <div class="card ebi2"><h3>Capítulos</h3>${b.c.map((x,k)=>`<button type="button" data-act="ebcap" data-id="${k}" class="${k<r?'ok':''}"><b>${k<r?'✓':k+1}</b><span>${esc(x[0])}</span></button>`).join('')}</div>
+ ${ravCta('Quer ler mais?')}<details class="card mo ebf"><summary>De onde vieram as informações</summary>${b.f.map(k=>F[k]?`<a href="${F[k][1]}" target="_blank" rel="noopener noreferrer">${esc(F[k][0])}</a>`:'').join('')}<p class="lbl">Conferido em dezembro de 2026. Taxas e regras mudam. Conteúdo educativo, não é recomendação de investimento.</p></details>`}
 
 /* ===== v7.72 — ASSISTENTE DE IA (Groq, plano grátis). Cada pessoa usa a PRÓPRIA chave: ela fica em S.ia (cifrada junto com os dados quando há senha),
    nunca vai para o backup nem para o repositório. Só sai do aparelho o que iaData() monta, e só depois do consentimento. Nomes viram códigos (Conta-1, Dívida-1…)
@@ -2019,13 +2035,13 @@ function nbMoney(root){try{if(!root)return;const w=document.createTreeWalker(roo
 function heroFit(){try{const r=document.querySelector('#s-home .hrow'),b=r&&r.querySelector('.big');if(!b||!r.querySelector('.spk'))return;r.classList.remove('lg');const g=document.createRange();g.selectNodeContents(b);if(g.getBoundingClientRect().right>r.querySelector('.spk').getBoundingClientRect().left-6)r.classList.add('lg')}catch(e){}}
 function render(){
  try{document.querySelectorAll('details[data-det]').forEach(d=>{d.open?DET.add(d.dataset.det):DET.delete(d.dataset.det)})}catch(e){}
- if(view==='cfg'&&!CFGCAT)view='mais';applyPref();document.body.classList.toggle('subpg',SECV.includes(view));document.body.classList.toggle('semcalc',view==='ia'||(view==='apr'&&!!EBO)||(view==='cfg'&&CFGCAT==='auto'));
+ if(view==='cfg'&&!CFGCAT)view='mais';applyPref();document.body.classList.toggle('subpg',SECV.includes(view));document.body.classList.toggle('semcalc',view==='ia'||(view==='apr'&&ebLer())||(view==='cfg'&&CFGCAT==='auto'));
  for(const k in VIEWS){$('#'+VIEWS[k][3]).hidden=k!==view}
  const fk=a11yFocusKey();try{$('#'+VIEWS[view][3]).innerHTML=(MEMO=new Map(),(()=>{try{return finHead(VIEWS[view][2]())}finally{MEMO=null}})())}catch(e){$('#'+VIEWS[view][3]).innerHTML='<div class="card">Erro ao exibir esta tela. Seus dados continuam salvos.</div>';console.error(e)}nbMoney($('#'+VIEWS[view][3]));if(view==='home')heroFit();a11yFocusBack(fk);pqvCheck();persistReq();bktCheck();try{window.__qtRefresh&&window.__qtRefresh()}catch(e){}{const sc=$('#'+VIEWS[view][3]);if(view!==LASTV&&ANIMM()!=='off'){sc.classList.remove('vin');void sc.offsetWidth;sc.classList.add('vin');setTimeout(()=>sc.classList.remove('vin'),800)}}
  {const nv=$('#nav'),g=navGrp(view);
  if(nv.dataset.k!=='v760'){nv.innerHTML=navHtml();nv.dataset.k='v760'}
  nv.querySelectorAll('button[data-g]').forEach(b=>{const on=b.dataset.g===g;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- navInd();if(view!==LASTV){nv.querySelectorAll('button.pop').forEach(b=>b.classList.remove('pop'));const nb=$('#nav button.on');if(nb&&ANIMM()==='on'){void nb.offsetWidth;nb.classList.add('pop')}LASTV=view}}}
+ navInd();if(view!==LASTV){nv.querySelectorAll('button.pop').forEach(b=>b.classList.remove('pop'));const nb=$('#nav button.on');if(nb&&ANIMM()==='on'){void nb.offsetWidth;nb.classList.add('pop')}LASTV=view}}ebSync()}
 /* indicador que desliza sob a aba ativa (um só elemento; só transform) */
 let LASTIND=null,RZT=0;
 function navInd(){const n=$('#nav');if(!n)return;const old=n.querySelector('#navind');if(old)old.remove();const b=n.querySelector('button.on');if(!b)return;
@@ -2049,7 +2065,7 @@ function hop(f){if(HLOCK)HQ.push(f);else f()}
 function hback(){hlock();try{history.back()}catch(e){HLOCK=0}}
 function hgo(n,then){hlock();HPEND=then||null;try{history.go(n)}catch(e){HLOCK=0;HPEND=null;if(then)then()}}
 function paint(y){render();window.scrollTo(0,y||0);a11yView()}
-function applyScr(to,y){let v=VIEWS[to.v]?to.v:'home';CFGCAT=to.cat||null;RPT=to.rpt||null;ACCO=to.acc||null;CCO=to.cc||null;CCM=null;{const e=to.eb||null;if(e!==EBO){EBO=e;EBC=e?ebAt(e):0}}if(to.rct)RCT=to.rct;if(v==='cfg'&&!CFGCAT)v='mais';if(v==='home'&&view!=='home')G=null;view=v;paint(y)}
+function applyScr(to,y){let v=VIEWS[to.v]?to.v:'home';CFGCAT=to.cat||null;RPT=to.rpt||null;ACCO=to.acc||null;CCO=to.cc||null;CCM=null;EBO=to.eb||null;if(to.rct)RCT=to.rct;if(v==='cfg'&&!CFGCAT)v='mais';if(v==='home'&&view!=='home')G=null;view=v;paint(y)}
 function ovIsOpen(){const o=document.getElementById('ov');return IAO||(!!o&&!o.hidden&&o.childElementCount>0)}
 function ovSync(){const op=ovIsOpen();
  if(op&&!OVH){OVH=1;hop(()=>{if(!ovIsOpen()){OVH=0;return}hsaveY();try{history.pushState(Object.assign({jn:1,ov:1,d:HD},snap()),'')}catch(e){}})}
@@ -2067,7 +2083,7 @@ function hinit(){try{history.replaceState({jn:1,d:0,v:'home'},'')}catch(e){}HD=0
 function go(v,o){o=o||{};if(v==='loja'||v==='masc'||!VIEWS[v])v='home';if(v==='cfg'&&!o.cat)v='mais';
  if(ovIsOpen())closeOv();
  const tab=TABS.includes(v);
- const setS=()=>{const was=view;CFGCAT=v==='cfg'?o.cat:null;if(v==='acc'&&(was!=='acc'||o.acc!==undefined))ACCO=o.acc||null;if(v==='cc'&&(was!=='cc'||o.cc!==undefined)){CCO=o.cc||null;CCM=null}if(v==='rec'&&o.rct!==undefined)RCT=o.rct;if(v==='apr'&&(was!=='apr'||o.eb!==undefined)){EBO=o.eb||null;EBC=EBO?ebAt(EBO):0}if(v==='home'&&was!=='home')G=null;view=v},
+ const setS=()=>{const was=view;CFGCAT=v==='cfg'?o.cat:null;if(v==='acc'&&(was!=='acc'||o.acc!==undefined))ACCO=o.acc||null;if(v==='cc'&&(was!=='cc'||o.cc!==undefined)){CCO=o.cc||null;CCM=null}if(v==='rec'&&o.rct!==undefined)RCT=o.rct;if(v==='apr'&&(was!=='apr'||o.eb!==undefined))EBO=o.eb||null;if(v==='home'&&was!=='home')G=null;view=v},
   fin=()=>{paint(0);if(o.anchor)setTimeout(()=>{const e=document.getElementById(o.anchor);if(e&&view===v){e.scrollIntoView({block:'start',behavior:'auto'});window.scrollBy(0,-12)}},60)};
  hop(()=>{const old=snap();hsaveY();
   if(v==='home'&&HD>0){hgo(-HD,()=>{setS();fin()});return}
@@ -2532,8 +2548,9 @@ function vBus(){return `${subBar('Buscar')}
  <div class="card"><label class="lbl" for="busq">O que você procura?</label><input id="busq" type="search" enterkeyhint="search" placeholder="Lançamento, nota, contato Pix…" autocomplete="off" maxlength="60" value="${esc(BUSQ)}"></div><div id="busr" class="card mlist" aria-live="polite">${busList()}</div>`}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='busq'){BUSQ=e.target.value;const r=$('#busr');if(r)r.innerHTML=busList()}});
 Object.assign(ACT,{ebopen:id=>go('apr',{eb:id}),ebret:()=>{EBL=0;render()},
- ebcap:id=>{const b=ebGet(EBO),k=+id;if(!b||!(k>=0&&k<b.c.length))return;if(k>EBC&&ebRead(b.id)<k){S.eb=S.eb||{};S.eb[b.id]=k;save()}EBC=k;render();window.scrollTo(0,0)},
- ebend:()=>{const b=ebGet(EBO);if(!b)return;const nv=ebRead(b.id)<b.c.length;S.eb=S.eb||{};S.eb[b.id]=b.c.length;save();if(nv){toast('Livro concluído! 🎉',2500);render();const e=document.querySelector('.ebz');if(e)e.scrollIntoView({block:'center',behavior:'auto'})}else navBack()},
+ ebler:id=>{EBD=EBO===id?id:'';const b=ebGet(id);if(!b)return;if(ebRead(id)>=b.c.length&&!elS().l[id])EBJ=-1;go('apr',{eb:id+'/ler'})},
+ ebcap:k=>{const id=ebId();if(!ebGet(id))return;EBD=id;EBJ=+k;go('apr',{eb:id+'/ler'})},
+ ebepub:async id=>{const b=ebGet(id);if(!b)return;try{if(!window.JLeitor)await new Promise((ok,no)=>jsLoad('joannes-leitor.js',ok,no));const u=URL.createObjectURL(await JLeitor.epub(b,window.JEBF||{},ebHtml)),a=document.createElement('a');a.href=u;a.download=b.t.normalize('NFD').replace(/[^\w .-]/g,'').replace(/\.+$/,'')+' - Joannes.epub';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(!NATV())toast('Ebook baixado. Abra no Ravenhall ou em outro leitor.',3500)}catch(e){toast('Não foi possível gerar o arquivo. Confira a internet.',3500)}},
  iaq:id=>iaAsk((IAQ[+id]||[])[1]),iaretry:()=>{const u=IAM.map(m=>m.r).lastIndexOf('u');if(u<0||IAB)return;const q=IAM[u].t;IAM=IAM.slice(0,u);iaAsk(q)},
  iaoff:()=>ask('Desligar o assistente e apagar a chave deste aparelho? Seus dados financeiros não mudam.',()=>{delete S.ia;IAM=[];IAN++;IAB=0;commit('Assistente desligado');iaPaint()}),
  iacopy:async()=>{const D=iaData(),t='Você é um assistente financeiro. Responda em português simples, sem inventar números. Estes são os meus dados:\n\n'+D.t+'\n\nComo está a minha situação e qual deve ser o meu próximo passo?';try{await navigator.clipboard.writeText(t);toast('Resumo copiado ✓')}catch(e){toast('Não foi possível copiar neste navegador.',3000)}}});
