@@ -6,6 +6,8 @@ Ponto de restauração: `index_v7.77.html` e `sw_v7.77.js`.
 
 **Virada realista desligava no Android.** Causa: com "movimento reduzido" (animações do sistema desligadas ou economia de bateria) o leitor pulava o efeito sem avisar. Não era incompatibilidade: o efeito não usa CSS 3D (`preserve-3d`, `perspective`), e sim camadas com `translate`, `rotate` e recorte. Agora vale só a opção "Virar a página" do leitor; "Sem efeito" desliga.
 
+**Arrasto rápido voltava a página em aparelho lento.** O Android entregava só `touchstart` e `touchend`, seguido de um clique onde o dedo saiu, e esse clique caía na borda de voltar. O fim do toque agora decide o gesto, e o clique que vem depois de um arrasto é ignorado.
+
 **Introdução do aplicativo** (Mais → Aparência): `localStorage['joannes.intro']='0'` desliga. Só neste aparelho, fora do backup, como o botão flutuante. O vídeo não é apagado.
 
 **Versão para validar:** `android.yml` ganhou a opção `teste`: publica como pré-lançamento, não vira a mais recente e não é oferecida pelo aviso de atualização.

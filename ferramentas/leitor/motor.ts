@@ -301,10 +301,11 @@ export class Motor {
   }
   /* ---------- toque ---------- */
   private gestos() {
-    const o = { signal: this.sinal.signal }; let t: { x: number; y: number; t: number; eixo: '' | 'x' | 'y'; px: number; py: number; ux: number; ut: number; vx: number } | null = null, pinca: { d: number; z: number; feito: number; mx: number; my: number } | null = null, ultimo = 0;
+    const o = { signal: this.sinal.signal }; let t: { x: number; y: number; t: number; eixo: '' | 'x' | 'y'; px: number; py: number; ux: number; ut: number; vx: number } | null = null, pinca: { d: number; z: number; feito: number; mx: number; my: number } | null = null, ultimo = 0, semClique = 0;
     const dist = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
     const texto = this.livro.formato !== 'pdf', selecionando = () => !!getSelection()?.toString();
     this.palco.addEventListener('touchstart', (e) => {
+      semClique = 0;
       if (e.touches.length === 2) { t = null; pinca = { d: dist(e), z: this.zoom, feito: 0, mx: (e.touches[0].clientX + e.touches[1].clientX) / 2, my: (e.touches[0].clientY + e.touches[1].clientY) / 2 }; if (!this.animando && this.modo === 'pagina') this.posicionar(); return; }
       if (e.touches.length === 1) { if (this.animando) { cancelAnimationFrame(this.quadro); this.concluir?.(); } t = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now(), eixo: '', px: this.pan.x, py: this.pan.y, ux: e.touches[0].clientX, ut: performance.now(), vx: 0 }; this.aquecer(); }
     }, { ...o, passive: true });
@@ -323,12 +324,14 @@ export class Motor {
     }, { ...o, passive: false });
     const soltou = (e: TouchEvent) => {
       if (pinca) { if (e.touches.length < 2) { const era = pinca; pinca = null; if (texto) { this.palco.style.transform = ''; this.ev.pinca(null); if (era.feito) this.ev.tamanho(era.feito); } if (!texto && this.modo === 'rolagem') { const m = /scale\(([\d.]+)\)/.exec(this.rolo.style.transform); this.rolo.style.cssText = ''; if (m) { this.zoom = Math.max(1, Math.min(3, era.z * Number(m[1]))); const v = ++this.vez; this.soltarTudo(); void this.irPara(this.ancora, v, false); } } } return; }
-      if (!t) return; const f = e.changedTouches[0], dx = f.clientX - t.x, ms = performance.now() - t.t, era = t; t = null;
+      if (!t) return; const f = e.changedTouches[0], dx = f.clientX - t.x, dy = f.clientY - t.y, ms = performance.now() - t.t, era = t; t = null;
+      // aparelho lento e gesto rápido: o Android entrega só o começo e o fim, e ainda manda um clique onde o dedo saiu
+      if (Math.hypot(dx, dy) > 9) { semClique = performance.now() + 900; if (!era.eixo && this.zoom <= 1) era.eixo = Math.abs(dx) > Math.abs(dy) * .75 ? 'x' : 'y'; }
       if (this.modo === 'pagina' && era.eixo === 'x' && !selecionando()) { const d = dx < 0 ? 1 : -1, foi = Math.min(1, Math.abs(dx) / this.L); const volta = era.vx * d > .25 && performance.now() - era.ut < 120; if (e.type !== 'touchcancel' && !volta && (foi > .28 || (ms < 320 && Math.abs(dx) > 28))) { this.embalo = performance.now() - era.ut < 120 ? Math.abs(era.vx) : 0; this.avancar(d, this.prefs.virada === 'simples' ? 0 : foi); } else this.voltarAoLugar(d, foi); } else if (this.modo === 'pagina' && !this.animando && !this.mao && this.zoom <= 1) setTimeout(() => { if (!this.animando && !this.mao && !this.fechado) this.posicionar(); }, 60);
     };
     this.palco.addEventListener('touchend', soltou, o); this.palco.addEventListener('touchcancel', soltou, o);
     this.palco.addEventListener('click', (e) => {
-      if (selecionando()) return; const a = (e.target as Element).closest<HTMLElement>('[data-href],[data-fora]');
+      if (performance.now() < semClique) { semClique = 0; return; } if (selecionando()) return; const a = (e.target as Element).closest<HTMLElement>('[data-href],[data-fora]');
       if (a) { if (a.dataset.fora) this.ev.fora(a.dataset.fora); else this.ev.link(a.dataset.href!, Number(a.closest<HTMLElement>('.camada')?.dataset.s ?? this.s)); return; }
       const l = this.letraNoPonto(e.clientX, e.clientY), m = l && this.marcas.find((x) => x.tipo === 'destaque' && x.s === l.s && l.c >= x.c && l.c <= x.f); if (m) { this.ev.tocarMarca(m.id); return; }
       const agora = performance.now(); if (!texto && this.modo === 'pagina' && agora - ultimo < 300) { ultimo = 0; this.ampliar(this.zoom > 1 ? 1 : 2.2, e.clientX, e.clientY); return; } ultimo = agora;
