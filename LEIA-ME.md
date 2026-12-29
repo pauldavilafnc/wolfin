@@ -1,3 +1,19 @@
+# v7.78 · Leitor corrigido e introdução opcional (29/12/2026)
+
+Ponto de restauração: `index_v7.77.html` e `sw_v7.77.js`.
+
+**Letras sumiam no leitor.** Causa: `vestir()` (leitor.ts) reescrevia todas as classes de `#jl` a cada mudança e apagava `pronto`, que mantém `.jl-palco` com opacidade 1. O texto seguia no lugar, invisível. Agora só liga e desliga as classes de aparência. Além disso, a página atual fica congelada na tela (`congelar`, `velhas`) até a nova estar medida, então não há quadro em branco. A pinça passou a aplicar o tamanho ao soltar os dedos, com prévia ao vivo: antes a página era trocada no meio do gesto e ele se perdia.
+
+**Virada realista desligava no Android.** Causa: com "movimento reduzido" (animações do sistema desligadas ou economia de bateria) o leitor pulava o efeito sem avisar. Não era incompatibilidade: o efeito não usa CSS 3D (`preserve-3d`, `perspective`), e sim camadas com `translate`, `rotate` e recorte. Agora vale só a opção "Virar a página" do leitor; "Sem efeito" desliga.
+
+**Introdução do aplicativo** (Mais → Aparência): `localStorage['joannes.intro']='0'` desliga. Só neste aparelho, fora do backup, como o botão flutuante. O vídeo não é apagado.
+
+**Versão para validar:** `android.yml` ganhou a opção `teste`: publica como pré-lançamento, não vira a mais recente e não é oferecida pelo aviso de atualização.
+
+`sw.js` cache v44. `S` não mudou. Testes: `leitor_intro_v778` e `tests/emulador/automacoes.py`, parte 12.
+
+---
+
 # v7.77 · Leitor de páginas e capas novas (29/12/2026)
 
 Ponto de restauração: `index_v7.76.html` e `sw_v7.76.js`.

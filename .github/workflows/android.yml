@@ -6,6 +6,11 @@ name: App Android
 #   Secrets (Settings → Secrets and variables → Actions): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 on:
   workflow_dispatch:
+    inputs:
+      teste:
+        description: "Versão para validar: não vira a mais recente e o aviso de atualização não a oferece"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,7 +42,7 @@ jobs:
           npx cap add android
           npx cap sync android
       - name: Ajustar projeto Android (ícone, versão, cores)
-        run: python3 nativo/preparar.py android ${{ github.run_number }} "7.77.${{ github.run_number }}"
+        run: python3 nativo/preparar.py android ${{ github.run_number }} "7.78.${{ github.run_number }}"
       - name: Compilar
         working-directory: nativo/android
         run: |
@@ -77,5 +82,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "${{ inputs.teste }}" = "true" ]; then
+            gh release create "teste-${{ github.run_number }}" saida/Wolfin.apk --target "$GITHUB_SHA" --prerelease --latest=false --title "Joannes para validar #${{ github.run_number }}" --notes "Versão para validação, antes de publicar."
+            exit 0
+          fi
           TAG="app-${{ github.run_number }}"
           gh release create "$TAG" saida/* --title "Joannes app Android #${{ github.run_number }} ($TIPO)" --notes "APK $TIPO gerado automaticamente. Instale tocando no arquivo Wolfin.apk." --latest

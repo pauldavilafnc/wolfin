@@ -5,7 +5,7 @@ import { FONTES, type LivroAberto, type Lugar, type Marca, type PrefsLeitor } fr
 interface Camada { s: number; el: HTMLDivElement; mov: HTMLDivElement; cont: HTMLDivElement; n: number; k: number; pronta: Promise<void>; nos: Text[] | null; ini: number[]; morta: boolean }
 export interface Trecho { s: number; c: number; f: number }
 export interface Situacao { lugar: Lugar; fim: boolean; inicio: boolean; salto: boolean; /** Foi a leitura em voz alta que virou a página. */ voz: boolean }
-interface Eventos { virou(): void; mover(s: Situacao): void; tocarCentro(): void; tocarMarca(id: string): void; link(href: string, s: number): void; fora(url: string): void; tamanho(passo: number): void }
+interface Eventos { virou(): void; mover(s: Situacao): void; tocarCentro(): void; tocarMarca(id: string): void; /** Pinça: escala ao vivo e letra que vai resultar; nulo quando termina. */ pinca(passo: number | null): void; link(href: string, s: number): void; fora(url: string): void; tamanho(passo: number): void }
 
 const px = (n: number) => `${Math.round(n * 100) / 100}px`;
 const suave = (t: number) => 1 - (1 - t) ** 3;
@@ -36,20 +36,33 @@ export class Motor {
     this.rolo.addEventListener('scroll', () => this.aoRolar(), { passive: true, signal: this.sinal.signal });
   }
   async abrir(l: Lugar) { this.ancora = l; await this.refazer(); }
-  async aplicar(p: PrefsLeitor) { const so = (['brilho', 'fundo', 'tinta', 'papel', 'textura', 'grao', 'sombra', 'amarelado', 'folhas', 'orientacao', 'telaAcesa', 'somPagina', 'musica', 'volume', 'teclasVolume', 'vozRitmo', 'voz'] as string[]); const muda = Object.keys(p).some((k) => !so.includes(k) && p[k as keyof PrefsLeitor] !== this.prefs[k as keyof PrefsLeitor]); this.prefs = p; if (muda) await this.refazer(); }
-  fechar() { this.fechado = true; this.vez++; cancelAnimationFrame(this.quadro); clearTimeout(this.espera); this.obs.disconnect(); this.sinal.abort(); this.soltarTudo(); for (const c of ['amarelo', 'verde', 'azul', 'rosa', 'busca', 'voz']) realces?.delete('l-' + c); this.palco.replaceChildren(); }
+  async aplicar(p: PrefsLeitor) { const so = (['brilho', 'fundo', 'tinta', 'papel', 'textura', 'grao', 'sombra', 'amarelado', 'folhas', 'orientacao', 'telaAcesa', 'somPagina', 'musica', 'volume', 'teclasVolume', 'vozRitmo', 'voz'] as string[]); const muda = Object.keys(p).some((k) => !so.includes(k) && p[k as keyof PrefsLeitor] !== this.prefs[k as keyof PrefsLeitor]); this.prefs = p; if (muda) { this.refazendo++; try { await this.refazer(); } finally { this.refazendo--; } } else if (!this.refazendo) for (const v of ['--l-fonte', '--l-tam', '--l-linhas', '--l-par', '--l-alinhar', '--l-hifen']) this.camadas.get(this.s)?.cont.style.removeProperty(v); }
+  fechar() { this.fechado = true; this.vez++; cancelAnimationFrame(this.quadro); clearTimeout(this.espera); this.obs.disconnect(); this.sinal.abort(); this.soltarTudo(); this.soltarVelhas(); for (const c of ['amarelo', 'verde', 'azul', 'rosa', 'busca', 'voz']) realces?.delete('l-' + c); this.palco.replaceChildren(); }
 
   /* ---------- montagem ---------- */
   private margens() { const m = this.livro.formato === 'pdf' ? 0 : Math.min(this.prefs.margem, this.L * .16); return { m, col: this.modo === 'pagina' && this.livro.formato !== 'pdf' && this.L >= 900 && this.L > this.A ? 2 : 1 }; }
+  /* Joannes 7.78: ao trocar letra, fonte ou espaço, a página que está na tela fica, com o jeito antigo congelado nela,
+   * até a nova estar medida e no lugar. Assim nunca há um instante em branco, mesmo em aparelho lento. */
+  private velhas: Camada[] = []; private refazendo = 0;
+  private guardarVelha() {
+    const at = this.camadas.get(this.s); if (this.modo !== 'pagina' || this.livro.formato === 'pdf' || !at || at.el.style.visibility === 'hidden') return false;
+    this.camadas.delete(this.s); this.velhas.push(at); return true;
+  }
+  private soltarVelhas() { for (const c of this.velhas) this.soltar(c); this.velhas = []; }
+  /** Chamado antes de a aparência mudar: prende na página atual a letra e o espaço com que ela foi medida. */
+  congelar() {
+    if (this.animando) { cancelAnimationFrame(this.quadro); this.concluir?.(); }
+    const at = this.camadas.get(this.s); if (!at || this.modo !== 'pagina' || at.cont.style.getPropertyValue('--l-tam')) return; const g = getComputedStyle(this.palco); for (const v of ['--l-fonte', '--l-tam', '--l-linhas', '--l-par', '--l-alinhar', '--l-hifen']) at.cont.style.setProperty(v, g.getPropertyValue(v));
+  }
   private soltarTudo() { this.camadas.forEach((c) => this.soltar(c)); this.camadas.clear(); if (this.copia) this.soltar(this.copia); this.copia = null; }
   private soltar(c: Camada) { c.morta = true; this.livro.limpar(c.cont); c.el.remove(); }
   private async refazer() {
-    const v = ++this.vez; cancelAnimationFrame(this.quadro); this.animando = false; this.guardarFolha();
+    const v = ++this.vez; cancelAnimationFrame(this.quadro); this.animando = false; this.mao = null; this.concluir = null; this.guardarFolha(); const antes = this.modo;
     this.L = Math.floor(this.palco.clientWidth); this.A = Math.floor(this.palco.clientHeight); this.T = this.palco.offsetTop; this.H = this.palco.parentElement?.clientHeight || this.A; this.verso.chave = ''; this.modo = this.prefs.virada === 'rolagem' ? 'rolagem' : 'pagina'; this.pan = { x: 0, y: 0 };
     if (this.modo === 'pagina' || this.livro.formato !== 'pdf') this.zoom = 1;
-    this.soltarTudo(); this.palco.dataset.modo = this.modo; this.palco.dataset.formato = this.livro.formato; if (!this.L) return;
-    if (this.livro.formato !== 'pdf') { await this.esperarFonte(); if (v !== this.vez) return; }
-    await this.irPara(this.ancora, v, false);
+    if (!this.L) return; const novo = this.modo; this.modo = antes; if (this.livro.formato !== 'pdf') { await this.esperarFonte(); if (v !== this.vez) return; }
+    this.guardarVelha(); this.modo = novo; this.soltarTudo(); this.palco.dataset.modo = novo; this.palco.dataset.formato = this.livro.formato; if (novo !== 'pagina') this.soltarVelhas();
+    await this.irPara(this.ancora, v, false); if (v === this.vez) this.soltarVelhas();
   }
   /** A página só pode ser medida com a fonte certa já carregada; senão o texto anda depois. */
   private async esperarFonte() {
@@ -298,7 +311,7 @@ export class Motor {
     this.palco.addEventListener('touchmove', (e) => {
       if (pinca && e.touches.length === 2) {
         e.preventDefault(); const k = dist(e) / pinca.d;
-        if (texto) { const n = Math.trunc(Math.log(k) / Math.log(1.14)); if (n !== pinca.feito) { this.ev.tamanho(n - pinca.feito); pinca.feito = n; } }
+        if (texto) { const n = Math.trunc(Math.log(k) / Math.log(1.14)); if (n !== pinca.feito) { pinca.feito = n; this.ev.pinca(n); } if (this.modo === 'pagina') this.palco.style.transform = `scale(${Math.max(.75, Math.min(1.5, k)).toFixed(3)})`; }
         else if (this.modo === 'pagina') this.ampliar(pinca.z * k); else this.rolo.style.cssText = `transform-origin:${pinca.mx}px ${pinca.my}px;transform:scale(${Math.max(.6, Math.min(3, pinca.z * k)) / pinca.z})`;
         return;
       }
@@ -309,7 +322,7 @@ export class Motor {
       e.preventDefault(); if (this.prefs.virada === 'simples') return; const d = dx < 0 ? 1 : -1, al = this.alvo(d); if (this.podeDobrar(al)) this.puxar(d, al, t.x, t.y, dx, dy); else if (al) this.desenhar(d, Math.min(1, Math.abs(dx) / this.L)); else this.posicionar(dx * .25);
     }, { ...o, passive: false });
     const soltou = (e: TouchEvent) => {
-      if (pinca) { if (e.touches.length < 2) { const era = pinca; pinca = null; if (!texto && this.modo === 'rolagem') { const m = /scale\(([\d.]+)\)/.exec(this.rolo.style.transform); this.rolo.style.cssText = ''; if (m) { this.zoom = Math.max(1, Math.min(3, era.z * Number(m[1]))); const v = ++this.vez; this.soltarTudo(); void this.irPara(this.ancora, v, false); } } } return; }
+      if (pinca) { if (e.touches.length < 2) { const era = pinca; pinca = null; if (texto) { this.palco.style.transform = ''; this.ev.pinca(null); if (era.feito) this.ev.tamanho(era.feito); } if (!texto && this.modo === 'rolagem') { const m = /scale\(([\d.]+)\)/.exec(this.rolo.style.transform); this.rolo.style.cssText = ''; if (m) { this.zoom = Math.max(1, Math.min(3, era.z * Number(m[1]))); const v = ++this.vez; this.soltarTudo(); void this.irPara(this.ancora, v, false); } } } return; }
       if (!t) return; const f = e.changedTouches[0], dx = f.clientX - t.x, ms = performance.now() - t.t, era = t; t = null;
       if (this.modo === 'pagina' && era.eixo === 'x' && !selecionando()) { const d = dx < 0 ? 1 : -1, foi = Math.min(1, Math.abs(dx) / this.L); const volta = era.vx * d > .25 && performance.now() - era.ut < 120; if (e.type !== 'touchcancel' && !volta && (foi > .28 || (ms < 320 && Math.abs(dx) > 28))) { this.embalo = performance.now() - era.ut < 120 ? Math.abs(era.vx) : 0; this.avancar(d, this.prefs.virada === 'simples' ? 0 : foi); } else this.voltarAoLugar(d, foi); } else if (this.modo === 'pagina' && !this.animando && !this.mao && this.zoom <= 1) setTimeout(() => { if (!this.animando && !this.mao && !this.fechado) this.posicionar(); }, 60);
     };

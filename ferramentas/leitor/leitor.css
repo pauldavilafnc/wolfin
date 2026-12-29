@@ -36,7 +36,7 @@ body.lendo #ov { background: rgba(0, 0, 0, .28); -webkit-backdrop-filter: none; 
 #jl [data-modo=pagina] .camada, #jl [data-modo=pagina] .mov, #jl .aba-dentro, #jl .aba-luz, #jl .aba-fenda { will-change: transform; }
 /* texto */
 #jl .conteudo { font: 400 var(--l-tam)/var(--l-linhas) var(--l-fonte); color: var(--l-tinta); text-align: var(--l-alinhar); overflow-wrap: break-word; }
-#jl.hifen .conteudo { hyphens: auto; -webkit-hyphens: auto; }
+#jl .conteudo { hyphens: var(--l-hifen); -webkit-hyphens: var(--l-hifen); }
 #jl .conteudo p, #jl .conteudo ul, #jl .conteudo ol { margin: 0 0 var(--l-par); orphans: 2; widows: 2; font: inherit; color: inherit; }
 #jl .conteudo ul, #jl .conteudo ol { padding-left: 1.35em; }
 #jl .conteudo ul { list-style: disc; }

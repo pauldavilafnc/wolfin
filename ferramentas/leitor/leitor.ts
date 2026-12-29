@@ -10,7 +10,7 @@ import { Narrador, temVoz } from './voz';
 
 interface Guardado { p?: Partial<PrefsLeitor>; l?: Record<string, [number, number]>; m?: Marca[]; d?: number }
 interface Casa {
-  livro: Ebook; fontes: Fontes; html(t: string): string; lugar: Lugar; parado: boolean;
+  livro: Ebook; fontes: Fontes; html(t: string): string; lugar: Lugar;
   /** Sempre o objeto vivo do app. */ dados(): Guardado; salvar(): void;
   capitulo(k: number): void; terminar(): void; sair(): void; folha(titulo: string, html: string): void; fecharFolha(): void; aviso(t: string, ms?: number): void; ia: ((trecho: string) => void) | null;
 }
@@ -57,13 +57,14 @@ export function abrir(o: Casa) {
   /* aparência */
   const vestir = () => {
     const p = PAPEIS[(prefs.papel in PAPEIS ? prefs.papel : 'papel') as Exclude<Papel, 'proprio'>], noite = escura(p.fundo);
-    R.className = [noite && 'noite', prefs.textura && prefs.papel !== 'noite' && 'textura', prefs.sombra && 'sombra', prefs.hifen && 'hifen', menu && 'com-menu'].filter(Boolean).join(' '); R.dataset.virada = prefs.virada;
-    for (const [k, v] of Object.entries({ '--l-fundo': p.fundo, '--l-tinta': p.tinta, '--l-fonte': FONTES.find((f) => f.id === prefs.fonte)!.css, '--l-tam': `${prefs.tamanho}px`, '--l-linhas': String(prefs.linhas), '--l-par': `${prefs.paragrafos}em`, '--l-alinhar': prefs.alinhar === 'justificado' ? 'justify' : 'left', '--lc': b.cor[1], '--textura': `url("${papel}")` })) R.style.setProperty(k, v);
+    // só liga e desliga o que é da aparência: 'pronto' (que mostra o texto), 'com-menu' e 'com-voz' pertencem a outras partes
+    for (const [k, v] of [['noite', noite], ['textura', prefs.textura && prefs.papel !== 'noite'], ['sombra', prefs.sombra]] as const) R.classList.toggle(k, v); R.dataset.virada = prefs.virada;
+    for (const [k, v] of Object.entries({ '--l-fundo': p.fundo, '--l-tinta': p.tinta, '--l-fonte': FONTES.find((f) => f.id === prefs.fonte)!.css, '--l-tam': `${prefs.tamanho}px`, '--l-linhas': String(prefs.linhas), '--l-par': `${prefs.paragrafos}em`, '--l-alinhar': prefs.alinhar === 'justificado' ? 'justify' : 'left', '--l-hifen': prefs.hifen ? 'auto' : 'manual', '--lc': b.cor[1], '--textura': `url("${papel}")` })) R.style.setProperty(k, v);
     q('.jl-escuro').style.opacity = String((100 - prefs.brilho) / 110); q('.jl-escuro').style.display = prefs.brilho < 100 ? '' : 'none';
   };
   const guardar = () => { clearTimeout(relogio); relogio = 0; const g = G(); (g.l ??= {})[b.id] = [lugar.s, lugar.c]; o.salvar(); };
   const depois = () => { clearTimeout(relogio); relogio = window.setTimeout(guardar, 1200); };
-  const mudar = (p: Partial<PrefsLeitor>) => { prefs = arrumarPrefs({ ...prefs, ...p }); const g = G(), pp: Record<string, unknown> = {}; for (const k of ['fonte', 'tamanho', 'linhas', 'alinhar', 'papel', 'brilho', 'virada', 'textura', 'hifen', 'vozRitmo', 'voz'] as const) pp[k] = prefs[k]; g.p = pp as Partial<PrefsLeitor>; vestir(); void motor.aplicar(prefs); voz?.ajustar(prefs.vozRitmo, prefs.voz); pintarFolha(); depois(); };
+  const mudar = (p: Partial<PrefsLeitor>) => { prefs = arrumarPrefs({ ...prefs, ...p }); const g = G(), pp: Record<string, unknown> = {}; for (const k of ['fonte', 'tamanho', 'linhas', 'alinhar', 'papel', 'brilho', 'virada', 'textura', 'hifen', 'vozRitmo', 'voz'] as const) pp[k] = prefs[k]; g.p = pp as Partial<PrefsLeitor>; motor.congelar(); vestir(); void motor.aplicar(prefs); voz?.ajustar(prefs.vozRitmo, prefs.voz); pintarFolha(); depois(); };
   const abreMenu = (v: boolean) => { menu = v; R.classList.toggle('com-menu', v); for (const e of ['.jl-topo', '.jl-baixo']) q(e).inert = !v; ficha.hidden = ficha.dataset.k === 'dica' ? true : ficha.hidden; };
 
   /* marcas */
@@ -91,9 +92,10 @@ export function abrir(o: Casa) {
     if (ficha.dataset.k === 'dica' && mudou) fichar(''); rodape(); rever(); if (primeira) { primeira = false; return; }
     if (lugar.s > 1) o.capitulo(Math.min(lugar.s - 1, b.c.length - 1)); if (mudou) { depois(); if (voz?.ligado && !s.voz && prefs.virada !== 'rolagem') { if (voz.tocando) void voz.comecar(lugar.s, lugar.c); else vozDe = lugar; } }
   };
-  document.documentElement.dataset.movimento = o.parado ? 'nao' : 'sim';
+  // virar a página segue a escolha feita no próprio leitor ("Sem efeito" desliga). Antes, o "movimento reduzido" do Android desligava em silêncio.
+  document.documentElement.dataset.movimento = 'sim';
   vestir(); const motor = new Motor(palco, livro, prefs, {
-    virou() { /* sem som */ }, mover, tocarCentro: () => abreMenu(!menu), tocarMarca: (id) => { aberta = id; folha('marca'); }, link() { /* sem links internos */ },
+    virou() { /* sem som */ }, mover, tocarCentro: () => abreMenu(!menu), pinca: (k) => { if (k === null) { fichar(''); rever(); } else fichar('letra', `Letra ${Math.min(40, Math.max(13, prefs.tamanho + k))}`); }, tocarMarca: (id) => { aberta = id; folha('marca'); }, link() { /* sem links internos */ },
     fora: (u) => { window.open(u, '_blank', 'noopener,noreferrer'); }, tamanho: (k) => mudar({ tamanho: Math.min(40, Math.max(13, prefs.tamanho + k)) }),
   });
 
