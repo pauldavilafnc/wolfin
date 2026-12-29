@@ -2060,7 +2060,7 @@ function hsaveY(){try{const s=history.state;if(s&&s.jn)history.replaceState(Obje
 function hpush(){hsaveY();try{history.pushState(Object.assign({jn:1,d:HD+1},snap()),'');HD++}catch(e){}}
 function hrep(){try{history.replaceState(Object.assign({jn:1,d:HD},snap()),'')}catch(e){}}
 function hflush(){while(!HLOCK&&HQ.length){const f=HQ.shift();try{f()}catch(e){console.error(e)}}}
-function hlock(){HLOCK=1;clearTimeout(HLT);HLT=setTimeout(()=>{const f=HPEND;HPEND=null;HLOCK=0;if(f){try{f()}catch(e){console.error(e)}}hflush()},700)}
+function hlock(){HLOCK=1;clearTimeout(HLT);HLT=setTimeout(()=>{const f=HPEND;HPEND=null;HLOCK=0;if(f){try{f()}catch(e){console.error(e)}}hflush()},4000)}
 function hop(f){if(HLOCK)HQ.push(f);else f()}
 function hback(){hlock();try{history.back()}catch(e){HLOCK=0}}
 function hgo(n,then){hlock();HPEND=then||null;try{history.go(n)}catch(e){HLOCK=0;HPEND=null;if(then)then()}}

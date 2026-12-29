@@ -15,6 +15,8 @@ Ponto de restauração: `index_v7.76.html` e `sw_v7.76.js`.
 
 **Voltar do celular no APK:** antes saía do app em qualquer tela (o Capacitor só trata o botão com um plugin que não usamos). Agora `MainActivity` chama `jnVoltar()` (`wolfin-nativo.js`): fecha janela, volta uma tela e, no Início, guarda o app.
 
+**Atalho "Despesa" da tela inicial:** às vezes o gasto rápido abria e sumia, quando a navegação demorava mais de 0,7 s ao voltar do segundo plano. O limite passou para 4 s (`hlock`).
+
 **Fontes:** `fontes/`, todas com licença OFL (`fontes/LICENCAS.txt`). `sw.js` cache v43. Testes: `leitor_v777`, `aprender_ia_v772` (atualizada: a leitura agora é no leitor) e `tests/emulador/automacoes.py`, parte 10.
 
 ---
