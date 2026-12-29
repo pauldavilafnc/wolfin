@@ -74,6 +74,8 @@ body.lendo #ov { background: rgba(0, 0, 0, .28); -webkit-backdrop-filter: none; 
 #jl .jl-rodape i { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--lc); transform-origin: 0 0; }
 /* barras, no estilo do Joannes */
 #jl .jl-topo, #jl .jl-baixo, #jl .jl-voz, #jl .jl-sel { position: absolute; z-index: 6; left: 8px; right: 8px; color: var(--navy); background: var(--solid); border: 1px solid var(--edge); border-radius: 22px; box-shadow: 0 14px 34px -12px rgb(0 0 0 / .55), 0 0 0 .5px rgb(0 0 0 / .2); }
+/* camada própria para cada peça fixa: sem isso o Android 15 virtual repetia a barra de cima no meio da página */
+#jl .jl-topo, #jl .jl-baixo, #jl .jl-papel, #jl .jl-rodape { will-change: transform; }
 #jl .jl-topo, #jl .jl-baixo { transition: transform .22s cubic-bezier(.2, .8, .3, 1), opacity .18s, visibility .22s; }
 #jl .jl-topo { top: calc(8px + var(--cima)); display: flex; align-items: center; gap: 6px; padding: 6px; }
 #jl .jl-topo > div { flex: 1; min-width: 0; display: grid; }

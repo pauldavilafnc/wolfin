@@ -59,7 +59,7 @@ export function abrir(o: Casa) {
     const p = PAPEIS[(prefs.papel in PAPEIS ? prefs.papel : 'papel') as Exclude<Papel, 'proprio'>], noite = escura(p.fundo);
     R.className = [noite && 'noite', prefs.textura && prefs.papel !== 'noite' && 'textura', prefs.sombra && 'sombra', prefs.hifen && 'hifen', menu && 'com-menu'].filter(Boolean).join(' '); R.dataset.virada = prefs.virada;
     for (const [k, v] of Object.entries({ '--l-fundo': p.fundo, '--l-tinta': p.tinta, '--l-fonte': FONTES.find((f) => f.id === prefs.fonte)!.css, '--l-tam': `${prefs.tamanho}px`, '--l-linhas': String(prefs.linhas), '--l-par': `${prefs.paragrafos}em`, '--l-alinhar': prefs.alinhar === 'justificado' ? 'justify' : 'left', '--lc': b.cor[1], '--textura': `url("${papel}")` })) R.style.setProperty(k, v);
-    q('.jl-escuro').style.opacity = String((100 - prefs.brilho) / 110);
+    q('.jl-escuro').style.opacity = String((100 - prefs.brilho) / 110); q('.jl-escuro').style.display = prefs.brilho < 100 ? '' : 'none';
   };
   const guardar = () => { clearTimeout(relogio); relogio = 0; const g = G(); (g.l ??= {})[b.id] = [lugar.s, lugar.c]; o.salvar(); };
   const depois = () => { clearTimeout(relogio); relogio = window.setTimeout(guardar, 1200); };
