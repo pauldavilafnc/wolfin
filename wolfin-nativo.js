@@ -15,6 +15,8 @@ function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.o
 async function gravar(blob,fn){var d=await b64(blob);var r=await FS.writeFile({path:'wolfin/'+nome(fn),data:d,directory:'CACHE',recursive:true});return r.uri}
 async function compartilhar(blob,fn,titulo){var uri=await gravar(blob,fn);await SH.share({title:titulo||nome(fn),files:[uri],dialogTitle:titulo||'Salvar ou enviar'})}
 function toast(m){try{if(typeof window.toast==='function')window.toast(m)}catch(e){}}
+/* 0b) botão Voltar do celular (MainActivity chama): mesma trilha da seta do app. false = já está no Início, o Android guarda o app */
+window.jnVoltar=function(){try{var l=document.getElementById('lock'),s=history.state;if(l&&!l.hidden)return false;if(s&&s.jn&&(s.ov||s.d>0)){history.back();return true}}catch(e){}return false};
 /* 1) "baixar" (link com download + blob:) → abre a folha de compartilhar do Android (Salvar em arquivos, Drive, WhatsApp...) */
 /* a política de segurança (CSP) não deixa a página ler blob: com fetch; por isso guardamos o próprio arquivo quando o endereço é criado */
 var BL={},mk0=URL.createObjectURL,rv0=URL.revokeObjectURL;

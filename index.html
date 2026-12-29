@@ -2795,7 +2795,7 @@ function resOpen(m){m=m||resMes();if(!resTem(m)){toast('Ainda não há movimento
  <div class="btns"><button class="b2" data-act="resrel" data-id="${m}">Ver relatórios</button><button class="b1" data-act="resok">Fechar</button></div></div>`;$('#ov').hidden=false;nbMoney($('#ov'))}
 /* --- 2) Compartilhar → Joannes, toques em avisos e no atalho da tela inicial --- */
 let ENB=false;
-async function autoEntrada(){const P=autoP();if(!P||ENB||!autoLivre()||document.getElementById('tour'))return;ENB=true;let r={};try{r=await P.entrada()||{}}catch(e){}finally{ENB=false}
+async function autoEntrada(){const P=autoP();if(!P||!autoLivre()||document.getElementById('tour'))return;if(ENB){ENB=2;return}ENB=1;let r={};try{r=await P.entrada()||{}}catch(e){}finally{const de=ENB===2;ENB=false;if(de)setTimeout(autoVolta,50)}
  if(r.erro){toast(r.erro==='grande'?'Arquivo grande demais (máximo 15 MB).':'Não consegui abrir o arquivo compartilhado. Tente salvar e usar “Ler comprovante”.',5500);return}
  if(r.dados){iaClose();closeOv();const b=atob(r.dados),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);cmpRead(new File([u],r.nome||'comprovante',{type:r.tipo||''}));return}
  if(r.texto!==undefined){iaClose();closeOv();if(r.texto.trim().length<6){toast('Não encontrei texto para ler.');return}try{await cmpLoad()}catch(e){toast('Não consegui abrir o leitor agora. Tente de novo.',4500);return}const x=window.WolfinComprovante._campos(r.texto);if(!x.campos.c){toast('Não encontrei um valor em reais nesse texto.',4500);return}cmpShow(x);return}

@@ -13,6 +13,8 @@ Ponto de restauração: `index_v7.76.html` e `sw_v7.76.js`.
 
 **Capas:** `capas/<id>.webp`, desenhadas por `ferramentas/capas.py` (playwright e Pillow). Coleção numerada: listra dupla do agasalho, selo com a máscara do lobo e uma cena por livro.
 
+**Voltar do celular no APK:** antes saía do app em qualquer tela (o Capacitor só trata o botão com um plugin que não usamos). Agora `MainActivity` chama `jnVoltar()` (`wolfin-nativo.js`): fecha janela, volta uma tela e, no Início, guarda o app.
+
 **Fontes:** `fontes/`, todas com licença OFL (`fontes/LICENCAS.txt`). `sw.js` cache v43. Testes: `leitor_v777`, `aprender_ia_v772` (atualizada: a leitura agora é no leitor) e `tests/emulador/automacoes.py`, parte 10.
 
 ---
