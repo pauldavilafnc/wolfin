@@ -959,6 +959,13 @@ body.semcalc #cfab,body.semcalc #fabhint,body.semfab #cfab,body.semfab #fabhint{
 .achint{display:block;margin-top:6px;font-size:13px;color:var(--ink,var(--blue))}.bkb.res{border-left-color:var(--blue2)}
 .ress h4{margin:16px 0 8px;font-size:15px}.resp{margin:12px 0;line-height:1.45}.resc{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0 0 12px;font-size:14.5px}.resc>:last-child{grid-column:1/-1}
 .bcoi{padding:14px;margin:0 0 12px;border:1px solid var(--line);border-radius:18px}.bcoh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}.bcoh b{font-size:19px}.bcoh span{font-size:13px;color:var(--gray)}.bcog{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bcog label{min-width:0}.bcoi .acts{margin-top:10px}.bcoi .acts button{flex:1}
+
+/* v7.79 — leveza. O desfoque dos cartões era ~70% do trabalho gráfico ao rolar e quase não aparecia, porque atrás deles só há o fundo liso.
+   Continua na barra de baixo, janelas, botão flutuante e avisos (fora do <main>), que passam por cima do texto. */
+main *,main *::before,main *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* listas longas: da 13ª linha em diante, só monta o que está perto da tela */
+main .row:nth-child(n+13){content-visibility:auto;contain-intrinsic-size:auto 84px;overflow-clip-margin:12px}
+@media print{main .row:nth-child(n+13){content-visibility:visible}}
 </style>
 </head>
 <body>
@@ -1002,7 +1009,7 @@ v.src="joannes-intro.mp4";var p=v.play();if(p&&p.catch)p.catch(end)}catch(e){var
 const MCIDS=['wolfin'];
 /* migração: qualquer mascote ou roupa antiga (10 personagens, avatares e roupas do lobo) vira o Joannes atual */
 function mcMigrate(){return 'wolfin'}
-const KEY='wallstreet.v1',BUILD='7.78 · Leitor corrigido e introdução opcional · 29/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
+const KEY='wallstreet.v1',BUILD='7.79 · Mais leve · 30/12/2026';try{localStorage.removeItem('wolfin.snd')}catch(e){}
 /* v7.28b: ficam aqui no topo porque wcEnsure() roda já na abertura (antes do bloco do mascote) */
 const AUTOD={av:0,h:9,val:1,cat:1,res:1,lim:1,wv:1,bk:0};
 const CATS={exp:['Alimentação','Transporte','Compras','Roupas','Lazer','Trabalho','Casa','Saúde','Educação','Financeiro','Tecnologia','Cuidados pessoais','Presentes','Outros'],inc:['Salário','Comissão','Freelancer','Outro']};
@@ -1107,7 +1114,7 @@ function migrate(o){ // v2: saldo inicial, notificações, conquistas; parcelas 
  const orphan=o.parc.filter(p=>!p.iid||!o.inst.some(x=>x.id===p.iid));
  if(orphan.length){let t=o.inst.find(x=>x.n==='Celular')||o.inst[0];if(!t){t={id:uid(),n:'Parcelado',c:null,np:null,day:null,paid:false};o.inst.push(t)}orphan.forEach(p=>{p.iid=t.id})}return o}
 const fixPref=o=>{if(!o.pref||typeof o.pref!=='object')o.pref={theme:'light',pal:'blue'};if(o.pref.pal==='perola'||o.pref.pal==='midnight'||o.pref.pal==='prata')o.pref.pal='branco';if(o.pref.pal==='grafite')o.pref.pal='preto';/* v7.53: Prata→Branco, Grafite→Preto (só a preferência visual muda) *//* v7.41: a Midnight Violet (que já havia substituído a Pérola) agora é a Prata; só essa preferência muda */if(typeof o.pref.lk!=='number')o.pref.lk=5;if(typeof o.pref.br!=='number')o.pref.br=7;if(typeof o.pref.gl!=='number')o.pref.gl=1;if(!['terno','jazz','piloto','rei','detetive','hacker','mafioso','preso','bebado','ostentacao','praia'].includes(o.pref.ms))o.pref.ms='terno';o.pref.ma=0;   /* troca automática de roupa removida; o campo fica só por compatibilidade com backups antigos */if(!Number.isInteger(o.pref.mt))o.pref.mt=-1;if(o.pref.br===14)o.pref.br=15;delete o.pref.vz;const a=o.pref.av;const ci=(v,n)=>{v=Math.floor(+v||0);return v>=0&&v<n?v:0};o.pref.av=(a&&typeof a==='object')?{v:2,m:a.v===2?ci(a.m,10):0,an:(a.an===0||a.an===false)?0:1,set:a.v===2&&a.set?1:0}:{v:2,m:0,an:1,set:0};if(!MCIDS.includes(o.pref.mc))o.pref.mc=mcMigrate(o.pref);{const l=Math.floor(+o.pref.lv);o.pref.lv=l>=1&&l<=6?l:0;o.pref.lm=o.pref.lm==='m'?'m':'a';const q=Math.floor(+o.pref.lp);o.pref.lp=q>=1&&q<=6?q:0}if(!phOk(o.pref.ph))delete o.pref.ph;o.pref.hide=o.pref.hide?1:0;if(!['on','red','off'].includes(o.pref.anim))o.pref.anim='on';if(o.pref.pal==='rose')o.pref.pal='pink';return o};fixPref(S);migrate(S);
-const QUAL=[['hi','Alta — Visual completo','Todos os efeitos Liquid Glass: transparências, desfoques, reflexos e sombras detalhados. Experiência visual premium.'],['mid','Equilibrada — Recomendada','Vidro moderado: desfoques e sombras reduzidos, mantendo a identidade visual. Menor custo de renderização.'],['lo','Econômica — Maior desempenho','Sem desfoques pesados, com superfícies sólidas e sombras simples. Prioriza a fluidez em celulares mais modestos.']];
+const QUAL=[['hi','Alta — Visual completo','Todos os efeitos Liquid Glass: transparências, reflexos, sombras detalhadas e desfoque na barra e nas janelas. Experiência visual premium.'],['mid','Equilibrada — Recomendada','Vidro moderado: desfoques e sombras reduzidos, mantendo a identidade visual. Menor custo de renderização.'],['lo','Econômica — Maior desempenho','Sem desfoques pesados, com superfícies sólidas e sombras simples. Prioriza a fluidez em celulares mais modestos.']];
 const qual=p=>p&&['hi','mid','lo'].includes(p.q)?p.q:(p&&p.gl===0?'lo':'hi');
 function lookPref(){try{const l=JSON.parse(localStorage.getItem('wallstreet.look'));if(l&&l.t)return{theme:l.t,pal:(l.p==='perola'||l.p==='midnight'||l.p==='prata')?'branco':l.p==='grafite'?'preto':l.p,gl:l.g,q:l.q,anim:l.a}}catch(e){}return{theme:'light',pal:'blue'}}
 let LASTTH=null;

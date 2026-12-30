@@ -1,3 +1,16 @@
+# v7.79 · Mais leve (30/12/2026)
+
+Ponto de restauração: `index_v7.78.html` e `sw_v7.78.js`.
+
+- **Desfoque só onde aparece.** `backdrop-filter` saiu de tudo dentro do `<main>` (cartões, botões, linhas). Continua na barra de baixo, janelas, botão flutuante e avisos.
+- **Listas longas.** Da 13ª linha em diante, `content-visibility:auto`: o navegador só monta o que está perto da tela.
+- **Atualização baixa só o que mudou.** `sw.js` leva o SHA-256 curto de cada arquivo (`SOMAS`) e copia da versão anterior o que confere. Imagens e fontes conferidas abrem do aparelho sem esperar a rede; HTML e JS continuam sempre revalidados.
+- **Antes de publicar:** `python3 ferramentas/somas.py`. O teste `leveza_v779` reprova se faltar.
+
+Dados não mudaram. `sw.js` cache v45.
+
+---
+
 # v7.78 · Leitor corrigido e introdução opcional (29/12/2026)
 
 Ponto de restauração: `index_v7.77.html` e `sw_v7.77.js`.
