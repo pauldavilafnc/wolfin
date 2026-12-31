@@ -1,0 +1,28 @@
+/* Comportamento e medidas vêm do Ravenhall; as cores são as variáveis do Joannes (--navy texto, --gray, --blue2, --btn1, --edge, --solid).
+   Ajuste a aparência aqui à vontade, mas não mexa em: white-space do editor, padding das tarefas (o toque no quadradinho conta 34 px) e tamanhos de toque. */
+/* fundo da nota: papel com tinta própria, para o texto ficar legível em qualquer tema */
+[data-papel] { --navy: #1b2536; --gray: #4d5a70; --jno-elo: #1d4fc4; --jno-marca: #1d4fc4; background: var(--jno-p); color: var(--navy); }
+[data-papel=branco] { --jno-p: #fff; } [data-papel=creme] { --jno-p: #fbf2dc; } [data-papel=azul] { --jno-p: #dbe8fd; } [data-papel=verde] { --jno-p: #dcf1e2; } [data-papel=violeta] { --jno-p: #e8defc; }
+:is([data-papel=cinza], [data-papel=preto]) { --navy: #f2f4f8; --gray: #b8bfcc; --jno-elo: #a9c3ff; --jno-marca: #a9c3ff; } [data-papel=cinza] { --jno-p: #373c47; } [data-papel=preto] { --jno-p: #0b0d12; }
+/* cor da letra: tom escuro em papel claro, tom claro em papel escuro. Tudo acima de 4,5 de contraste */
+:root, [data-papel] { --jno-vermelho: #b3261e; --jno-laranja: #9a4a00; --jno-verde: #1c6b36; --jno-azul: #1d55c4; --jno-violeta: #6d28d9; }
+:root { --jno-elo: #1d4fc4; --jno-marca: var(--ink, #1d4fc4); } :root[data-theme=dark] { --jno-elo: #a9c3ff; --jno-marca: #a9c3ff; }
+:root[data-theme=dark], :is([data-papel=cinza], [data-papel=preto]) { --jno-vermelho: #ff9a92; --jno-laranja: #ffb870; --jno-verde: #8fdca4; --jno-azul: #9dc0ff; --jno-violeta: #cdb0ff; }
+.jno-c-vermelho { color: var(--jno-vermelho); } .jno-c-laranja { color: var(--jno-laranja); } .jno-c-verde { color: var(--jno-verde); } .jno-c-azul { color: var(--jno-azul); } .jno-c-violeta { color: var(--jno-violeta); }
+.jno-t-media { font-size: 1.22em; line-height: 1.4; font-weight: 600; } .jno-t-grande { font-size: 1.55em; line-height: 1.3; font-weight: 700; }
+/* editor */
+.jno-editor { position: relative; font-size: 17px; line-height: 1.65; min-height: 250px; outline: none; overflow-wrap: anywhere; white-space: pre-wrap; user-select: text; -webkit-user-select: text; caret-color: var(--jno-marca); }
+.jno-editor .jno-ln { display: block; position: relative; } .jno-editor[data-vazio]::before { content: attr(data-dica); position: absolute; color: var(--gray); pointer-events: none; } .jno-editor b { font-weight: 700; }
+.jno-editor .jno-item { padding-left: 24px; } .jno-editor .jno-item::before { content: ''; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 3px; background: var(--jno-marca); }
+.jno-editor :is(.jno-tarefa, .jno-feita) { padding: 7px 0 7px 34px; min-height: 44px; } .jno-editor :is(.jno-tarefa, .jno-feita)::before { content: ''; position: absolute; left: 0; top: 10px; width: 23px; height: 23px; box-sizing: border-box; border-radius: 7px; border: 2px solid var(--jno-marca); } .jno-editor .jno-feita { text-decoration: line-through; opacity: .65; } .jno-editor .jno-feita::before { background: var(--jno-marca); }
+.jno-elo-cru { color: var(--jno-elo); font-weight: 600; } .jno-mini-cru { display: inline-block; vertical-align: middle; max-width: 100%; }
+/* leitura */
+.jno-lida { font-size: 17px; line-height: 1.65; } .jno-ln { display: flex; align-items: flex-start; gap: 10px; min-width: 0; } .jno-dentro { flex: 1; min-width: 0; overflow-wrap: anywhere; } .jno-feita > .jno-dentro { text-decoration: line-through; opacity: .65; }
+.jno-ponto { width: 6px; height: 6px; border-radius: 3px; background: var(--jno-marca); flex: none; margin: .72em 3px 0 5px; }
+.jno-marca { flex: none; display: grid; place-items: center; } .jno-marca i { width: 23px; height: 23px; box-sizing: border-box; border-radius: 7px; border: 2px solid var(--jno-marca); display: grid; place-items: center; } .jno-marca svg { width: 15px; height: 15px; color: var(--solid, #fff); } .jno-feita > .jno-marca i { background: var(--jno-marca); }
+button.jno-marca { width: 44px; height: 44px; min-height: 44px; margin: 0 -10px 0 -11px; padding: 0; background: none; border: 0; box-shadow: none; color: inherit; } button.jno-marca ~ .jno-dentro { padding-top: 7px; } span.jno-marca i { width: 16px; height: 16px; border-radius: 5px; margin-top: .3em; } span.jno-marca svg { width: 11px; height: 11px; }
+.jno-elo { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; min-height: 36px; vertical-align: bottom; color: var(--jno-elo); font-weight: 600; text-decoration: none; } .jno-elo > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .jno-logo { flex: none; width: 19px; height: 19px; border-radius: 24%; object-fit: contain; } .jno-logo svg { display: block; width: 100%; height: 100%; }
+.jno-icone { display: inline-block; vertical-align: -.22em; width: 1.25em; height: 1.25em; } .jno-icone svg { display: block; width: 100%; height: 100%; }
+.jno-mini-botao { display: inline-block; max-width: 100%; min-height: 44px; padding: 0; background: none; border: 0; box-shadow: none; color: inherit; font: inherit; vertical-align: middle; text-align: left; }
+/* lista: segurar e arrastar */
+.jno-lista > * { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; position: relative; } .jno-marcada { outline: 2.5px solid var(--jno-marca); outline-offset: -1px; } .jno-na-mao { z-index: 12; pointer-events: none; will-change: transform; background: var(--solid); box-shadow: 0 22px 34px -14px rgba(10, 20, 45, .6); } .jno-na-mao[data-papel] { background: var(--jno-p); }

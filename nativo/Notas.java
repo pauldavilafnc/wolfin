@@ -1,0 +1,57 @@
+package app.wolfin.controle;
+
+import android.content.pm.ActivityInfo;
+import android.util.Base64;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.URL;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/* Notas: girar a tela no modo estudo e descobrir nome e logo dos links. Adaptado do Ravenhall. */
+@CapacitorPlugin(name = "Notas")
+public class Notas extends Plugin {
+    private final ExecutorService fila = Executors.newSingleThreadExecutor();
+
+    /** "livre" segue o aparelho (e respeita a trava de rotação), "horizontal" deita, "padrao" volta ao retrato do manifesto. Sempre chamar "padrao" ao sair da nota. */
+    @PluginMethod public void orientacao(PluginCall call) {
+        String o = call.getString("o", "padrao");
+        getActivity().runOnUiThread(() -> {
+            getActivity().setRequestedOrientation("livre".equals(o) ? ActivityInfo.SCREEN_ORIENTATION_USER : "horizontal".equals(o) ? ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+            call.resolve();
+        });
+    }
+
+    /** Lê o começo de uma página pública. Sem cookies, só HTTPS e nunca a rede de casa. */
+    @PluginMethod public void buscar(PluginCall call) {
+        String endereco = call.getString("url", ""); int max = Math.min(call.getInt("max", 400000), 500000);
+        fila.execute(() -> {
+            HttpURLConnection c = null;
+            try {
+                URL u = new URL(endereco.replaceFirst("^(?i)http:", "https:"));
+                for (int k = 0; k < 6; k++) {
+                    if (!"https".equals(u.getProtocol())) throw new IOException();
+                    for (InetAddress a : InetAddress.getAllByName(u.getHost())) if (a.isLoopbackAddress() || a.isSiteLocalAddress() || a.isLinkLocalAddress() || a.isAnyLocalAddress() || a instanceof Inet6Address && (a.getAddress()[0] & 0xfe) == 0xfc) throw new IOException();
+                    c = (HttpURLConnection) u.openConnection(); c.setInstanceFollowRedirects(false); c.setConnectTimeout(8000); c.setReadTimeout(8000);
+                    c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36"); c.setRequestProperty("Accept-Language", "pt-BR,pt;q=0.9,en;q=0.6");
+                    int s = c.getResponseCode(); if (s >= 300 && s < 400 && c.getHeaderField("Location") != null) { u = new URL(u, c.getHeaderField("Location")); c.disconnect(); continue; }
+                    if (s != 200) throw new IOException();
+                    ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384]; int n;
+                    try (InputStream e = c.getInputStream()) { while (o.size() < max && (n = e.read(b)) > 0) o.write(b, 0, n); }
+                    call.resolve(new JSObject().put("dados", Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP)).put("tipo", c.getContentType() == null ? "" : c.getContentType()).put("url", u.toString())); return;
+                }
+                throw new IOException();
+            } catch (Exception e) { call.reject("sem resposta"); } finally { if (c != null) c.disconnect(); }
+        });
+    }
+    @Override protected void handleOnDestroy() { fila.shutdownNow(); }
+}

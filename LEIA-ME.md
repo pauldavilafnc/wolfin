@@ -1,3 +1,28 @@
+# v7.82 · Notas novas (31/12/2026)
+
+As Notas das Anotações ganharam as funções das notas do Ravenhall, com o visual do Joannes. Lembretes e Tarefas não mudaram. Ponto de restauração: `index_v7.81.html`, `sw_v7.81.js`, `preparar_v7.81.py`.
+
+**Arquivos**
+- `joannes-notas.js`: motor (`window.JNotas`), gerado de `ferramentas/notas/` com `montar.sh`. Não edite o arquivo gerado.
+- `joannes-notas-tela.js`: telas (`window.JNT`): lista, nota, modo estudo, lixeira, nota da janela rápida, nome e logo de links. Os dois só carregam ao abrir as notas.
+- `nativo/Notas.java`: girar a tela e buscar o nome e a logo de um link (só HTTPS, nunca a rede de casa).
+- `nativo/res/xml/copia_*.xml`: a cópia do Android no Google continua ligada, sem o banco das fotos (o limite do Android é 25 MB).
+
+- Ícones das telas de notas são formas cheias (`ferramentas/notas/tracos.json` → `cheios.py`). Muitos traços (`stroke`) juntos fazem o WebView do Android repetir pedaços da tela.
+
+**Dados (`S.org`)**: `ensureOrg` conhece os campos novos (`k f a o c dt v pg tg ft bg`), `lixo`, `fk` (chave das fotos) e `elos` (nome e logo de sites). Campo novo só existe quando usado; nota antiga fica idêntica.
+- Título até 300 letras, texto até 50 mil, 5.000 notas. O texto é a única verdade; nunca há HTML guardado.
+- Fotos: IndexedDB `joannes-notas-fotos`, cifradas com `S.org.fk`. Nunca troque essa chave.
+- Lixeira: 30 dias; só apaga se continuar vencida 1 hora depois de vista.
+
+**Navegação**: `CAM` são as camadas que o Voltar fecha antes de sair (seleção, foto, modo estudo). `render()` não refaz a nota aberta nem a lista com uma nota na mão (`JNT.fica()`).
+
+**Backup**: fotos em `__fotos`, fora da soma de conferência; lixeira e `elos` não vão. Exportar leva até 40 MB de fotos, importar aceita até 60 MB, e a cópia automática leva até 6 MB (avisa na tela o que não coube). Na importação, as fotos são cifradas com a chave do aparelho.
+
+`sw.js` cache v48. Testes: `notas_v782`, `tests/tools/motor_notas.mjs` e a parte 14 de `tests/emulador/automacoes.py`.
+
+---
+
 # v7.81 · Texto sobre os seus dados (31/12/2026)
 
 O backup do Android na conta Google continua ligado no APK (decisão de 31/12/2026). Os textos que diziam "só neste aparelho" foram corrigidos: Sobre, Backup, foto, Contatos Pix, guia de backup e página de apresentação. O aviso sobre o Google só aparece no app instalado pelo APK. Dados e funções não mudaram. `sw.js` cache v47.
