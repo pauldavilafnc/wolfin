@@ -1,3 +1,9 @@
+# v7.81 · Texto sobre os seus dados (31/12/2026)
+
+O backup do Android na conta Google continua ligado no APK (decisão de 31/12/2026). Os textos que diziam "só neste aparelho" foram corrigidos: Sobre, Backup, foto, Contatos Pix, guia de backup e página de apresentação. O aviso sobre o Google só aparece no app instalado pelo APK. Dados e funções não mudaram. `sw.js` cache v47.
+
+---
+
 # v7.80 · Auditoria completa (30/12/2026)
 
 Ponto de restauração: `index_v7.79.html` e `sw_v7.79.js`.
