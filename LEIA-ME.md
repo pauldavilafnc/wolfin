@@ -1,3 +1,18 @@
+# v7.84 · Início novo (31/12/2026)
+
+- **Cabeçalho:** foto, saudação pelo horário e nome; lupa e sino. A busca única é a da lupa (`busList`), que também acha tarefa por tarefa e várias palavras em qualquer ordem.
+- **Saldo:** o gráfico (`homeMes`) vai do começo do mês até hoje e usa a mesma conta da porcentagem (saldo + caixinhas). Antes desenhava 6 meses. O saldo previsto foi para o topo de Finanças (`prevCard`), com o mesmo cálculo.
+- **Compromissos:** `homeDue()` marca `late` (só despesa), `pend` e `rec` ("A receber"). A Home mostra 3; a tela `comp` mostra todos.
+- **Tela inicial:** `S.pref.ini = {o: ordem, x: desligadas}`; sem a chave vale o padrão. Vai no backup.
+- **Fundo:** `S.pref.fundo = 'simples'` ou ausente (Ilustrado). `data-fundo` no `<html>`.
+- **Menos efeitos:** barra, botão flutuante e avisos sem `backdrop-filter`; cartão do saldo sem camadas sobrepostas nem sombra de texto; brilho só nele. Causa dos pixels coloridos no Moto G06 ainda **não confirmada**.
+- **Ícones de traço viram formas cheias** ao desenhar a tela (`cheio()`); depois de criar ícone novo, rode `python3 ferramentas/icones.py`.
+- **Notas:** abrir um painel escrevendo fecha o teclado também no Android.
+
+`sw.js` cache v50. Teste novo: `inicio_v784`.
+
+---
+
 # v7.83 · Correções nas notas e na tela (31/12/2026)
 
 - **Negrito sem asteriscos soltos:** `trocar()` e `negritar()` em `ferramentas/notas/texto.ts` nunca cortam um `**` ao meio. Negrito ainda sem letra é um `<b>` vazio com o cursor dentro, que não vai para o texto. Ele continua no Enter, e o botão B acende.
