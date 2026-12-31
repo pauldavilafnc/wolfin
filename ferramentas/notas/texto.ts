@@ -9,7 +9,7 @@ export type CorTexto = '' | (typeof CORES_TEXTO)[number];
 const ATRIBUTOS = /^([\u2061\u2062]?)([\uFE00-\uFE04]?)/, TAMS: Record<string, Tam> = { '\u2061': 'grande', '\u2062': 'media' };
 const tirar = (l: string): [string, string] => { const a = ATRIBUTOS.exec(l)![0]; return [a, l.slice(a.length)]; };
 export const atributos = (tam: Tam, cor: CorTexto) => (tam === 'grande' ? '\u2061' : tam === 'media' ? '\u2062' : '') + (cor ? String.fromCharCode(0xfe00 + CORES_TEXTO.indexOf(cor)) : '');
-const PEDACO = /\[\[item:([a-z]+:[\w-]+)\|([^\]\n]*)\]\]|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|((?:https?:\/\/|www\.)(?:(?!\[\[(?:item|icone):)[^\s<>"“”])+)|\*\*([^*\n]+)\*\*|\[\[icone:([a-z]+)\]\]/gi;
+const PEDACO = /\[\[item:([a-z]+:[\w-]+)\|([^\]\n]*)\]\]|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|((?:https?:\/\/|www\.)(?:(?!\[\[(?:item|icone):)[^\s<>"“”])+)|\*\*((?:(?!\*\*)[^\n])+)\*\*|\[\[icone:([a-z]+)\]\]/gi;
 /** Ponto ou parêntese no fim da frase não faz parte do endereço. */
 function aparar(u: string) { for (;;) { const f = u[u.length - 1]; if (/[.,;:!?'…]/.test(f) || (f === ')' && !u.includes('(')) || (f === ']' && !u.includes('['))) u = u.slice(0, -1); else return u; } }
 export function endereco(s: string): string | null {
@@ -47,6 +47,20 @@ export function continuarLista(antes: string, s: string, cursor: number): [strin
   const i = s.lastIndexOf('\n', cursor - 2) + 1, [x, l] = tirar(s.slice(i, cursor - 1)), m = MARCA.exec(l); if (!m && !x) return null;
   if (m && l.length === m[0].length) return [s.slice(0, i) + x + s.slice(cursor), i + x.length];
   const k = !m ? x : x + (m[2] === undefined ? m[0] : m[0].replace(/\[[xX]\]/, '[ ]')); return [s.slice(0, cursor) + k + s.slice(cursor), cursor + k.length];
+}
+/** Troca um pedaço do texto sem deixar "**" sem par: negrito cortado ao meio é fechado de um lado e aberto do outro. `solta`: o que entra (ícone, item, link) não pode ficar dentro do negrito. Devolve o texto e o lugar do cursor. */
+export function trocar(s: string, a: number, b: number, x: string, solta = false): [string, number] {
+  const fs = lerTexto(s).flatMap((l) => l.partes).filter((p) => p.t === 'forte'), em = (i: number) => fs.find((p) => p.ini < i && i < p.fim), pa = em(a), pb = em(b), no = (p: Parte, i: number) => Math.min(p.fim - 2, Math.max(p.ini + 2, i));
+  if (pa && pa === pb && !solta && !x.includes('\n')) { const i = no(pa, a), f = no(pa, b); return !x && i === pa.ini + 2 && f === pa.fim - 2 ? [s.slice(0, pa.ini) + s.slice(pa.fim), pa.ini] : [s.slice(0, i) + x + s.slice(f), i + x.length]; }
+  const i = pa && no(pa, a), f = pb && no(pb, b), e = !pa ? s.slice(0, a) : i! > pa.ini + 2 ? `${s.slice(0, i)}**` : s.slice(0, pa.ini), d = !pb ? s.slice(b) : f! < pb.fim - 2 ? `**${s.slice(f)}` : s.slice(pb.fim);
+  return [e + x + d, e.length + x.length];
+}
+/** Liga ou desliga o negrito de um trecho dentro de uma linha, juntando com o que já era negrito. Ícones, itens e links ficam de fora. */
+export function negritar(s: string, a: number, b: number): [string, number, number] | null {
+  const l = lerTexto(s).find((x) => a >= x.ini && b <= x.fim); if (!l) return null; const u: { s: string; f: boolean; p: boolean; e: boolean }[] = [];
+  for (const p of l.partes) { const f = p.t === 'forte'; if (!f && p.t !== 'texto') { u.push({ s: s.slice(p.ini, p.fim), f: false, p: true, e: p.ini >= a && p.fim <= b }); continue; } const k = f ? p.ini + 2 : p.ini; [...Array(p.s.length).keys()].forEach((i) => u.push({ s: p.s[i], f, p: false, e: k + i >= a && k + i < b })); }
+  const es = u.filter((x) => x.e && !x.p); if (!es.some((x) => x.s.trim())) return null; const liga = !es.every((x) => x.f); es.forEach((x) => { x.f = liga; });
+  let o = s.slice(0, l.corpo), forte = false, i = -1, f = 0; for (const x of u) { if (x.f !== forte) { o += '**'; forte = x.f; } if (x.e && i < 0) i = o.length; o += x.s; if (x.e) f = o.length; } if (forte) o += '**'; return [o + s.slice(l.fim), i, f];
 }
 /** Muda o tamanho ou a cor de cada linha escolhida. */
 export function formatarLinhas(s: string, a: number, b: number, p: { tam?: Tam; cor?: CorTexto }): [string, number, number] {

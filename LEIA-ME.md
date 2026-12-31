@@ -1,3 +1,13 @@
+# v7.83 · Correções nas notas e na tela (31/12/2026)
+
+- **Negrito sem asteriscos soltos:** `trocar()` e `negritar()` em `ferramentas/notas/texto.ts` nunca cortam um `**` ao meio. Negrito ainda sem letra é um `<b>` vazio com o cursor dentro, que não vai para o texto. Ele continua no Enter, e o botão B acende.
+- **Teclado:** só abre ao tocar no texto. Os botões usam `ed.teclado(false)` (`inputmode="none"`), e abrir um painel fecha o teclado.
+- **Barra atrás do teclado:** `Notas.teclado()` mede a sobra em celulares que não encolhem a página direito.
+
+`sw.js` cache v49. Testes: `notas_v782` e partes 15 e 16 de `tests/emulador/automacoes.py`.
+
+---
+
 # v7.82 · Notas novas (31/12/2026)
 
 As Notas das Anotações ganharam as funções das notas do Ravenhall, com o visual do Joannes. Lembretes e Tarefas não mudaram. Ponto de restauração: `index_v7.81.html`, `sw_v7.81.js`, `preparar_v7.81.py`.
