@@ -1,3 +1,23 @@
+# v7.80 · Auditoria completa (30/12/2026)
+
+Ponto de restauração: `index_v7.79.html` e `sw_v7.79.js`.
+
+**Erros corrigidos**
+- **Fatura fechada sumia.** Entre o fechamento e o vencimento, o Início dizia "Faturas em dia" e Cartões mostrava a fatura seguinte. `ccVis()` escolhe a fatura mais antiga ainda não paga; sem nenhuma, a aberta.
+- **Virada do mês com o app aberto.** `vm` ficava no mês antigo depois da meia-noite. `virouDia()` avança quem estava no mês atual; quem abriu um mês antigo de propósito continua nele. Formulário aberto não é fechado.
+- **"R$ x de R$ y"** saía em letras de tamanhos diferentes e linhas separadas em Minha situação financeira.
+- **Nomes diferentes para a mesma tela:** agora "Minhas contas" e "Avisos" em todo lugar. Título longo de relatório não é mais cortado.
+
+**Configurações do celular**
+- Tema **Automático** (`pref.theme='auto'`, `wallstreet.look.ta`): segue o claro/escuro na hora e desde a abertura. Quem já escolheu claro ou escuro não muda.
+- Letra grande: `cabe()` encolhe só valores e nomes curtos que não caberiam. No APK, a letra acompanha o sistema até 150%.
+
+**Bateria:** os ícones de Minhas contas e Objetivos animavam sem fim; agora param após 3 ciclos.
+
+Dados não mudaram. `sw.js` cache v46. Testes: `auditoria_v780` e `tests/emulador/automacoes.py`, parte 13.
+
+---
+
 # v7.79 · Mais leve (30/12/2026)
 
 Ponto de restauração: `index_v7.78.html` e `sw_v7.78.js`.
