@@ -1,7 +1,10 @@
 package app.wolfin.controle;
 
 import android.content.pm.ActivityInfo;
+import android.os.Build;
 import android.util.Base64;
+import android.view.View;
+import android.view.WindowInsets;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -28,6 +31,21 @@ public class Notas extends Plugin {
         getActivity().runOnUiThread(() -> {
             getActivity().setRequestedOrientation("livre".equals(o) ? ActivityInfo.SCREEN_ORIENTATION_USER : "horizontal".equals(o) ? ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
             call.resolve();
+        });
+    }
+
+    /** Quantos pontos do fim da página estão atrás do teclado aberto (0 quando o Android já encolheu a página direito). */
+    @PluginMethod public void teclado(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            double s = 0;
+            try {
+                View d = getActivity().getWindow().getDecorView(), w = getBridge().getWebView(); WindowInsets i = d.getRootWindowInsets();
+                if (Build.VERSION.SDK_INT >= 30 && i != null && i.isVisible(WindowInsets.Type.ime())) {
+                    int[] a = new int[2], b = new int[2]; w.getLocationOnScreen(a); d.getLocationOnScreen(b);
+                    s = (a[1] + w.getHeight() - w.getPaddingBottom() - (b[1] + d.getHeight() - i.getInsets(WindowInsets.Type.ime()).bottom)) / (double) getActivity().getResources().getDisplayMetrics().density;
+                }
+            } catch (Exception e) { s = 0; }
+            call.resolve(new JSObject().put("sobra", Math.max(0, Math.round(s))));
         });
     }
 
