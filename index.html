@@ -1140,6 +1140,7 @@ function cabe(){const L=[],mede=e=>{const g=document.createRange();g.selectNodeC
  let z=0;X.forEach(([e,d,w])=>{for(let k=0;k<4&&d>20&&w>d+1;k++){const f=parseFloat(getComputedStyle(e).fontSize);
   if(!z){e.style.setProperty('font-size','100px','important');z=parseFloat(getComputedStyle(e).fontSize)/100||1} /* no APK o Android devolve o tamanho já ampliado pela letra do sistema: desconta */
   e.dataset.cb=1;e.style.setProperty('font-size',Math.max(7,f/z*d/w*.98).toFixed(2)+'px','important');w=mede(e)}})}
+let CBQ=0;document.addEventListener('toggle',()=>{if(!CBQ)CBQ=requestAnimationFrame(()=>{CBQ=0;cabe()})},true); /* bloco recolhido que abriu: mede de novo */
 function save(){if(FIRST)return true;if(STALE){staleWarn();return false}if(SECMODE){if(!DEK)return false;persist();return true}try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Não foi possível salvar (armazenamento cheio ou bloqueado). As últimas alterações podem não ter sido gravadas.',5000);return false}}
 if(!(RAW0!==null&&JSON.stringify(S)===RAW0))save();
 function toast(m,ms){if(SAVING&&!toast.now){SAVQ.push(m);return}const t=$('#toast');t.textContent=m;t.className='s';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',ms||1800)}
