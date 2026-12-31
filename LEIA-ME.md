@@ -8,6 +8,8 @@ As Notas das Anotações ganharam as funções das notas do Ravenhall, com o vis
 - `nativo/Notas.java`: girar a tela e buscar o nome e a logo de um link (só HTTPS, nunca a rede de casa).
 - `nativo/res/xml/copia_*.xml`: a cópia do Android no Google continua ligada, sem o banco das fotos (o limite do Android é 25 MB).
 
+- Ícones das telas de notas são formas cheias (`ferramentas/notas/tracos.json` → `cheios.py`). Muitos traços (`stroke`) juntos fazem o WebView do Android repetir pedaços da tela.
+
 **Dados (`S.org`)**: `ensureOrg` conhece os campos novos (`k f a o c dt v pg tg ft bg`), `lixo`, `fk` (chave das fotos) e `elos` (nome e logo de sites). Campo novo só existe quando usado; nota antiga fica idêntica.
 - Título até 300 letras, texto até 50 mil, 5.000 notas. O texto é a única verdade; nunca há HTML guardado.
 - Fotos: IndexedDB `joannes-notas-fotos`, cifradas com `S.org.fk`. Nunca troque essa chave.
