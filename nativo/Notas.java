@@ -5,6 +5,7 @@ import android.os.Build;
 import android.util.Base64;
 import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -69,6 +70,17 @@ public class Notas extends Plugin {
                 }
                 throw new IOException();
             } catch (Exception e) { call.reject("sem resposta"); } finally { if (c != null) c.disconnect(); }
+        });
+    }
+    /** Tela cheia do modo estudo. */
+    @PluginMethod public void cheia(PluginCall call) {
+        final boolean v = Boolean.TRUE.equals(call.getBoolean("v", false));
+        getActivity().runOnUiThread(() -> {
+            if (Build.VERSION.SDK_INT >= 30) {
+                WindowInsetsController k = getActivity().getWindow().getInsetsController();
+                if (k != null) { k.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); if (v) k.hide(WindowInsets.Type.systemBars()); else k.show(WindowInsets.Type.systemBars()); }
+            } else getActivity().getWindow().getDecorView().setSystemUiVisibility(v ? View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY : 0);
+            call.resolve();
         });
     }
     @Override protected void handleOnDestroy() { fila.shutdownNow(); }

@@ -1,3 +1,19 @@
+# v7.85 · Mais simples (01/01/2027)
+
+- **Ebooks fora:** saíram a tela Aprender, o leitor, os textos, as capas e as fontes (site e APK). `migrate()` apaga `S.eb` e `S.el`; trechos grifados viram a nota `ebtrechos`; elos `[[item:ebook:…]]` viram texto comum.
+- **Mascote:** `S.pref.masc = 0` desliga (`whImg()` devolve vazio). No Início ele é maior e sai do cartão; o cartão inteiro é um botão. As dicas (`mqSay`, `MQF`) são curtas e sem valores.
+- **Atalhos:** `S.pref.ata` guarda até 4 ids de `ATA`; sem a chave valem Pagar conta e Transferir.
+- **Gráfico do saldo:** `homeHist()` refaz o saldo de cada dia dos últimos 30 dias (saldo + caixinhas). A porcentagem usa os mesmos pontos. Sem movimento ou com menos de 3 dias, só um desenho.
+- **Toque:** sem o clarão; botões encolhem de leve e cada ícone da barra tem um movimento de 0,38 s.
+- **Lançamentos:** cada um no seu cartão, com Confirmar, Pagar ou Reverter (`payB`). "Lembrar de pagar" foi para dentro da despesa.
+- **Notas:** sem os botões de tipo e sem livros no `#`. O campo `k` das notas antigas continua guardado.
+- **Fundo:** formas com cerca de 60% da força e cor de base mais clara.
+- **Android:** `Leitor.java` saiu; a tela cheia do modo estudo foi para `Notas.java`.
+
+`sw.js` cache v52. Testes novos: `simples_v785`. Saíram os do leitor.
+
+---
+
 # v7.84 · Início novo (31/12/2026)
 
 - **Cabeçalho:** foto, saudação pelo horário e nome; lupa e sino. A busca única é a da lupa (`busList`), que também acha tarefa por tarefa e várias palavras em qualquer ordem.
