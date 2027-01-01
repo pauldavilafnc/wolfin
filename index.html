@@ -737,7 +737,7 @@ body.nonav nav{display:none!important}body.nonav main{padding-bottom:calc(24px +
 
 nav{align-items:flex-end;padding:6px 8px;border-radius:28px;overflow:visible}
 nav button[data-g]{position:relative;z-index:1}
-nav button.navplus{flex:0 0 62px;min-width:62px;width:62px;height:62px;min-height:62px;margin:-24px 4px 4px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--blue2) 78%,#fff),var(--btn2) 70%);border:1px solid rgba(255,255,255,.38);box-shadow:0 10px 28px color-mix(in srgb,var(--btn1) 55%,transparent),0 0 0 6px color-mix(in srgb,var(--blue2) 16%,transparent),inset 0 1px 0 rgba(255,255,255,.55);z-index:2}
+nav button.navplus{flex:0 0 62px;min-width:62px;width:62px;height:62px;min-height:62px;margin:-24px 4px 4px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--blue2) 78%,#fff),var(--btn2) 70%);border:1px solid rgba(255,255,255,.38);box-shadow:0 8px 20px var(--glow),inset 0 1px 0 rgba(255,255,255,.55);z-index:2}
 nav button.navplus svg{width:28px;height:28px;margin:0;stroke:#fff}
 nav button.navplus:active{transform:scale(.93)}
 
@@ -977,6 +977,8 @@ main .row:nth-child(n+13){content-visibility:auto;contain-intrinsic-size:auto 11
 nav,#cfab,#toast,.upd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 :root{--navbase:rgba(241,246,255,.95)}[data-theme=dark]{--navbase:rgba(10,18,38,.95)}[data-theme=dark][data-pal=preto]{--navbase:rgba(20,21,25,.95)}[data-theme=dark][data-pal=branco]{--navbase:rgba(24,27,33,.95)}
 #cfab svg{filter:none!important}#toast{background:rgba(11,23,48,.96)}
+/* brilho em cor fixa: WebViews antigos desenham color-mix em sombra como branco */
+:root{--glow:rgba(37,99,235,.42)}[data-pal=violet]{--glow:rgba(124,58,237,.42)}[data-pal=teal]{--glow:rgba(15,118,110,.42)}[data-pal=pink]{--glow:rgba(190,24,93,.42)}[data-pal=orange]{--glow:rgba(194,65,12,.42)}[data-pal=ouro]{--glow:rgba(146,100,14,.42)}[data-pal=esmeralda]{--glow:rgba(21,128,61,.42)}[data-pal=preto]{--glow:rgba(0,0,0,.42)}[data-pal=branco]{--glow:rgba(0,0,0,.42)}
 #s-home{--sp:14px}
 #s-home .topo{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
 #s-home .topo .av{flex:none;width:52px;height:52px}
@@ -984,12 +986,12 @@ nav,#cfab,#toast,.upd{-webkit-backdrop-filter:none!important;backdrop-filter:non
 #s-home .topo small{display:block;font-size:14px;line-height:1.25;color:var(--gray)}
 #s-home .topo .nome{margin:0;font-size:23px;line-height:1.25;font-weight:800;letter-spacing:-.4px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #s-home .topo .tb{display:flex;align-items:center;gap:8px;flex:none}
-#s-home .card.hero{isolation:auto;margin:0 0 var(--sp);padding:18px 18px 16px;border:1px solid color-mix(in srgb,var(--blue2) 60%,#fff 14%)!important;box-shadow:0 10px 30px color-mix(in srgb,var(--btn1) 44%,transparent),inset 0 1px 0 rgba(255,255,255,.3);
+#s-home .card.hero{isolation:auto;margin:0 0 var(--sp);padding:18px 18px 16px;border:1px solid color-mix(in srgb,var(--blue2) 60%,#fff 14%)!important;box-shadow:0 10px 30px var(--glow),inset 0 1px 0 rgba(255,255,255,.3);
  background:linear-gradient(150deg,var(--btn1),var(--btn2) 46%,color-mix(in srgb,var(--btn2) 52%,var(--h1)))!important}
 #s-home .hero .lbl,#s-home .hero .big{text-shadow:none}
 #s-home .hero .hi small{font-size:12px}#s-home .hero .hchg{padding:4px 10px;background:rgba(2,10,30,.3);border:0}
 #s-home .hero .hind{margin-top:16px;padding-top:14px}
-html[data-glass=mid] #s-home .card.hero{box-shadow:0 6px 16px color-mix(in srgb,var(--btn1) 30%,transparent)}html[data-glass=off] #s-home .card.hero{background:var(--btn2)!important;box-shadow:none}
+html[data-glass=mid] #s-home .card.hero{box-shadow:0 6px 16px var(--glow)}html[data-glass=off] #s-home .card.hero{background:var(--btn2)!important;box-shadow:none}
 #s-home .mq3{position:relative;display:flex;align-items:center;gap:12px;min-height:0;margin:0 0 var(--sp);padding:0 14px 0 10px;overflow:hidden}
 .mq3 .mqm{flex:none;align-self:flex-end;width:70px;height:76px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 .mq3 .mqm .wh{display:block;width:auto;height:auto;max-width:78px;max-height:74px;object-fit:contain}
