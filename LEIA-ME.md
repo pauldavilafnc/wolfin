@@ -9,7 +9,7 @@
 - **Ícones de traço viram formas cheias** ao desenhar a tela (`cheio()`); depois de criar ícone novo, rode `python3 ferramentas/icones.py`.
 - **Notas:** abrir um painel escrevendo fecha o teclado também no Android.
 
-`sw.js` cache v50. Teste novo: `inicio_v784`.
+`sw.js` cache v51. Teste novo: `inicio_v784`.
 
 ---
 
