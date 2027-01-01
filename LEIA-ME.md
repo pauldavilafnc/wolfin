@@ -1,3 +1,15 @@
+# v7.86 · Dicas e movimentos (01/01/2027)
+
+- **Lápis e afins:** `.ib.ln` com `lnI()` (traço azul, sem caixa) em todas as telas: editar, excluir, desfazer, agenda, favoritar e copiar Pix. Conferências e transferências usam `payB`.
+- **Linha do tempo das parcelas:** ações embaixo, com nome (`.tla`). Na v7.85 elas espremiam o mês.
+- **Dicas:** `mqList()` monta todas, da mais urgente para a mais geral; `mqSay()` devolve a da vez. Letra de 14 px.
+- **Lobo:** tocar nele (`ACT.mqt`) mostra a próxima dica e troca a pose; tocar na frase abre a tela dela. Sair do Início volta para a mais urgente.
+- **Barra de baixo:** `NVG`, um gesto por ícone, só com transform e opacity. Respeita "animações desligadas" e "reduzir movimento".
+
+`sw.js` cache v53. Teste novo: `movimentos_v786`.
+
+---
+
 # v7.85 · Mais simples (01/01/2027)
 
 - **Ebooks fora:** saíram a tela Aprender, o leitor, os textos, as capas e as fontes (site e APK). `migrate()` apaga `S.eb` e `S.el`; trechos grifados viram a nota `ebtrechos`; elos `[[item:ebook:…]]` viram texto comum.
